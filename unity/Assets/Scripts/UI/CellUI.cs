@@ -53,7 +53,7 @@ namespace Cell.UI
         Button btn2D, btn3D, btnMax, btnSpin, btnFit;
         bool focusOpen, focus3D, focusMax;
         ScrollView rightScroll, leftScroll;
-        VisualElement leftRail, rightRail;
+        VisualElement leftRail, rightRail, leftWrap, rightWrap;
         Label pathwaySummary;
 
         /// <summary>Desplaza el panel derecho hasta la ficha (metabolito o enzima) recién abierta.</summary>
@@ -111,7 +111,9 @@ namespace Cell.UI
             var right = Panel("panel-right");
             leftRail = Rail("»", "Mostrar el panel de control", () => SetPanel(true, true));
             rightRail = Rail("«", "Mostrar el panel de rutas", () => SetPanel(false, true));
-            root.Add(leftRail); root.Add(left); root.Add(center); root.Add(right); root.Add(rightRail);
+            leftWrap = Wrap(left, "panel-wrap-left", HideButton("«", () => SetPanel(true, false)));
+            rightWrap = Wrap(right, "panel-wrap-right", HideButton("»", () => SetPanel(false, false)));
+            root.Add(leftRail); root.Add(leftWrap); root.Add(center); root.Add(rightWrap); root.Add(rightRail);
 
             leftScroll = (ScrollView)left;
             rightScroll = (ScrollView)right;
@@ -146,13 +148,25 @@ namespace Cell.UI
         /// <summary>Muestra u oculta el panel izquierdo (control) o el derecho (rutas).</summary>
         void SetPanel(bool leftPanel, bool visible)
         {
-            var panel = leftPanel ? leftScroll : rightScroll;
+            var panel = leftPanel ? leftWrap : rightWrap;
             var rail = leftPanel ? leftRail : rightRail;
             panel.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             rail.style.display = visible ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         /// <summary>Botón de la cabecera de un panel que lo oculta.</summary>
+        /// <summary>Envuelve un panel desplazable con su botón de ocultar fijo (no se desplaza con el contenido).</summary>
+        static VisualElement Wrap(VisualElement scroll, string cls, Button hide)
+        {
+            var w = new VisualElement();
+            w.AddToClassList("panel-wrap");
+            w.AddToClassList(cls);
+            scroll.style.flexGrow = 1;
+            w.Add(scroll);
+            w.Add(hide);
+            return w;
+        }
+
         Button HideButton(string arrow, Action hide)
         {
             var b = new Button(hide) { text = arrow, tooltip = "Ocultar este panel" };
@@ -498,7 +512,6 @@ namespace Cell.UI
             var hrow = new VisualElement();
             hrow.AddToClassList("row");
             Text(hrow, "Hepatocito", "title").style.flexGrow = 1;
-            hrow.Add(HideButton("«", () => SetPanel(true, false)));
             head.Add(hrow);
             Text(head, $"Simulador bioquímico · {model.Species.Count} especies · {model.Reactions.Count} reacciones · {model.Pathways.Count} rutas", "subtitle");
             left.Add(head);
@@ -616,7 +629,6 @@ namespace Cell.UI
         {
             var tabRow = new VisualElement();
             tabRow.AddToClassList("tab-row");
-            tabRow.Add(HideButton("»", () => SetPanel(false, false)));
             right.Add(tabRow);
             tabsContent = new VisualElement();
             right.Add(tabsContent);
