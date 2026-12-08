@@ -25,7 +25,8 @@
     "ACET_T": 0.0,
     "PI_T": 0.0,
     "NADPH_OX": 0.0015,
-    "ATGL": 0.0002
+    "ATGL": 0.0002,
+    "PROTEOL": 0.004
   },
   "minimum": {
     "GK": 0.005,
@@ -36,7 +37,14 @@
     "HMGCR": 4e-05,
     "GPD2": 0.0003,
     "CS": 0.01,
-    "PDH": 0.0015
+    "PDH": 0.0015,
+    "SDS": 0.0001,
+    "PAH": 0.0001,
+    "TAT": 0.0001,
+    "HPD_FAH": 0.0001,
+    "BCKDH": 5e-05,
+    "LEU_HMG": 5e-05,
+    "BCAT2": 5e-05
   },
   "no_floor": [
     "NUCL"
@@ -75,7 +83,8 @@
     "SCS",
     "MPC",
     "PIC",
-    "GC"
+    "GC",
+    "LEU_MT"
   ],
   "fast_dG": 0.5,
   "anchored_species": {
@@ -128,7 +137,10 @@
     "ORNT1": 1,
     "FH1": 1,
     "ALA_T": 1,
-    "GLN_T": 1
+    "GLN_T": 1,
+    "TAT": 1,
+    "BCAT2": 1,
+    "LEU_MT": 1
   },
   "fixed_vmax": {
     "PI_T": 0.02,

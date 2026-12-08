@@ -72,8 +72,9 @@ static void testConservation(Simulator& sim) {
         {"NAD mitocondrial", {{"nad_m", 1}, {"nadh_m", 1}}},
         {"NADP", {{"nadp_c", 1}, {"nadph_c", 1}}},
         {"ubiquinona", {{"q", 1}, {"qh2", 1}}},
+        {"biopterina", {{"bh4", 1}, {"bh2", 1}}},
         {"CoA citosólica", {{"coa_c", 1}, {"accoa_c", 1}, {"malcoa", 1}, {"palmcoa_c", 1}, {"acacoa_c", 1}, {"hmgcoa_c", 1}}},
-        {"CoA mitocondrial", {{"coa_m", 1}, {"accoa_m", 1}, {"succoa", 1}, {"palmcoa_m", 1}, {"acacoa_m", 1}, {"hmgcoa_m", 1}}},
+        {"CoA mitocondrial", {{"coa_m", 1}, {"accoa_m", 1}, {"succoa", 1}, {"palmcoa_m", 1}, {"acacoa_m", 1}, {"hmgcoa_m", 1}, {"ivcoa", 1}}},
         {"ornitina", {{"orn_c", 1}, {"citr_c", 1}, {"argsuc", 1}, {"arg_c", 1}, {"orn_m", 1}, {"citr_m", 1}}},
     };
     std::vector<double> before;

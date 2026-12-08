@@ -380,6 +380,10 @@ void Simulator::buildObservables() {
         {"glucagon_pM", "Glucagón", "pM", ""},
         {"lactate_pyruvate", "Lactato/piruvato citosólico", "", ""},
         {"bhb_acac", "β-hidroxibutirato/acetoacetato", "", ""},
+        {"proteolysis", "Proteólisis (aminoácidos liberados)", "µmol/g/min", "Restos aminoacilo representados liberados por proteasoma y autofagia"},
+        {"aa_catabolism", "Catabolismo de aminoácidos", "µmol/g/min", "ALT + AST citosólica + serina deshidratasa + TAT + BCKDH"},
+        {"phe_hydroxylation", "Fenilalanina hidroxilasa", "µmol/g/min", "Fenilalanina → tirosina (BH₄)"},
+        {"phe_c", "Fenilalanina intracelular", "mM", "Se acumula en la fenilcetonuria"},
     };
 }
 
@@ -430,6 +434,10 @@ void Simulator::observables(std::vector<double>& out) const {
         hormone(pGlucagon_, y_, false),
         ratio("lac_c", "pyr_c"),
         ratio("bhb_m", "acac_m"),
+        flux("PROTEOL") * 0.439 * perMin,
+        (flux("ALT") + flux("GOT1") + flux("SDS") + flux("TAT") + flux("BCKDH")) * perMin,
+        flux("PAH") * perMin,
+        conc("phe_c"),
     };
 }
 
