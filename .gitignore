@@ -1,0 +1,33 @@
+# Motor
+engine/build/
+engine/build-win/
+*.o
+*.a
+*.so
+
+# Copias que genera scripts/build.sh (se regeneran desde engine/ y data/)
+unity/Assets/Plugins/x86_64/libcellengine.so
+unity/Assets/Plugins/x86_64/cellengine.dll
+unity/Assets/StreamingAssets/hepatocyte.json
+unity/Assets/StreamingAssets/hepatocyte.json.meta
+
+# Unity
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Oo]bj/
+unity/[Ll]ogs/
+unity/[Uu]ser[Ss]ettings/
+unity/[Bb]uild/
+unity/[Bb]uilds/
+unity/*.csproj
+unity/*.sln
+unity/.vs/
+unity/.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Varios
+*.log
+.DS_Store
