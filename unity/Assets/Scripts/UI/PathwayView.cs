@@ -8,7 +8,11 @@
 //    avanzan en el sentido del flujo neto. Junto a cada una: la enzima (con sus vitaminas) y los
 //    cosustratos → coproductos (ATP → ADP, NAD⁺ → NADH, CO₂…). Las proteínas de membrana se dibujan
 //    sobre la membrana y las bombas de protones con una flecha «n H⁺».
-//  · Escala: se ajusta al ancho; los botones o Ctrl + rueda acercan y arrastrar desplaza.
+//  · Escala: se ajusta al ancho; la rueda (Ctrl + rueda en el panel lateral) acerca hacia el punto
+//    bajo el cursor y arrastrar desplaza.
+//  · Enlaces entre rutas: bajo los productos finales «continúa en …» y bajo los sustratos iniciales
+//    «procede de …»; la insignia «↔ n» abre la lista de rutas que comparten el metabolito. Al pulsar
+//    uno se abre esa ruta con el mismo compuesto resaltado (CellUI.NavigateTo).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +27,8 @@ namespace Cell.UI
     {
         public event Action<ReactionInfo, int> ReactionSelected;
         public event Action<GraphNode> NodeSelected;
+        /// <summary>Clic en un enlace a otra ruta: (id de la ruta, nodo de partida).</summary>
+        public event Action<string, GraphNode> LinkSelected;
 
         // geometría a escala 1 (luego se escala todo el lienzo)
         const float NodeW = 156, NodeH = 136, UX = 250, UY = 205, PadX = 120, PadY = 70;
@@ -36,15 +42,36 @@ namespace Cell.UI
         readonly List<(GraphEdge e, VisualElement label, Label side, Label protons)> edgeEls = new List<(GraphEdge, VisualElement, Label, Label)>();
         readonly List<(VisualElement el, BandInfo band)> bandLabels = new List<(VisualElement, BandInfo)>();
         readonly List<Label> loopLabels = new List<Label>();
+        readonly Dictionary<GraphNode, VisualElement> linkEls = new Dictionary<GraphNode, VisualElement>();
+        VisualElement linkMenu;
+        GraphNode goal;            // compuesto resaltado al llegar desde otra ruta
+        float goalUntil;
         float minX, minY, contentW, contentH;
-        float scale = 1, zoom = 1, panX;
+        float scale = 1, zoom = 1, panX, panY;
         float phase;
         readonly float minFit;
         string selectedReaction;
         int selectedStep = -1;
         bool dragging;
         Vector2 dragStart;
-        float dragPan0;
+        Vector2 dragPan0;
+
+        /// <summary>
+        /// Vista con alto propio (presentación): el diagrama se desplaza dentro de ella en los dos ejes
+        /// y la rueda acerca sin Ctrl. Si es false, el alto sigue al diagrama y desplaza el panel que lo contiene.
+        /// </summary>
+        public bool Viewport
+        {
+            get => viewport;
+            set
+            {
+                viewport = value;
+                if (value) { style.flexGrow = 1; style.height = StyleKeyword.Null; }
+                else style.flexGrow = StyleKeyword.Null;
+                Rescale();
+            }
+        }
+        bool viewport;
 
         /// <param name="large">Vista de presentación (ancho mayor: admite más escala).</param>
         public PathwayView(bool large = false)
@@ -78,9 +105,11 @@ namespace Cell.UI
         {
             model = m;
             canvas.Clear();
-            nodeEls.Clear(); nodeValues.Clear(); edgeEls.Clear(); bandLabels.Clear(); loopLabels.Clear();
-            selectedReaction = null; selectedStep = -1; panX = 0;
+            nodeEls.Clear(); nodeValues.Clear(); edgeEls.Clear(); bandLabels.Clear(); loopLabels.Clear(); linkEls.Clear();
+            linkMenu = null; goal = null;
+            selectedReaction = null; selectedStep = -1; panX = 0; panY = 0;
             if (p == null) { graph = null; return; }
+            if (graph?.Pathway != p) zoom = 1f;   // otra ruta: se empieza con la escala de ajuste
             graph = PathwayGraph.Build(m, p);
 
             var b = graph.Bounds;
@@ -100,6 +129,11 @@ namespace Cell.UI
             }
 
             foreach (var n in graph.Nodes.Values) canvas.Add(MakeNode(n));
+            foreach (var n in graph.Nodes.Values)
+            {
+                var l = MakeLinks(n);
+                if (l != null) { canvas.Add(l); linkEls[n] = l; }
+            }
 
             foreach (var e in graph.Edges)
             {
@@ -165,14 +199,94 @@ namespace Cell.UI
             node.Add(name); node.Add(val);
             if (n.OtherPathways.Count > 0)
             {
-                var badge = new Label("↔ " + n.OtherPathways.Count) { pickingMode = PickingMode.Ignore };
+                var badge = new Label("↔ " + n.OtherPathways.Count) { tooltip = "Rutas que comparten este metabolito: clic para ir a una de ellas" };
                 badge.AddToClassList("pw-link-badge");
+                badge.RegisterCallback<ClickEvent>(ev => { if (!dragMoved) ToggleLinkMenu(n); ev.StopPropagation(); });
                 node.Add(badge);
             }
             node.RegisterCallback<ClickEvent>(ev => { if (!dragMoved) NodeSelected?.Invoke(n); ev.StopPropagation(); });
             nodeEls[n] = node;
             if (!n.Virtual) nodeValues[n] = val;
             return node;
+        }
+
+        const float LinkW = NodeW + 44;
+
+        /// <summary>
+        /// Enlaces explícitos bajo un producto final («continúa en …») o un sustrato inicial
+        /// («procede de …»): hasta dos rutas y «+n» para ver las demás.
+        /// </summary>
+        VisualElement MakeLinks(GraphNode n)
+        {
+            if (n.OtherPathways.Count == 0) return null;
+            // productos que siguen en otra ruta (o productos finales) y sustratos iniciales
+            bool outgoing = n.Continues.Count > 0 && !n.Source || n.Sink;
+            bool incoming = !outgoing && n.Source;
+            if (!outgoing && !incoming) return null;
+            var list = outgoing ? n.Continues : n.Origins;
+            if (list.Count == 0) list = n.OtherPathways;
+            var box = new VisualElement();
+            box.AddToClassList("pw-links");
+            box.AddToClassList(outgoing ? "pw-links-out" : "pw-links-in");
+            box.style.width = LinkW;
+            var head = new Label(outgoing ? "continúa en ▸" : "◂ procede de") { pickingMode = PickingMode.Ignore };
+            head.AddToClassList("pw-links-head");
+            box.Add(head);
+            int shown = Math.Min(2, list.Count);
+            for (int i = 0; i < shown; i++)
+            {
+                string pid = list[i];
+                box.Add(LinkButton(n, pid, PathwayName(pid)));
+            }
+            if (n.OtherPathways.Count > shown)
+            {
+                var more = new Label($"+{n.OtherPathways.Count - shown} rutas más…") { tooltip = "Ver todas las rutas conectadas" };
+                more.AddToClassList("pw-link-more");
+                more.RegisterCallback<ClickEvent>(ev => { if (!dragMoved) ToggleLinkMenu(n); ev.StopPropagation(); });
+                box.Add(more);
+            }
+            return box;
+        }
+
+        Label LinkButton(GraphNode n, string pid, string name)
+        {
+            var b = new Label(name) { tooltip = $"Abrir «{name}» y localizar {n.Name} en ella" };
+            b.AddToClassList("pw-link");
+            var q = model?.Pathway(pid);
+            if (q != null) b.style.borderLeftColor = q.Color;
+            b.RegisterCallback<ClickEvent>(ev =>
+            {
+                if (dragMoved) return;
+                CloseLinkMenu();
+                LinkSelected?.Invoke(pid, n);
+                ev.StopPropagation();
+            });
+            return b;
+        }
+
+        /// <summary>Lista desplegable con todas las rutas que comparten el metabolito.</summary>
+        void ToggleLinkMenu(GraphNode n)
+        {
+            bool same = linkMenu != null && (GraphNode)linkMenu.userData == n;
+            CloseLinkMenu();
+            if (same) return;
+            linkMenu = new VisualElement { userData = n };
+            linkMenu.AddToClassList("pw-menu");
+            var t = new Label($"{ShortName(n)} también participa en:") { pickingMode = PickingMode.Ignore };
+            t.AddToClassList("pw-links-head");
+            linkMenu.Add(t);
+            for (int i = 0; i < n.OtherPathways.Count; i++) linkMenu.Add(LinkButton(n, n.OtherPathways[i], n.OtherNames[i]));
+            var p = NodePos(n);
+            linkMenu.style.left = p.x + NodeW * 0.5f - 8;
+            linkMenu.style.top = p.y - NodeH * 0.5f;
+            linkMenu.RegisterCallback<ClickEvent>(ev => ev.StopPropagation());
+            canvas.Add(linkMenu);
+        }
+
+        void CloseLinkMenu()
+        {
+            linkMenu?.RemoveFromHierarchy();
+            linkMenu = null;
         }
 
         VisualElement MakeEnzymeLabel(GraphEdge e)
@@ -235,6 +349,37 @@ namespace Cell.UI
 
         public void SelectReaction(string id, int step = -1) { selectedReaction = id; selectedStep = step; RefreshSelection(); }
 
+        /// <summary>Tarjeta de un nodo (para desplazar el panel hasta ella).</summary>
+        public VisualElement NodeElement(GraphNode n) => n != null && nodeEls.TryGetValue(n, out var el) ? el : null;
+
+        /// <summary>
+        /// Resalta durante unos segundos el compuesto con ese id base y, si la vista tiene alto propio,
+        /// lo centra (acercando si el diagrama está muy reducido). Devuelve el nodo o null.
+        /// </summary>
+        public GraphNode HighlightNode(string baseId)
+        {
+            if (goal != null && nodeEls.TryGetValue(goal, out var old)) old.RemoveFromClassList("pw-node-goal");
+            goal = graph?.FindNode(baseId);
+            if (goal == null) return null;
+            goalUntil = Time.realtimeSinceStartup + 7f;
+            nodeEls[goal].AddToClassList("pw-node-goal");
+            var target = goal;
+            schedule.Execute(() => CenterOn(target)).ExecuteLater(40);
+            return goal;
+        }
+
+        void CenterOn(GraphNode n)
+        {
+            if (n == null || graph == null || n != goal) return;
+            float w = contentRect.width, h = viewport ? contentRect.height : 0;
+            if (float.IsNaN(w) || w < 50) return;
+            if (viewport && scale < 0.7f) { zoom = Mathf.Clamp(zoom * 0.8f / scale, 0.4f, 3f); Rescale(); }
+            var c = NodePos(n);
+            panX = w * 0.5f - c.x * scale;
+            if (viewport) panY = h * 0.5f - c.y * scale;
+            ClampPan();
+        }
+
         void RefreshSelection()
         {
             foreach (var x in edgeEls)
@@ -261,8 +406,30 @@ namespace Cell.UI
 
         public void SetZoom(float z)
         {
+            // botones + / −: acerca hacia el centro de lo que se ve
+            var r = contentRect;
+            if (float.IsNaN(r.width) || r.width < 50) { zoom = Mathf.Clamp(z, 0.4f, 3f); Rescale(); return; }
+            ZoomAround(z, new Vector2(r.width * 0.5f, viewport ? r.height * 0.5f : 0));
+        }
+
+        /// <summary>Cambia el zoom dejando fijo el punto del diagrama que está en <paramref name="at"/> (coordenadas de la vista).</summary>
+        void ZoomAround(float z, Vector2 at)
+        {
+            if (graph == null) return;
+            var c = (at - new Vector2(panX, panY)) / scale;       // punto del diagrama (escala 1)
+            float old = scale;
             zoom = Mathf.Clamp(z, 0.4f, 3f);
             Rescale();
+            panX = at.x - c.x * scale;
+            if (viewport) panY = at.y - c.y * scale;
+            ClampPan();
+            if (!viewport && Mathf.Abs(scale - old) > 1e-4f)
+            {
+                // el alto de la vista cambia: el panel que la contiene se desplaza para dejar fijo el punto
+                var sv = GetFirstAncestorOfType<ScrollView>();
+                float dy = c.y * (scale - old);
+                if (sv != null) schedule.Execute(() => sv.scrollOffset = new Vector2(sv.scrollOffset.x, sv.scrollOffset.y + dy)).ExecuteLater(30);
+            }
         }
 
         void Rescale()
@@ -271,20 +438,33 @@ namespace Cell.UI
             float w = contentRect.width;
             if (float.IsNaN(w) || w < 50) return;
             float fit = Mathf.Clamp(w / contentW, minFit, 1.1f);
-            if (FitAll && fitHeight > 50) fit = Mathf.Clamp(Mathf.Min(w / contentW, (fitHeight - 4) / contentH), 0.2f, 1.6f);
+            float hAvail = viewport ? contentRect.height : fitHeight;
+            if (FitAll && hAvail > 50) fit = Mathf.Clamp(Mathf.Min(w / contentW, (hAvail - 4) / contentH), 0.2f, 1.6f);
             scale = fit * zoom;
             canvas.style.scale = new Scale(new Vector3(scale, scale, 1));
-            float h = contentH * scale;
-            if (Mathf.Abs(resolvedStyle.height - h) > 1f) style.height = h;
+            if (!viewport)
+            {
+                float h = contentH * scale;
+                if (Mathf.Abs(resolvedStyle.height - h) > 1f) style.height = h;
+            }
             ClampPan();
         }
 
         void ClampPan()
         {
             float w = contentRect.width;
+            if (float.IsNaN(w)) return;
             float extra = contentW * scale - w;
             panX = extra > 0 ? Mathf.Clamp(panX, -extra, 0) : (w - contentW * scale) * 0.5f;
+            if (viewport)
+            {
+                float h = contentRect.height;
+                float extraY = contentH * scale - h;
+                panY = float.IsNaN(h) ? 0 : extraY > 0 ? Mathf.Clamp(panY, -extraY, 0) : extraY * -0.5f;
+            }
+            else panY = 0;
             canvas.style.left = panX;
+            canvas.style.top = panY;
         }
 
         void PlaceAll()
@@ -294,6 +474,12 @@ namespace Cell.UI
                 var p = NodePos(kv.Key);
                 kv.Value.style.left = p.x - NodeW * 0.5f;
                 kv.Value.style.top = p.y - NodeH * 0.5f;
+            }
+            foreach (var kv in linkEls)
+            {
+                var p = NodePos(kv.Key);
+                kv.Value.style.left = p.x - LinkW * 0.5f;
+                kv.Value.style.top = p.y + NodeH * 0.5f + 3;
             }
             foreach (var (el, band) in bandLabels)
             {
@@ -315,6 +501,12 @@ namespace Cell.UI
             {
                 var c = NodePos(n);
                 blocked.Add(new Rect(c.x - NodeW * 0.5f - 3, c.y - NodeH * 0.5f - 3, NodeW + 6, NodeH + 6));
+            }
+            foreach (var kv in linkEls)
+            {
+                var c = NodePos(kv.Key);
+                int rows = kv.Value.childCount;
+                blocked.Add(new Rect(c.x - LinkW * 0.5f - 2, c.y + NodeH * 0.5f, LinkW + 4, 8 + rows * 19));
             }
             foreach (var x in edgeEls)
                 if (x.e.Membrane && x.e.FixedHub.HasValue)
@@ -396,16 +588,26 @@ namespace Cell.UI
 
         void OnWheel(WheelEvent ev)
         {
-            if (!ev.ctrlKey && !ev.commandKey) return;      // sin Ctrl: desplaza el panel
-            SetZoom(zoom * (ev.delta.y > 0 ? 0.9f : 1.1f));
+            bool ctrl = ev.ctrlKey || ev.commandKey;
+            if (viewport && ev.shiftKey)
+            {
+                // Mayús + rueda: desplazamiento vertical
+                panY -= ev.delta.y * 30f;
+                ClampPan();
+                ev.StopPropagation();
+                return;
+            }
+            if (!viewport && !ctrl) return;      // panel lateral sin Ctrl: desplaza el panel
+            ZoomAround(zoom * (ev.delta.y > 0 ? 0.85f : 1.18f), this.WorldToLocal(ev.mousePosition));
             ev.StopPropagation();
         }
 
         void OnPointerDown(PointerDownEvent ev)
         {
             if (ev.button != 0 || ev.target != canvas) return;   // se arrastra desde el fondo
+            CloseLinkMenu();
             dragging = true; dragMoved = false;
-            dragStart = ev.position; dragPan0 = panX;
+            dragStart = ev.position; dragPan0 = new Vector2(panX, panY);
             canvas.CapturePointer(ev.pointerId);
         }
 
@@ -414,7 +616,8 @@ namespace Cell.UI
             if (!dragging) return;
             var d = (Vector2)ev.position - dragStart;
             if (d.magnitude > 4) dragMoved = true;
-            panX = dragPan0 + d.x;
+            panX = dragPan0.x + d.x;
+            if (viewport) panY = dragPan0.y + d.y;
             ClampPan();
         }
 
@@ -437,6 +640,15 @@ namespace Cell.UI
             {
                 double f = s.EnzymeFactors[x.e.Reaction.Index];
                 x.label.EnableInClassList("pw-enzyme-deficient", f < 0.5);
+            }
+            if (goal != null && nodeEls.TryGetValue(goal, out var ge))
+            {
+                if (Time.realtimeSinceStartup > goalUntil) { ge.RemoveFromClassList("pw-node-goal"); ge.style.borderTopColor = ge.style.borderBottomColor = ge.style.borderLeftColor = ge.style.borderRightColor = StyleKeyword.Null; goal = null; }
+                else
+                {
+                    var c = Color.Lerp(new Color(1f, 0.85f, 0.2f), Color.white, 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 6f));
+                    ge.style.borderTopColor = ge.style.borderBottomColor = ge.style.borderLeftColor = ge.style.borderRightColor = c;
+                }
             }
             canvas.MarkDirtyRepaint();
         }

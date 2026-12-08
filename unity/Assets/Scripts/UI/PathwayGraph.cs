@@ -21,6 +21,16 @@ namespace Cell.UI
         public bool Virtual => SpeciesIndex < 0;
         public List<string> OtherPathways = new List<string>();
         public List<string> OtherNames = new List<string>();
+        /// <summary>Producto final de la ruta (solo sale de reacciones): continúa en otras rutas.</summary>
+        public bool Sink;
+        /// <summary>Sustrato inicial de la ruta (solo entra en reacciones): procede de otras rutas.</summary>
+        public bool Source;
+        /// <summary>Rutas distintas de esta que consumen el compuesto con reacciones propias (continuación).</summary>
+        public List<string> Continues = new List<string>();
+        /// <summary>Rutas distintas de esta que lo producen con reacciones propias (procedencia).</summary>
+        public List<string> Origins = new List<string>();
+        /// <summary>Id base del nodo (sin «@n»), el que se busca en otras rutas.</summary>
+        public string BaseId => Engine.Didactic.BaseId(Id);
     }
 
     public sealed class GraphEdge
@@ -77,6 +87,31 @@ namespace Cell.UI
                     if (!l.Contains(q.Id)) l.Add(q.Id);
                 }
             }
+
+            // especie → rutas en las que se consume (sustrato) o se produce (producto), en el sentido escrito
+            var consumedIn = new Dictionary<string, HashSet<string>>();
+            var producedIn = new Dictionary<string, HashSet<string>>();
+            void Mark(Dictionary<string, HashSet<string>> d, string sp, string pid)
+            {
+                if (sp == null) return;
+                if (!d.TryGetValue(sp, out var set)) d[sp] = set = new HashSet<string>();
+                set.Add(pid);
+            }
+            foreach (var q in m.Pathways)
+                foreach (var rid in q.Reactions)
+                {
+                    int ri = m.ReactionIndex(rid);
+                    if (ri < 0) continue;
+                    foreach (var t in m.Reactions[ri].Substrates) Mark(consumedIn, t.Species, q.Id);
+                    foreach (var t in m.Reactions[ri].Products) Mark(producedIn, t.Species, q.Id);
+                    var dr0 = Engine.Didactic.Reaction(rid);
+                    if (dr0 != null)
+                        foreach (var st in dr0.Steps)
+                        {
+                            foreach (var x in st.From) Mark(consumedIn, Engine.Didactic.BaseId(x), q.Id);
+                            foreach (var x in st.To) Mark(producedIn, Engine.Didactic.BaseId(x), q.Id);
+                        }
+                }
 
             foreach (var kv in layout)
             {
@@ -148,6 +183,57 @@ namespace Cell.UI
                 g.Edges.Add(edge);
             }
 
+            // continuación y procedencia: rutas que consumen o producen el compuesto con reacciones que no
+            // son de esta ruta. Se descartan las que comparten la mitad de sus reacciones con ella
+            // (glucólisis y gluconeogénesis, por ejemplo): son la misma vía en sentido contrario.
+            var mine = new HashSet<string>(p.Reactions);
+            var cont = new Dictionary<string, HashSet<string>>();
+            var orig = new Dictionary<string, HashSet<string>>();
+            foreach (var q in m.Pathways)
+            {
+                if (q.Id == p.Id || q.Id == "intercambio" || q.Id == "senalizacion" || q.Reactions.Count == 0) continue;
+                int shared = q.Reactions.Count(mine.Contains);
+                if (shared >= 0.5f * Mathf.Min(q.Reactions.Count, Mathf.Max(1, p.Reactions.Count))) continue;
+                foreach (var rid in q.Reactions)
+                {
+                    if (mine.Contains(rid)) continue;
+                    int ri = m.ReactionIndex(rid);
+                    if (ri < 0) continue;
+                    foreach (var t in m.Reactions[ri].Substrates) Mark(cont, t.Species, q.Id);
+                    foreach (var t in m.Reactions[ri].Products) Mark(orig, t.Species, q.Id);
+                    var dr0 = Engine.Didactic.Reaction(rid);
+                    if (dr0 != null)
+                        foreach (var st in dr0.Steps)
+                        {
+                            foreach (var x in st.From) Mark(cont, Engine.Didactic.BaseId(x), q.Id);
+                            foreach (var x in st.To) Mark(orig, Engine.Didactic.BaseId(x), q.Id);
+                        }
+                }
+            }
+
+            // productos finales y sustratos iniciales; las rutas conectadas se ordenan para que primero
+            // vayan las que continúan con el compuesto (productos) o las que lo aportan (sustratos)
+            var outs = new HashSet<GraphNode>();
+            var ins = new HashSet<GraphNode>();
+            foreach (var e in g.Edges) { foreach (var n in e.From) outs.Add(n); foreach (var n in e.To) ins.Add(n); }
+            foreach (var n in g.Nodes.Values)
+            {
+                n.Sink = ins.Contains(n) && !outs.Contains(n);
+                n.Source = outs.Contains(n) && !ins.Contains(n);
+                foreach (var q in n.OtherPathways)
+                {
+                    if (cont.TryGetValue(n.BaseId, out var cs) && cs.Contains(q)) n.Continues.Add(q);
+                    if (orig.TryGetValue(n.BaseId, out var os) && os.Contains(q)) n.Origins.Add(q);
+                }
+                if (n.OtherPathways.Count < 2) continue;
+                var pref = n.Source ? producedIn : consumedIn;
+                pref.TryGetValue(n.BaseId, out var good);
+                var order = Enumerable.Range(0, n.OtherPathways.Count)
+                    .OrderBy(i => good != null && good.Contains(n.OtherPathways[i]) ? 0 : 1).ThenBy(i => i).ToList();
+                n.OtherPathways = order.Select(i => n.OtherPathways[i]).ToList();
+                n.OtherNames = order.Select(i => n.OtherNames[i]).ToList();
+            }
+
             // aristas paralelas (mismos extremos): se separan para que no se tapen
             var groups = new Dictionary<string, int>();
             foreach (var e in g.Edges)
@@ -196,6 +282,14 @@ namespace Cell.UI
                 h += n * (0.32f * ((e.Parallel + 1) / 2) * (e.Parallel % 2 == 1 ? 1 : -1));
             }
             return h;
+        }
+
+        /// <summary>Primer nodo que representa una especie (id base, sin «@n»).</summary>
+        public GraphNode FindNode(string baseId)
+        {
+            if (baseId == null) return null;
+            foreach (var n in Nodes.Values) if (n.BaseId == baseId) return n;
+            return null;
         }
 
         /// <summary>Compartimento (banda) en una fila de la cuadrícula.</summary>

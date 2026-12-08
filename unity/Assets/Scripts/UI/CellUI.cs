@@ -46,7 +46,7 @@ namespace Cell.UI
         // vista de la ruta (presentación): diagrama 2D grande o escena 3D, junto al orgánulo o a pantalla completa
         VisualElement focusPanel, focusChips, leader, focusBody, center;
         Label focusTitle, focusDesc, focusSummary;
-        ScrollView focusScroll;
+        VisualElement focusScroll;
         PathwayView focusView;
         Stage3DView stageView;
         PathwayStage stage;
@@ -55,9 +55,43 @@ namespace Cell.UI
         ScrollView rightScroll, leftScroll;
         VisualElement leftRail, rightRail, leftWrap, rightWrap;
         Label pathwaySummary;
+        // lugares de la célula donde transcurre la ruta elegida (marcadores sobre la escena 3D)
+        VisualElement placesRow;
+        readonly List<string> places = new List<string>();
+        readonly List<Label> placeLabels = new List<Label>();
+        float placeLinesUntil;
+        bool placesHover;
+        Dictionary<string, List<Transform>> organelleObjects;
+        // navegación entre rutas enlazadas
+        readonly List<(string pathway, string node)> history = new List<(string, string)>();
+        Button backButton, focusBack;
 
         /// <summary>Desplaza el panel derecho hasta la ficha (metabolito o enzima) recién abierta.</summary>
-        void RevealDetails() => reactionDetails.schedule.Execute(() => { if (rightScroll.style.display != DisplayStyle.None) rightScroll.ScrollTo(reactionDetails); }).ExecuteLater(60);
+        void RevealDetails() => reactionDetails.schedule.Execute(() => { if (rightWrap.style.display != DisplayStyle.None) ScrollToElement(rightScroll, reactionDetails, false); }).ExecuteLater(60);
+
+        /// <summary>Lleva el panel derecho al principio (diagrama completo de la ruta).</summary>
+        void RevealDiagram() => rightScroll.scrollOffset = Vector2.zero;
+
+        /// <summary>Alto máximo que se puede desplazar un panel (contenido menos parte visible).</summary>
+        static float MaxScroll(ScrollView sv)
+        {
+            float h = sv.contentContainer.layout.height, vh = sv.contentViewport.layout.height;
+            return float.IsNaN(h) || float.IsNaN(vh) ? 0 : Mathf.Max(0, h - vh);
+        }
+
+        /// <summary>
+        /// Desplaza el panel hasta un elemento calculando la posición a mano. ScrollView.ScrollTo dejaba
+        /// el panel derecho bloqueado abajo: tras abrir una ficha no se podía volver a subir al diagrama.
+        /// </summary>
+        static void ScrollToElement(ScrollView sv, VisualElement el, bool center)
+        {
+            if (el == null || el.panel == null) return;
+            float y = el.ChangeCoordinatesTo(sv.contentContainer, Vector2.zero).y;
+            float vh = sv.contentViewport.layout.height;
+            float h = el.worldBound.height;
+            float target = center ? y + h * 0.5f - vh * 0.5f : y - 8;
+            sv.scrollOffset = new Vector2(sv.scrollOffset.x, Mathf.Clamp(target, 0, MaxScroll(sv)));
+        }
 
         /// <summary>Desplazamiento con la rueda fiable (paso grande) aunque el puntero esté sobre controles hijos.</summary>
         static void WheelScroll(ScrollView sv)
@@ -66,11 +100,12 @@ namespace Cell.UI
             sv.verticalScrollerVisibility = ScrollerVisibility.AlwaysVisible;
             sv.RegisterCallback<WheelEvent>(ev =>
             {
-                if (ev.ctrlKey) return;   // Ctrl + rueda: zoom del diagrama
-                var sc = sv.verticalScroller;
-                float before = sc.value;
-                sc.value = Mathf.Clamp(sc.value + ev.delta.y * 40f, sc.lowValue, sc.highValue);
-                if (sc.value != before) ev.StopPropagation();
+                if (ev.ctrlKey || ev.commandKey) return;   // Ctrl + rueda: zoom del diagrama
+                float before = sv.scrollOffset.y;
+                float after = Mathf.Clamp(before + ev.delta.y * 40f, 0, MaxScroll(sv));
+                if (Mathf.Abs(after - before) < 0.01f) return;
+                sv.scrollOffset = new Vector2(sv.scrollOffset.x, after);
+                ev.StopPropagation();
             }, TrickleDown.TrickleDown);
         }
         float slowTimer, fpsSmoothed = 60;
@@ -195,8 +230,10 @@ namespace Cell.UI
             tools.AddToClassList("focus-tools");
             btn2D = ToolButton(tools, "2D", "Diagrama plano con las estructuras químicas", () => SetFocus3D(false));
             btn3D = ToolButton(tools, "3D", "Escena 3D de la ruta dentro de su compartimento", () => SetFocus3D(true));
-            ToolButton(tools, "−", "Alejar (también Ctrl + rueda en 2D, rueda en 3D)", () => ZoomFocus(0.8f));
-            ToolButton(tools, "+", "Acercar", () => ZoomFocus(1.25f));
+            focusBack = ToolButton(tools, "← Volver", "Volver a la ruta anterior", GoBack);
+            focusBack.style.display = DisplayStyle.None;
+            ToolButton(tools, "−", "Alejar (también la rueda del ratón, hacia el punto bajo el cursor)", () => ZoomFocus(0.8f));
+            ToolButton(tools, "+", "Acercar (también la rueda del ratón, hacia el punto bajo el cursor)", () => ZoomFocus(1.25f));
             btnFit = ToolButton(tools, "Ver todo", "Alterna entre ver la ruta entera y ajustarla al ancho (más legible)", ResetFocusView);
             btnSpin = ToolButton(tools, "Girar", "Giro automático de la escena 3D", () => { if (stage != null) { stage.autoRotate = !stage.autoRotate; btnSpin.EnableInClassList("chip-active", stage.autoRotate); } });
             btnMax = ToolButton(tools, "Pantalla completa", "Ampliar la vista a toda la ventana (F)", () => SetFocusMax(!focusMax));
@@ -216,16 +253,17 @@ namespace Cell.UI
             focusBody = new VisualElement();
             focusBody.AddToClassList("focus-body");
             focusPanel.Add(focusBody);
-            focusScroll = new ScrollView(ScrollViewMode.Vertical);
+            // el diagrama se mueve dentro de su propio marco: la rueda acerca hacia el cursor y
+            // arrastrar lo desplaza en los dos ejes
+            focusScroll = new VisualElement();
             focusScroll.AddToClassList("focus-scroll");
-            WheelScroll(focusScroll);
-            focusView = new PathwayView(true);
+            focusView = new PathwayView(true) { Viewport = true };
             focusView.ReactionSelected += (r, step) => { pathwayView.SelectReaction(r.Id, step); ShowReaction(r, step); ShowTab("Ruta"); RevealDetails(); };
             focusView.NodeSelected += ShowNode;
+            focusView.LinkSelected += NavigateTo;
             focusScroll.Add(focusView);
-            focusScroll.RegisterCallback<GeometryChangedEvent>(_ => focusView.FitHeight = focusScroll.contentViewport.layout.height);
             focusBody.Add(focusScroll);
-            var hint = new Label("Clic en un metabolito: su estructura, concentración y rutas conectadas · clic en una enzima: ecuación, cofactores, cinética y deficiencias (panel derecho) · arrastrar: desplazar · Esc: cerrar");
+            var hint = new Label("Rueda: acercar hacia el cursor · arrastrar: desplazar · Mayús + rueda: subir y bajar · clic en un metabolito: estructura, concentración y rutas conectadas · «continúa en» / «↔ n»: ir a la ruta enlazada · clic en una enzima: su ficha · Esc: cerrar");
             hint.AddToClassList("hint");
             focusPanel.Add(hint);
             center.Add(focusPanel);
@@ -298,6 +336,7 @@ namespace Cell.UI
             if (p == null) return;
             focusOpen = true;
             focusPanel.style.display = DisplayStyle.Flex;
+            leader.MarkDirtyRepaint();
             focusTitle.text = selectedOrganelle != null && FocusHas(pathwayId) ? $"{organelleTitle.text} · {p.Name}" : p.Name;
             focusView.SetPathway(model, p);
             focusDesc.text = $"{p.Chapter}. {p.Description}";
@@ -308,6 +347,7 @@ namespace Cell.UI
             if (focus3D) stageView.SetPathway(PathwayGraph.Build(model, p));
             stage?.SetActive(focus3D);
             if (pathwayView.Pathway != p) SelectPathway(pathwayId);
+            UpdateHighlight();
         }
 
         public void ExportDiagrams(string dir, float scale) => StartCoroutine(DiagramExporter.Export(model, runner, snap, dir, scale));
@@ -347,10 +387,12 @@ namespace Cell.UI
             if (focusMax) SetFocusMax(false);
             leader.MarkDirtyRepaint();
             ClearLineOfSight();
+            UpdateHighlight();
         }
 
         void DrawLeader(MeshGenerationContext ctx)
         {
+            DrawPlaces(ctx);
             if (!focusOpen || focusMax || selectedOrganelle == null || selectedOrganelle == "membrana" || Camera.main == null) return;
             var sp = Camera.main.WorldToScreenPoint(selectedPoint);
             if (sp.z <= 0) return;
@@ -371,6 +413,211 @@ namespace Cell.UI
             p.LineTo(new Vector2(b.x - 30, b.y));
             p.LineTo(b);
             p.Stroke();
+        }
+
+        // ---------------------------------------------------------------- dónde ocurre la ruta
+        /// <summary>Orgánulos donde transcurre una ruta: el principal primero y luego los del modelo que la citan.</summary>
+        List<string> PathwayPlaces(PathwayInfo p)
+        {
+            var l = new List<string>();
+            if (p == null) return l;
+            if (!string.IsNullOrEmpty(p.Organelle) && model.Organelle(p.Organelle) != null) l.Add(p.Organelle);
+            foreach (var o in model.Organelles) if (o.Pathways.Contains(p.Id) && !l.Contains(o.Id)) l.Add(o.Id);
+            return l;
+        }
+
+        Dictionary<string, List<Transform>> OrganelleObjects()
+        {
+            if (organelleObjects != null) return organelleObjects;
+            organelleObjects = new Dictionary<string, List<Transform>>();
+            foreach (var t in cellRoot.GetComponentsInChildren<OrganelleTag>(true))
+            {
+                if (!organelleObjects.TryGetValue(t.organelleId, out var l)) organelleObjects[t.organelleId] = l = new List<Transform>();
+                l.Add(t.transform);
+            }
+            return organelleObjects;
+        }
+
+        /// <summary>
+        /// Ejemplar representativo de un orgánulo: de los que se ven, el más cercano al centro de la
+        /// vista 3D (hay cientos de mitocondrias); null para la membrana y el citosol, que lo envuelven todo.
+        /// </summary>
+        Transform PlaceObject(string id, out Vector2 screen)
+        {
+            screen = default;
+            var cam3 = Camera.main;
+            if (cam3 == null || id == "membrana" || id == "citosol" || !OrganelleObjects().TryGetValue(id, out var list)) return null;
+            Transform best = null;
+            float bestD = float.MaxValue;
+            var mid = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
+            foreach (var t in list)
+            {
+                if (t == null) continue;
+                var sp = cam3.WorldToScreenPoint(t.position);
+                if (sp.z <= 0) continue;
+                float d = ((Vector2)sp - mid).sqrMagnitude;
+                bool onScreen = sp.x > 0 && sp.x < Screen.width && sp.y > 0 && sp.y < Screen.height;
+                if (!onScreen) d += 1e12f;
+                if (d < bestD) { bestD = d; best = t; screen = sp; }
+            }
+            return best;
+        }
+
+        /// <summary>Chips «dónde ocurre» de la ruta del panel derecho.</summary>
+        void UpdatePlaces(PathwayInfo p)
+        {
+            places.Clear();
+            places.AddRange(PathwayPlaces(p));
+            placesRow.Clear();
+            var t = new Label("Ocurre en:");
+            t.AddToClassList("places-title");
+            placesRow.Add(t);
+            foreach (var id in places)
+            {
+                var o = model.Organelle(id);
+                string pid = p.Id, oid = id;
+                var b = new Button(() => GoToPlace(oid, pid)) { text = "◎ " + (o?.Name ?? id), tooltip = "Señalar y acercar a este lugar de la célula" };
+                b.AddToClassList("chip");
+                b.AddToClassList("place-chip");
+                placesRow.Add(b);
+            }
+            placeLinesUntil = Time.unscaledTime + 8f;
+            UpdateHighlight();
+        }
+
+        /// <summary>Vuela hasta el orgánulo donde transcurre la ruta y abre la ruta junto a él.</summary>
+        void GoToPlace(string organelleId, string pathwayId)
+        {
+            Transform t = null;
+            if (organelleId != "membrana" && organelleId != "citosol") t = PlaceObject(organelleId, out _);
+            else if (OrganelleObjects().TryGetValue(organelleId, out var l) && l.Count > 0) t = l[0];
+            var point = organelleId == "membrana" || t == null ? Vector3.zero : t.position;
+            SelectOrganelle(organelleId, point, t);
+            if (FocusHas(pathwayId)) OpenFocus(pathwayId);
+        }
+
+        /// <summary>Resalta (pulso) el orgánulo abierto o, si no hay ninguno, los lugares de la ruta elegida.</summary>
+        void UpdateHighlight()
+        {
+            if (visuals == null) return;
+            if (focusOpen && selectedOrganelle != null && !focusMax) visuals.Select(selectedOrganelle);
+            else visuals.Select(places);
+        }
+
+        /// <summary>Marcadores sobre la célula: anillo pulsante en cada lugar de la ruta y, unos segundos
+        /// después de elegirla (o al pasar el ratón por «Ocurre en»), una línea hasta el panel de rutas.</summary>
+        void DrawPlaces(MeshGenerationContext ctx)
+        {
+            int used = 0;
+            bool show = !focusOpen && places.Count > 0 && Camera.main != null && rightWrap.style.display != DisplayStyle.None;
+            if (show)
+            {
+                bool lines = placesHover || Time.unscaledTime < placeLinesUntil;
+                var p = ctx.painter2D;
+                var row = placesRow.worldBound;
+                var b = leader.WorldToLocal(new Vector2(row.xMin, row.center.y));
+                b.x = leader.layout.width;
+                float pulse = 12f + 4f * Mathf.Sin(Time.unscaledTime * 3f);
+                foreach (var id in places)
+                {
+                    if (PlaceObject(id, out var sp) == null) continue;
+                    if (sp.x < 0 || sp.x > Screen.width || sp.y < 0 || sp.y > Screen.height) continue;
+                    var a = leader.WorldToLocal(RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(sp.x, Screen.height - sp.y)));
+                    if (a.x < 0 || a.x > leader.layout.width) continue;
+                    var col = new Color(1f, 0.85f, 0.3f, 0.95f);
+                    p.strokeColor = col;
+                    p.lineWidth = 2.5f;
+                    p.BeginPath(); p.Arc(a, pulse, 0, 360); p.Stroke();
+                    p.lineWidth = 1.2f;
+                    p.BeginPath(); p.Arc(a, pulse + 7, 0, 360); p.Stroke();
+                    if (lines)
+                    {
+                        var dir = (b - a).normalized;
+                        p.strokeColor = new Color(1f, 0.85f, 0.3f, 0.6f);
+                        p.lineWidth = 1.5f;
+                        p.BeginPath(); p.MoveTo(a + dir * (pulse + 7)); p.LineTo(b); p.Stroke();
+                    }
+                    if (used >= placeLabels.Count)
+                    {
+                        var l = new Label { pickingMode = PickingMode.Ignore };
+                        l.AddToClassList("place-marker");
+                        leader.Add(l);
+                        placeLabels.Add(l);
+                    }
+                    var lab = placeLabels[used++];
+                    lab.text = model.Organelle(id)?.Name ?? id;
+                    lab.style.left = a.x + pulse + 10;
+                    lab.style.top = a.y - 10;
+                    lab.style.display = DisplayStyle.Flex;
+                }
+            }
+            for (int i = used; i < placeLabels.Count; i++) placeLabels[i].style.display = DisplayStyle.None;
+        }
+
+        /// <summary>Al elegir una ruta en el desplegable: si ninguno de sus lugares se ve, vuelve a la vista general.</summary>
+        void EnsurePlacesVisible()
+        {
+            if (focusOpen || places.Count == 0) return;
+            foreach (var id in places)
+            {
+                if (id == "membrana" || id == "citosol") return;
+                if (PlaceObject(id, out var sp) != null && sp.x > 0 && sp.x < Screen.width && sp.y > 0 && sp.y < Screen.height) return;
+            }
+            cam.ResetView();
+        }
+
+        // ---------------------------------------------------------------- navegación entre rutas
+        /// <summary>
+        /// Abre otra ruta desde un compuesto de la actual («continúa en», «↔ n» o «Conecta con las
+        /// rutas»): la ruta se muestra con ese mismo compuesto resaltado y centrado, y su ficha abierta.
+        /// </summary>
+        void NavigateTo(string pathwayId, GraphNode from) => NavigateTo(pathwayId, from?.BaseId, true);
+
+        void NavigateTo(string pathwayId, string baseId, bool remember)
+        {
+            var cur = pathwayView.Pathway;
+            if (model.Pathway(pathwayId) == null) return;
+            if (remember && cur != null && cur.Id != pathwayId)
+            {
+                history.Add((cur.Id, baseId));
+                if (history.Count > 30) history.RemoveAt(0);
+            }
+            SelectPathway(pathwayId);
+            if (focusOpen) OpenFocus(pathwayId);
+            UpdateBackButtons();
+            if (baseId == null) return;
+            var n = pathwayView.HighlightNode(baseId);
+            if (focusOpen)
+            {
+                if (focus3D) stageView?.FocusNode(baseId);
+                else focusView.HighlightNode(baseId);
+            }
+            if (n == null) return;
+            ShowNode(n, false);
+            // en el panel derecho se muestra el compuesto dentro del diagrama de la nueva ruta
+            var el = pathwayView.NodeElement(n);
+            rightScroll.schedule.Execute(() => ScrollToElement(rightScroll, el, true)).ExecuteLater(120);
+        }
+
+        void GoBack()
+        {
+            if (history.Count == 0) return;
+            var (pid, node) = history[history.Count - 1];
+            history.RemoveAt(history.Count - 1);
+            NavigateTo(pid, node, false);
+        }
+
+        void UpdateBackButtons()
+        {
+            bool any = history.Count > 0;
+            string name = any ? model.Pathway(history[history.Count - 1].pathway)?.Name : null;
+            foreach (var b in new[] { backButton, focusBack })
+            {
+                if (b == null) continue;
+                b.style.display = any ? DisplayStyle.Flex : DisplayStyle.None;
+                b.text = any && b == backButton ? $"← Volver a «{name}»" : "← Volver";
+                b.tooltip = any ? $"Volver a «{name}»" : "Volver a la ruta anterior";
+            }
         }
 
         /// <summary>Consume / produce / cofactores / vitaminas de una reacción o de un paso.</summary>
@@ -397,11 +644,14 @@ namespace Cell.UI
         }
 
         /// <summary>Clic en un nodo del diagrama: especie del modelo o intermediario didáctico.</summary>
-        void ShowNode(GraphNode n)
+        void ShowNode(GraphNode n) => ShowNode(n, true);
+
+        void ShowNode(GraphNode n, bool reveal)
         {
-            if (!n.Virtual) { ShowSpecies(model.Species[n.SpeciesIndex], n); return; }
+            if (!n.Virtual) { ShowSpecies(model.Species[n.SpeciesIndex], n, reveal); return; }
             selectedReaction = null;
             reactionDetails.Clear();
+            DetailsHeader();
             Text(reactionDetails, n.Name, "rx-title");
             Text(reactionDetails, $"{(string.IsNullOrEmpty(n.Formula) ? "" : n.Formula + " · ")}{(model.CompartmentNames.TryGetValue(n.Compartment ?? "", out var cn) ? cn : n.Compartment)}", "hint");
             var tex = StructureLibrary.Get(n.Id);
@@ -414,7 +664,16 @@ namespace Cell.UI
             Text(reactionDetails, "Intermediario enzimático: el modelo agrupa los pasos de esta secuencia en una sola reacción cinética, así que no tiene concentración propia; se dibuja para mostrar la química completa de la ruta.", "hint");
             PathwayLinks(n);
             ShowTab("Ruta");
-            RevealDetails();
+            if (reveal) RevealDetails();
+        }
+
+        /// <summary>Botón al principio de cada ficha para volver a ver la ruta entera en el panel derecho.</summary>
+        void DetailsHeader()
+        {
+            var b = new Button(RevealDiagram) { text = "↑ Ver la ruta completa", tooltip = "Subir al diagrama de la ruta" };
+            b.AddToClassList("btn");
+            b.AddToClassList("details-up");
+            reactionDetails.Add(b);
         }
 
         void PathwayLinks(GraphNode n)
@@ -422,14 +681,15 @@ namespace Cell.UI
             if (n == null || n.OtherPathways.Count == 0) return;
             var sec = new VisualElement();
             sec.AddToClassList("subsection");
-            Text(sec, "Conecta con las rutas", "section-title");
+            Text(sec, n.Sink ? "Continúa en las rutas" : n.Source ? "Procede de las rutas" : "Conecta con las rutas", "section-title");
+            Text(sec, $"Clic: abrir la ruta con «{n.Name}» resaltado. «← Volver» regresa a esta.", "hint");
             var w = new VisualElement();
             w.AddToClassList("wrap-row");
             for (int i = 0; i < n.OtherPathways.Count; i++)
             {
                 string pid = n.OtherPathways[i];
                 var q = model.Pathway(pid);
-                var b = new Button(() => { SelectPathway(pid); if (focusOpen) OpenFocus(pid); }) { text = n.OtherNames[i] };
+                var b = new Button(() => NavigateTo(pid, n)) { text = (n.Sink ? "→ " : n.Source ? "← " : "↔ ") + n.OtherNames[i] };
                 b.AddToClassList("chip");
                 if (q != null) b.style.borderLeftColor = q.Color;
                 w.Add(b);
@@ -439,12 +699,13 @@ namespace Cell.UI
         }
 
         // ---------------------------------------------------------------- ficha de metabolito
-        void ShowSpecies(SpeciesInfo sp) => ShowSpecies(sp, null);
+        void ShowSpecies(SpeciesInfo sp) => ShowSpecies(sp, null, true);
 
-        void ShowSpecies(SpeciesInfo sp, GraphNode node)
+        void ShowSpecies(SpeciesInfo sp, GraphNode node, bool reveal)
         {
             selectedReaction = null;
             reactionDetails.Clear();
+            DetailsHeader();
             Text(reactionDetails, sp.Name, "rx-title");
             string formula = StructureLibrary.Formula(sp.Id);
             Text(reactionDetails, $"{(formula != "" ? formula : sp.Formula)} · {(model.CompartmentNames.TryGetValue(sp.Compartment, out var cn) ? cn : sp.Compartment)}", "hint");
@@ -475,7 +736,7 @@ namespace Cell.UI
             row.Add(plot);
             reactionDetails.Add(row);
             ShowTab("Ruta");
-            RevealDetails();
+            if (reveal) RevealDetails();
         }
 
         static VisualElement Panel(string cls)
@@ -592,7 +853,7 @@ namespace Cell.UI
             orow.AddToClassList("row");
             var focus = new Button(FocusSelected) { text = "Acercar" };
             focus.AddToClassList("btn");
-            var whole = new Button(() => { cam.ResetView(); visuals.Select(null); CloseFocus(); }) { text = "Vista general" };
+            var whole = new Button(() => { cam.ResetView(); selectedOrganelle = null; CloseFocus(); }) { text = "Vista general" };
             whole.AddToClassList("btn");
             orow.Add(focus); orow.Add(whole);
             org.Add(orow);
@@ -662,19 +923,34 @@ namespace Cell.UI
             var names = model.Pathways.ConvertAll(p => p.Name);
             pathwayField = new DropdownField("Ruta", names, 0);
             pathwayField.AddToClassList("dropdown");
-            pathwayField.RegisterValueChangedCallback(_ => SelectPathway(model.Pathways[pathwayField.index].Id, false));
+            pathwayField.RegisterValueChangedCallback(_ =>
+            {
+                SelectPathway(model.Pathways[pathwayField.index].Id, false);
+                EnsurePlacesVisible();
+            });
             t.Add(pathwayField);
             pathwayDesc = Text(t, "", "hint");
             pathwaySummary = Text(t, "", "pw-summary");
+            placesRow = new VisualElement();
+            placesRow.AddToClassList("wrap-row");
+            placesRow.AddToClassList("places-row");
+            placesRow.RegisterCallback<PointerEnterEvent>(_ => placesHover = true);
+            placesRow.RegisterCallback<PointerLeaveEvent>(_ => placesHover = false);
+            t.Add(placesRow);
             var prow = new VisualElement();
             prow.AddToClassList("row");
             var big2 = new Button(() => PresentPathway(pathwayView.Pathway.Id, false)) { text = "Ampliar 2D", tooltip = "Diagrama a pantalla completa para presentar" };
             var big3 = new Button(() => PresentPathway(pathwayView.Pathway.Id, true)) { text = "Ver en 3D", tooltip = "Escena 3D de la ruta dentro de su compartimento" };
             foreach (var b in new[] { big2, big3 }) { b.AddToClassList("btn"); b.AddToClassList("btn-accent"); prow.Add(b); }
+            backButton = new Button(GoBack) { text = "← Volver", tooltip = "Volver a la ruta anterior" };
+            backButton.AddToClassList("btn");
+            backButton.style.display = DisplayStyle.None;
+            prow.Add(backButton);
             t.Add(prow);
             pathwayView = new PathwayView();
             pathwayView.ReactionSelected += (r, step) => { ShowReaction(r, step); RevealDetails(); };
             pathwayView.NodeSelected += ShowNode;
+            pathwayView.LinkSelected += NavigateTo;
             t.Add(pathwayView);
             var legend = new VisualElement();
             legend.AddToClassList("row");
@@ -688,7 +964,7 @@ namespace Cell.UI
                 Text(legend, txt, "hint");
             }
             t.Add(legend);
-            Text(t, "Grosor ~ log|flujo| · puntos: sentido del flujo neto · etiquetas naranjas: cosustratos → coproductos · insignias verdes: vitaminas/coenzimas · H⁺ rojo: protones bombeados · ↔ n: metabolito compartido con n rutas · Ctrl + rueda: zoom", "hint");
+            Text(t, "Grosor ~ log|flujo| · puntos: sentido del flujo neto · etiquetas naranjas: cosustratos → coproductos · insignias verdes: vitaminas/coenzimas · H⁺ rojo: protones bombeados · «continúa en» / «↔ n»: ir a la ruta enlazada con ese compuesto · Ctrl + rueda: zoom hacia el cursor", "hint");
             reactionDetails = new VisualElement();
             reactionDetails.AddToClassList("details");
             t.Add(reactionDetails);
@@ -706,6 +982,7 @@ namespace Cell.UI
             pathwaySummary.text = dp?.Summary != null ? "Ecuación global: " + Format.Ui(dp.Summary) : "";
             pathwaySummary.style.display = dp?.Summary != null ? DisplayStyle.Flex : DisplayStyle.None;
             flux?.SetHighlight(new HashSet<string>(p.Reactions));
+            UpdatePlaces(p);
             if (focusOpen && focusView.Pathway != p && FocusHas(id)) OpenFocus(id);
             reactionDetails.Clear();
             Text(reactionDetails, "Selecciona una enzima del diagrama para ver su cinética, su regulación y simular una deficiencia.", "hint");
@@ -722,6 +999,7 @@ namespace Cell.UI
             selectedReaction = r;
             selectedStep = step;
             reactionDetails.Clear();
+            DetailsHeader();
             var dr = Didactic.Reaction(r.Id);
             var st = dr != null && step >= 0 && step < dr.Steps.Count ? dr.Steps[step] : null;
             Text(reactionDetails, st != null ? st.Label : dr?.Label ?? r.Name, "rx-title");
@@ -906,7 +1184,10 @@ namespace Cell.UI
         {
             Text(t, "Cómo usar el simulador", "section-title");
             Text(t,
-                "• Cámara: botón derecho (o Alt + izquierdo) para girar, rueda para acercar, botón central para desplazar, Inicio para la vista general.\n" +
+                "• Cámara: botón derecho (o Alt + izquierdo) para girar, rueda para acercar hacia el punto bajo el cursor, botón central para desplazar, Inicio para la vista general.\n" +
+                "• Al elegir una ruta, «Ocurre en» y los anillos amarillos señalan en la célula dónde transcurre; un clic en el lugar acerca la cámara hasta él.\n" +
+                "• Enlaces entre rutas: bajo un producto final, «continúa en …»; bajo un sustrato inicial, «procede de …»; la insignia «↔ n» lista todas las rutas que comparten el compuesto. Al pulsar una se abre esa ruta con el compuesto resaltado; «← Volver» regresa.\n" +
+                "• Vista ampliada de una ruta: la rueda acerca hacia el cursor, arrastrar desplaza y Mayús + rueda sube y baja.\n" +
                 "• Clic en un orgánulo: su descripción y sus rutas. «Acercar» vuela hasta él.\n" +
                 "• Las partículas que viajan entre orgánulos son flujos reales del motor: su densidad es proporcional al flujo y su sentido, al sentido neto. Al elegir una ruta se resaltan sus canales.\n" +
                 "• Brillos: crestas mitocondriales proporcional a consumo de O₂; núcleo proporcional a programas génicos; membrana verde = capta glucosa, naranja = la libera; rosetas de glucógeno proporcional a reserva.\n" +
@@ -928,6 +1209,7 @@ namespace Cell.UI
             selectedObject = obj;
             selectedPoint = point;
             visuals.Select(id);
+            placeLinesUntil = 0;
             var o = model.Organelle(id);
             organelleTitle.text = o != null ? o.Name : id;
             organelleDesc.text = o != null ? o.Description : "";
@@ -1057,6 +1339,7 @@ namespace Cell.UI
                 ClearLineOfSight();
                 if (Input.GetKeyDown(KeyCode.Escape)) CloseFocus();
             }
+            else if (places.Count > 0) leader.MarkDirtyRepaint();
             chart.Tick(dt);
             ShowPendingControl();
 

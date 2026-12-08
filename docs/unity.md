@@ -160,16 +160,29 @@ presentación ocupan toda la pantalla.
   los transportadores son cajas violetas sobre la membrana; cada flecha lleva su enzima, sus
   insignias de vitaminas (B1, B2, B3, B5, B6, B7, C) y una etiqueta naranja con los
   cosustratos que entran y los coproductos que salen; los complejos respiratorios muestran los
-  H⁺ bombeados. Arrastrar desplaza y Ctrl + rueda acerca.
+  H⁺ bombeados. La rueda acerca hacia el punto bajo el cursor, arrastrar desplaza en los dos
+  ejes y Mayús + rueda sube y baja.
 - **3D:** la ruta dentro de su compartimento, con las proteínas de membrana atravesando la
   bicapa, partículas que avanzan en el sentido del flujo, arcos de cofactores que salen del plano
   y corrientes de protones. Las enzimas son números; la leyenda de la izquierda da su nombre,
-  cofactores y vitaminas. Arrastrar gira, el botón derecho desplaza y la rueda acerca.
+  cofactores y vitaminas. Arrastrar gira, el botón derecho desplaza y la rueda acerca hacia el
+  punto bajo el cursor.
+- **Enlaces entre rutas:** bajo un compuesto que sigue en otra ruta aparece «continúa en …» (y
+  bajo un sustrato inicial, «procede de …»); la insignia «↔ n» despliega todas las rutas que lo
+  comparten. Al pulsar una se abre esa ruta con el compuesto resaltado y centrado, y su ficha en
+  el panel derecho; «← Volver» regresa a la anterior. Una ruta «continúa» en otra si esta tiene
+  una reacción propia que consume el compuesto y no comparte con ella la mitad de sus reacciones
+  (así no se enlazan, por ejemplo, glucólisis y gluconeogénesis en cada intermediario).
 - Para abrirla al arrancar: `-cellPresent <id_de_ruta> 2d|3d [-cellFitAll]`.
 
 **Panel derecho, pestaña Ruta:**
 
 - Selector de las 17 rutas, su descripción y su **ecuación global**.
+- **Ocurre en:** los orgánulos donde transcurre la ruta. En la célula se iluminan y un anillo
+  amarillo con su nombre los señala (con una línea hasta el panel durante unos segundos o al
+  pasar el ratón por la fila). Un clic en un lugar acerca la cámara hasta él y abre la ruta a su
+  lado. Si ninguno se ve al elegir la ruta, la cámara vuelve a la vista general.
+- Cada ficha empieza con «↑ Ver la ruta completa», que sube al diagrama.
 - Diagrama animado:
   - nodo = tarjeta con la estructura del metabolito, su nombre y su concentración (sufijo ᵐ en
     la matriz, ˢ en la sangre);

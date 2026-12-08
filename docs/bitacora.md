@@ -243,6 +243,22 @@ Problemas encontrados:
 - **Figuras del informe.** Las capturas de pantalla limitaban la resolución. Ahora cada diagrama
   se dibuja en un panel de UI Toolkit con `targetTexture` a su tamaño natural (escala 2).
 
+## 6 ter. Segunda revisión de diciembre de 2026
+
+- **Zoom hacia el cursor.** La rueda acerca hacia el punto señalado en la célula (`OrbitCamera`:
+  objetivo y cámara se escalan respecto al punto que da un rayo, prefiriendo los orgánulos
+  internos a la membrana), en la escena 3D de una ruta (`PathwayStage.ZoomAt`, plano del
+  diagrama) y en el diagrama 2D (`PathwayView.ZoomAround`). La vista ampliada 2D ya no usa un
+  ScrollView: el diagrama se mueve dentro de su marco en los dos ejes.
+- **Panel derecho bloqueado tras pulsar un compuesto.** `ScrollView.ScrollTo` dejaba el panel
+  abajo, sin poder volver a subir ni con la rueda ni con la barra. El desplazamiento se calcula a
+  mano (`ScrollToElement`, `scrollOffset` limitado al contenido) y cada ficha tiene «↑ Ver la
+  ruta completa».
+- **De la ruta al orgánulo.** Al elegir una ruta se iluminan sus orgánulos y se señalan en la
+  célula (fila «Ocurre en» y anillos), en sentido inverso a pulsar un orgánulo.
+- **Enlaces entre ciclos.** «continúa en» / «procede de» bajo los compuestos y menú en «↔ n»;
+  llevan a la otra ruta con el compuesto resaltado, con historial («← Volver»).
+
 ## 7. Trabajo futuro
 
 - Ver la aplicación en el editor (aspecto, rendimiento de la GPU Intel, disposición de la UI) y

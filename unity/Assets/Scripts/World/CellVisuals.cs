@@ -19,12 +19,15 @@ namespace Cell.World
             ser = new List<Renderer>(), golgi = new List<Renderer>(), membrane = new List<Renderer>(), canal = new List<Renderer>(),
             peroxisomes = new List<Renderer>();
         readonly List<Transform> droplets = new List<Transform>();
+        // orgánulos sin brillo de actividad propio: solo se iluminan al resaltarlos
+        readonly Dictionary<string, List<Renderer>> plain = new Dictionary<string, List<Renderer>>();
+        static readonly HashSet<string> Animated = new HashSet<string> { "mitocondria", "nucleo", "rel", "golgi", "membrana", "canaliculo", "peroxisoma" };
         readonly List<Vector3> dropletScale = new List<Vector3>();
         MaterialPropertyBlock mpb;
         ModelInfo model;
         int oO2, oDpsi, oVldl, oGlc, oBeta, oEtoh, sTag, rG6p, rHmgcr, rCyp, rChol, sigGng, sigLipo;
         double tag0;
-        string selected;
+        readonly HashSet<string> selected = new HashSet<string>();
         float t;
 
         public void Init(ModelInfo m, Transform root)
@@ -44,6 +47,11 @@ namespace Cell.World
                 else if (id == "canaliculo") canal.Add(r);
                 else if (id == "peroxisoma") peroxisomes.Add(r);
                 else if (id == "gotas_lipidicas") { droplets.Add(r.transform); dropletScale.Add(r.transform.localScale); }
+                if (id != "" && !Animated.Contains(id))
+                {
+                    if (!plain.TryGetValue(id, out var l)) plain[id] = l = new List<Renderer>();
+                    l.Add(r);
+                }
             }
             oO2 = m.ObservableIndex("o2_consumption"); oDpsi = m.ObservableIndex("dpsi"); oVldl = m.ObservableIndex("vldl_output");
             oGlc = m.ObservableIndex("glucose_output"); oBeta = m.ObservableIndex("beta_oxidation"); oEtoh = m.ObservableIndex("ethanol_oxidation");
@@ -54,7 +62,14 @@ namespace Cell.World
         }
 
         /// <summary>Orgánulo seleccionado (se resalta con un pulso); null para ninguno.</summary>
-        public void Select(string organelleId) => selected = organelleId;
+        public void Select(string organelleId) => Select(organelleId == null ? null : new[] { organelleId });
+
+        /// <summary>Orgánulos resaltados con un pulso (los lugares donde transcurre una ruta).</summary>
+        public void Select(IEnumerable<string> organelleIds)
+        {
+            selected.Clear();
+            if (organelleIds != null) foreach (var id in organelleIds) if (id != null) selected.Add(id);
+        }
 
         static double At(double[] a, int i) => i >= 0 && i < a.Length ? a[i] : 0;
 
@@ -76,6 +91,12 @@ namespace Cell.World
             double glc = At(s.Observables, oGlc);
             SetTint(membrane, Mathf.Clamp01((float)System.Math.Abs(glc) / 0.5f), glc >= 0 ? new Color(1f, 0.55f, 0.15f) : new Color(0.3f, 1f, 0.45f), "membrana");
 
+            foreach (var kv in plain)
+            {
+                if (selected.Contains(kv.Key)) Set(kv.Value, 0.3f, kv.Key);
+                else foreach (var r in kv.Value) if (r.HasPropertyBlock()) r.SetPropertyBlock(null);
+            }
+
             if (sTag >= 0 && tag0 > 0)
             {
                 float k = Mathf.Pow((float)(s.Concentrations[sTag] / tag0), 1f / 3f);
@@ -84,7 +105,7 @@ namespace Cell.World
             }
         }
 
-        float Highlight(string id) => selected == id ? 0.8f + 0.6f * Mathf.Sin(t * 5f) : 0f;
+        float Highlight(string id) => selected.Contains(id) ? 0.8f + 0.6f * Mathf.Sin(t * 5f) : 0f;
 
         void Set(List<Renderer> rs, float activity, string id)
         {

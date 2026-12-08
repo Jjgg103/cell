@@ -48,7 +48,7 @@ namespace Cell.UI
             legend = new ScrollView(ScrollViewMode.Vertical);
             legend.AddToClassList("st-legend");
             Add(legend);
-            var help = new Label("Arrastrar: girar · botón derecho: desplazar · rueda: acercar · clic en un número, una enzima de la lista o un metabolito: su ficha") { pickingMode = PickingMode.Ignore };
+            var help = new Label("Arrastrar: girar · botón derecho: desplazar · rueda: acercar hacia el cursor · clic en un número, una enzima de la lista o un metabolito: su ficha") { pickingMode = PickingMode.Ignore };
             help.AddToClassList("stage-help");
             Add(help);
 
@@ -62,7 +62,15 @@ namespace Cell.UI
                 if (dragButton == 0) stage.Orbit(d.x, d.y); else stage.Pan(d.x, d.y);
             });
             image.RegisterCallback<PointerUpEvent>(ev => { dragButton = -1; image.ReleasePointer(ev.pointerId); });
-            RegisterCallback<WheelEvent>(ev => { stage.Zoom(ev.delta.y > 0 ? 1.1f : 0.9f); ev.StopPropagation(); });
+            RegisterCallback<WheelEvent>(ev =>
+            {
+                // la rueda acerca hacia el punto bajo el cursor
+                float w = contentRect.width, h = contentRect.height;
+                var lp = this.WorldToLocal(ev.mousePosition);
+                float f = ev.delta.y > 0 ? 1.15f : 0.87f;
+                if (w > 1 && h > 1) stage.ZoomAt(new Vector2(lp.x / w, 1f - lp.y / h), f); else stage.Zoom(f);
+                ev.StopPropagation();
+            });
         }
 
         void ResizeTexture()
@@ -160,6 +168,20 @@ namespace Cell.UI
         static readonly float[] Offsets = { 0f, 1f, -1f, 2f, -2f, 3f, -3f };
 
         public void SelectReaction(string id) { selectedReaction = id; Refresh(); }
+
+        /// <summary>Acerca la cámara al metabolito con ese id base y resalta su etiqueta unos segundos.</summary>
+        public void FocusNode(string baseId)
+        {
+            foreach (var (kind, data, local) in stage.Anchors)
+            {
+                if (kind != "node" || ((GraphNode)data).BaseId != baseId) continue;
+                stage.FocusOn(stage.transform.TransformPoint(local), 16f);
+                foreach (var (el, _, _) in labels) el.RemoveFromClassList("st-node-goal");
+                foreach (var (el, l, prio) in labels)
+                    if (prio == 0 && l == local) { el.AddToClassList("st-node-goal"); var e = el; el.schedule.Execute(() => e.RemoveFromClassList("st-node-goal")).ExecuteLater(7000); }
+                return;
+            }
+        }
 
         void Select(GraphEdge e)
         {

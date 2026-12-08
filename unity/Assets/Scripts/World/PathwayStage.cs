@@ -546,6 +546,23 @@ namespace Cell.World
 
         public void Orbit(float dx, float dy) { goalYaw += dx * 0.3f; goalPitch = Mathf.Clamp(goalPitch - dy * 0.3f, -80f, 80f); autoRotate = false; }
         public void Zoom(float factor) => goalDistance = Mathf.Clamp(goalDistance * factor, 3f, 220f);
+
+        /// <summary>
+        /// Acerca o aleja manteniendo fijo el punto del plano del diagrama que está bajo el cursor
+        /// (<paramref name="viewport"/> en coordenadas 0–1 de la imagen, origen abajo a la izquierda).
+        /// </summary>
+        public void ZoomAt(Vector2 viewport, float factor)
+        {
+            if (Cam == null) { Zoom(factor); return; }
+            var ray = Cam.ViewportPointToRay(new Vector3(viewport.x, viewport.y, 0));
+            var plane = new Plane(transform.forward, transform.position);
+            if (!plane.Raycast(ray, out float t) || t > 1000f) { Zoom(factor); return; }
+            var p = ray.GetPoint(t) - transform.position;
+            float nd = Mathf.Clamp(goalDistance * factor, 3f, 220f);
+            float k = nd / Mathf.Max(goalDistance, 1e-3f);
+            goalTarget = p + (goalTarget - p) * k;
+            goalDistance = nd;
+        }
         public void Pan(float dx, float dy)
         {
             var rot = Quaternion.Euler(goalPitch, goalYaw, 0);
