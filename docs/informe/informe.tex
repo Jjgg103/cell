@@ -1,0 +1,84 @@
+% Informe del simulador del hepatocito: cada ruta metabólica explicada en detalle.
+% Compilar con scripts/informe/compilar.sh (genera las tablas y ejecuta lualatex dos veces).
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}[Scale=0.92]
+\setsansfont{DejaVu Sans}[Scale=0.92]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{polyglossia}
+\setdefaultlanguage{spanish}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\LTcapwidth}{\linewidth}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{caja}{RGB}{240,244,252}
+\definecolor{borde}{RGB}{90,120,190}
+\newcommand{\clave}[1]{\par\noindent\fcolorbox{borde}{caja}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small #1}}\par}
+\newcommand{\eq}[1]{\par\begin{center}\small #1\end{center}\par}
+
+% figura del diagrama de una ruta (captura del simulador) si existe
+\newcommand{\figruta}[2]{\IfFileExists{figuras/#1.jpg}{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{figuras/#1.jpg}
+  \caption{#2}\label{fig:#1}\end{figure}}{}}
+% diagramas muy anchos: girados 90° a página completa
+\newcommand{\figrutaancha}[2]{\IfFileExists{figuras/#1.jpg}{%
+  \begin{figure}[p]\centering
+  \includegraphics[angle=90,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/#1.jpg}
+  \caption{#2}\label{fig:#1}\end{figure}}{}}
+\newcommand{\tablasruta}[1]{\input{generado/#1.tex}\input{generado/#1_reg.tex}}
+
+\title{\textbf{El hepatocito como red metabólica}\\[6pt]
+\large Informe detallado de las rutas del simulador: reacciones, enzimas, cofactores,\\
+regulación y conexiones entre rutas}
+\author{Proyecto «Hepatocito» — simulador bioquímico interactivo}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Este informe explica, ruta por ruta, el metabolismo del hepatocito tal como lo implementa el
+simulador: qué hace cada ruta, dónde ocurre, cuál es cada reacción con su enzima, sus
+cosustratos y coproductos (ATP, NAD(P)H, CO₂, H₂O, Pᵢ…), sus cofactores y las vitaminas de las
+que derivan, cómo se regula y con qué otras rutas intercambia metabolitos. Las tablas de
+reacciones se generan automáticamente a partir de los mismos archivos de datos que usa el
+motor de simulación (\texttt{data/hepatocyte.json} y \texttt{data/biochem.json}), de modo que
+el texto y el programa no pueden divergir. El marco teórico es Nelson y Cox,
+\emph{Lehninger. Principios de Bioquímica} (7.ª/8.ª ed.). Al final se integran todas las
+rutas en los estados fisiológicos (alimentado, ayuno, ejercicio) y patológicos simulados.
+\end{abstract}
+\tableofcontents
+
+\input{secciones/01_introduccion}
+\input{secciones/02_carbohidratos}
+\input{secciones/03_mitocondria}
+\input{secciones/04_lipidos}
+\input{secciones/05_nitrogeno}
+\input{secciones/06_etanol_intercambio}
+\input{secciones/07_integracion}
+
+\begin{thebibliography}{9}
+\bibitem{lehninger} D. L. Nelson y M. M. Cox. \emph{Lehninger. Principios de Bioquímica}, 7.ª ed. Omega, Barcelona, 2018 (8.ª ed. en inglés: W. H. Freeman, 2021). Capítulos 11–23.
+\bibitem{berg} J. M. Berg, J. L. Tymoczko, G. J. Gatto y L. Stryer. \emph{Bioquímica}, 9.ª ed. Reverté, 2023.
+\bibitem{rui} L. Rui. «Energy metabolism in the liver». \emph{Comprehensive Physiology} 4 (2014) 177–197.
+\bibitem{hers} H. G. Hers y L. Hue. «Gluconeogenesis and related aspects of glycolysis». \emph{Annual Review of Biochemistry} 52 (1983) 617–653.
+\bibitem{brosnan} J. T. Brosnan. «Glutamate, at the interface between amino acid and carbohydrate metabolism». \emph{Journal of Nutrition} 130 (2000) 988S–990S.
+\bibitem{mcgarry} J. D. McGarry y D. W. Foster. «Regulation of hepatic fatty acid oxidation and ketone body production». \emph{Annual Review of Biochemistry} 49 (1980) 395–420.
+\bibitem{haldane} J. B. S. Haldane. \emph{Enzymes}. Longmans, Londres, 1930 (relaciones de Haldane entre parámetros cinéticos y constante de equilibrio).
+\bibitem{fell} D. Fell. \emph{Understanding the Control of Metabolism}. Portland Press, 1997 (análisis de control metabólico).
+\end{thebibliography}
+\end{document}

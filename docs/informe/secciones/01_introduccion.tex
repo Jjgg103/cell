@@ -1,0 +1,118 @@
+\chapter{El hepatocito como sistema}
+
+\section{Por qué el hígado}
+El hepatocito es la célula que mantiene la composición de la sangre. Recibe por la vena porta
+todo lo que absorbe el intestino y, por la arteria hepática, el oxígeno. Desde ahí decide, según
+las hormonas (insulina, glucagón, adrenalina, cortisol) y según su propio estado energético, si
+almacena o si exporta combustible. En el estado alimentado capta glucosa y la guarda como
+glucógeno o la convierte en ácidos grasos que exporta en VLDL. En el ayuno hace lo contrario:
+libera glucosa (primero del glucógeno, luego por gluconeogénesis), oxida ácidos grasos y exporta
+cuerpos cetónicos para el cerebro y el músculo. Además elimina el nitrógeno de los aminoácidos
+como urea y oxida el etanol. Ninguna de estas tareas es una ruta aislada: todas comparten
+metabolitos (piruvato, oxalacetato, acetil-CoA, glutamato…) y «monedas» (ATP, NADH, NADPH,
+CoA), y el sentido de cada una depende de las demás. Este informe explica cada ruta por
+separado, pero insiste siempre en esos puntos de unión.
+
+\section{Compartimentos}
+El simulador distingue los mismos compartimentos que dibuja en pantalla, apilados como bandas
+de arriba abajo:
+\begin{description}
+\item[Sangre sinusoidal (espacio de Disse).] Las fenestraciones del endotelio sinusoidal dejan
+el plasma en contacto directo con la membrana basolateral del hepatocito. Aquí están la
+glucosa, el lactato, la alanina, los ácidos grasos unidos a albúmina, el glicerol, el amonio,
+los cuerpos cetónicos, la urea y el etanol. La membrana plasmática los separa del citosol, y
+cada uno la atraviesa por un transportador concreto (GLUT2, MCT1, SNAT2, FATP5/CD36,
+acuagliceroporina 9…).
+\item[Citosol.] Glucólisis, gluconeogénesis (salvo la piruvato carboxilasa), metabolismo del
+glucógeno, vía de las pentosas fosfato, síntesis de ácidos grasos, la mitad citosólica del
+ciclo de la urea, transaminaciones y oxidación del etanol por la alcohol deshidrogenasa.
+\item[Retículo endoplasmático.] Glucosa-6-fosfatasa (en la luz, con su transportador de G6P),
+síntesis de colesterol a partir del escualeno, CYP2E1 y ensamblaje de VLDL.
+\item[Mitocondria.] Membrana externa (porosa, porinas/VDAC), espacio intermembrana, membrana
+interna (impermeable: todo la atraviesa por transportadores específicos y es donde están la
+cadena respiratoria y la ATP sintasa) y matriz (PDH, ciclo de Krebs, β-oxidación, cetogénesis,
+primeros pasos del ciclo de la urea, glutamato deshidrogenasa, piruvato carboxilasa).
+\end{description}
+
+\clave{\textbf{Cómo leer los diagramas.} En el simulador cada ruta se dibuja con los
+compartimentos como franjas horizontales: la sangre arriba, la matriz mitocondrial abajo, y las
+membranas como bicapas punteadas. Una flecha que cruza una membrana es un transportador (caja
+violeta sobre la bicapa). El color de cada flecha es su ΔG real en ese instante (gris claro:
+cerca del equilibrio; rojo: muy negativa, paso irreversible y candidato a regulación), su
+grosor es el logaritmo del flujo y los puntos que avanzan sobre ella muestran el sentido neto.
+Las etiquetas naranjas son los cosustratos que entran y los coproductos que salen
+(«NAD⁺ → NADH + H⁺», «ATP → ADP», «→ CO₂»), las insignias verdes son las vitaminas o coenzimas
+que necesita la enzima y las etiquetas rojas «H⁺» son protones bombeados a través de la
+membrana interna. La insignia «↔ n» indica que ese metabolito aparece en otras n rutas: al
+pulsarlo se ve con cuáles conecta. La vista 3D coloca los mismos elementos en el volumen del
+orgánulo, con las proteínas de membrana atravesando la bicapa.}
+
+\section{El modelo matemático en una página}
+Cada especie química tiene una concentración $c_i$ (mM) en su compartimento y su variación es
+la suma de los flujos que la producen menos los que la consumen,
+\[ \frac{dc_i}{dt} = \sum_j N_{ij}\,v_j , \]
+donde $N$ es la matriz estequiométrica y $v_j$ la velocidad de la reacción $j$. Cada
+velocidad es una cinética reversible modular,
+\[ v_j = V_{\max,j}\, f_j(\text{señales})\, \frac{\prod_s (c_s/K_s) - \prod_p (c_p/K_p)\,/\,\Gamma}{D(c)}
+\cdot \text{(activadores, inhibidores)} ,\]
+en la que la constante de equilibrio sale de $\Delta G^{\circ\prime}$ (relación de Haldane
+\cite{haldane}). Así, el signo de $v_j$ es siempre el de $-\Delta G_j$, con
+\[ \Delta G_j = \Delta G^{\circ\prime}_j + RT\ln Q_j \;(+\; zF\Delta\Psi \text{ si mueve carga a
+través de la membrana interna}) .\]
+La termodinámica no se impone por separado: emerge de la cinética. Las reacciones de membrana
+que transportan carga (bombeo de H⁺, ATP sintasa, ANT) dependen del potencial de membrana
+$\Delta\Psi$, que es una variable más del sistema. Las hormonas actúan a través de una pequeña
+red de señalización (AMPc, fosforilación por PKA, AMPK y dos programas de expresión génica,
+gluconeogénico y lipogénico, con constantes de tiempo de horas). El sistema se integra con un
+método implícito de Rosenbrock porque mezcla escalas de microsegundos (equilibrios rápidos) y
+de horas (glucógeno, expresión génica). Las $V_{\max}$ se calibran para que el estado
+postabsortivo sea un estado estacionario exacto con los flujos de intercambio medidos en el
+hígado humano; los demás estados \emph{emergen} de la regulación.
+
+\section{Monedas metabólicas, coenzimas y vitaminas}
+Casi todas las reacciones del informe intercambian alguna «moneda»:
+\begin{itemize}
+\item \textbf{ATP/ADP/AMP} (energía de transferencia de fosforilo). El cociente ATP/ADP del
+citosol (≈ 4 en reposo) y el AMP, amplificado por la adenilato quinasa
+(2 ADP ⇌ ATP + AMP), son las señales de estado energético que leen la PFK-1, la
+fructosa-1,6-bisfosfatasa, la glucógeno fosforilasa y la AMPK.
+\item \textbf{NAD⁺/NADH} (oxidación catabólica). En el citosol el NAD⁺ está muy oxidado
+(NADH/NAD⁺ libre ~ 10⁻³) para que la glucólisis y las deshidrogenasas puedan oxidar; en la
+matriz está más reducido (~ 0,1), lo que alimenta a la cadena respiratoria. La membrana interna
+es impermeable a ambos: por eso existen las lanzaderas (cap.~\ref{sec:lanzaderas}).
+\item \textbf{NADP⁺/NADPH} (reducción biosintética). Se mantiene muy reducido (NADPH/NADP⁺ ~ 100)
+por la vía de las pentosas fosfato y la enzima málica, y lo consumen la síntesis de ácidos
+grasos y de colesterol, la glutatión reductasa y el CYP2E1.
+\item \textbf{FAD/FADH₂ y ubiquinona (Q/QH₂)}. Las flavoproteínas (succinato deshidrogenasa,
+acil-CoA deshidrogenasa, glicerol-3-P deshidrogenasa mitocondrial) entregan sus electrones a la
+ubiquinona de la membrana interna sin pasar por el complejo I; por eso rinden 1,5 ATP por par
+de electrones en vez de 2,5.
+\item \textbf{CoA-SH} (transportador de acilos como tioésteres de alta energía), fosfato
+inorgánico (Pᵢ), CO₂/HCO₃⁻ y H₂O completan el balance de cada ecuación.
+\end{itemize}
+
+Muchas de estas coenzimas son vitaminas transformadas, de modo que una carencia vitamínica
+frena rutas concretas: la tiamina (B1) es el pirofosfato de tiamina (TPP) de la PDH, la
+α-cetoglutarato deshidrogenasa, la BCKDH y la transcetolasa; la riboflavina (B2) da FAD y FMN;
+la niacina (B3), NAD⁺ y NADP⁺; el pantotenato (B5), la coenzima A y la fosfopanteteína de la
+proteína transportadora de acilos (ACP); la piridoxina (B6), el piridoxal fosfato (PLP) de todas
+las transaminasas, de la glucógeno fosforilasa y de la serina deshidratasa; la biotina (B7), las
+carboxilasas (piruvato carboxilasa, acetil-CoA carboxilasa, metilcrotonil-CoA carboxilasa); y la
+vitamina C, la p-hidroxifenilpiruvato dioxigenasa. El ácido lipoico, sintetizado por el propio
+organismo, completa los complejos de deshidrogenasas de α-cetoácidos. La tabla
+\ref{tab:vitaminas} enumera todas las enzimas del modelo que dependen de cada vitamina.
+
+\input{generado/vitaminas.tex}
+
+\section{Visión general: las rutas y sus ecuaciones globales}
+La tabla \ref{tab:resumen} reúne la ecuación global de las diecisiete rutas. Leída de arriba
+abajo es ya un mapa: la glucólisis produce piruvato y NADH; la PDH convierte el piruvato en
+acetil-CoA; el ciclo de Krebs oxida el acetil-CoA a CO₂ y carga NADH y QH₂; la cadena
+respiratoria reoxida esos transportadores y convierte su energía en un gradiente de protones; y
+la ATP sintasa lo convierte en ATP. La gluconeogénesis invierte la glucólisis gastando ATP y
+GTP, la β-oxidación alimenta el mismo acetil-CoA y la cetogénesis lo exporta cuando sobra, la
+síntesis de ácidos grasos invierte la β-oxidación con NADPH en el citosol, y el ciclo de la urea
+elimina el nitrógeno de los aminoácidos usando ATP de la fosforilación oxidativa y aspartato
+del ciclo de Krebs.
+
+\input{generado/resumen_rutas.tex}

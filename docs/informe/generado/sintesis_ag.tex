@@ -1,0 +1,45 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «Síntesis de ácidos grasos y triacilgliceroles» en el modelo (11 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:sintesis_ag}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{MTP + apoB-100}\newline{\footnotesize MTTP} & Triacilgliceroles + ésteres de colesterol + fosfolípidos + apoB-100 → VLDL (secretada a la sangre) & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape La proteína de transferencia de triglicéridos microsómica (MTP) carga los lípidos en la apoB-100 en el RE; el Golgi secreta la VLDL.} \\
+\midrule
+2 & \textbf{Glicerol-3-P DH citosólica}\newline{\footnotesize EC 1.1.1.8 · GPD1} & Dihidroxiacetona fosfato + NADH + H⁺ ⇌ L-glicerol-3-fosfato + NAD⁺ & \textbf{Vit.:} B3 (niacina) → NAD⁺ & +23,7 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape El motor la escribe en sentido glicerol-3-P → DHAP; en la lanzadera funciona en el sentido indicado aquí.} \\
+\midrule
+3 & \textbf{Transportador de citrato (CIC)}\newline{\footnotesize SLC25A1} & Citrato (matriz) + malato (citosol) ⇌ citrato (citosol) + malato (matriz) & — & +0,0 \\
+\midrule
+4 & \textbf{ATP-citrato liasa}\newline{\footnotesize EC 2.3.3.8 · ACLY} & Citrato + ATP + CoA-SH + H₂O → acetil-CoA + oxalacetato + ADP + Pᵢ & \textbf{Cof.:} Mg²⁺ & — \\
+\midrule
+5 & \textbf{Enzima málica (NADP⁺)}\newline{\footnotesize EC 1.1.1.40 · ME1} & L-Malato + NADP⁺ → piruvato + CO₂ + NADPH + H⁺ & \textbf{Cof.:} Mn²⁺ o Mg²⁺ \newline \textbf{Vit.:} B3 (niacina) → NADP⁺ & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Con la vía de las pentosas, aporta el NADPH de la síntesis de ácidos grasos.} \\
+\midrule
+6 & \textbf{Acetil-CoA carboxilasa}\newline{\footnotesize EC 6.4.1.2 · ACACA} & Acetil-CoA + HCO₃⁻ + ATP → malonil-CoA + ADP + Pᵢ + H⁺ & \textbf{Cof.:} biotina, Mg²⁺ \newline \textbf{Vit.:} B7 (biotina) & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Paso limitante de la síntesis de ácidos grasos: citrato la activa (polimeriza); palmitoil-CoA, AMPK y PKA la inhiben. El malonil-CoA inhibe la CPT1.} \\
+\midrule
+7 & \textbf{Malonil-CoA descarboxilasa}\newline{\footnotesize EC 4.1.1.9 · MLYCD} & Malonil-CoA + H⁺ → acetil-CoA + CO₂ & — & — \\
+\midrule
+8 & \textbf{Ácido graso sintasa (FAS)}\newline{\footnotesize EC 2.3.1.85 · FASN} & Acetil-CoA + 7 malonil-CoA + 14 NADPH + 14 H⁺ → palmitato + 7 CO₂ + 8 CoA-SH + 14 NADP⁺ + 6 H₂O & \textbf{Cof.:} 4′-fosfopanteteína (ACP) \newline \textbf{Vit.:} B5 (pantotenato) → ACP, B3 (niacina) → NADPH & — \\
+& \quad a) MAT/AT + β-cetoacil-ACP sintasa (KS)\newline\quad{\footnotesize EC 2.3.1.41} & {\small Acetil-ACP + malonil-ACP → acetoacetil-ACP + CO₂ + ACP (la descarboxilación impulsa la condensación)} &  & \\
+& \quad b) β-Cetoacil-ACP reductasa (KR)\newline\quad{\footnotesize EC 1.1.1.100} & {\small Acetoacetil-ACP + NADPH + H⁺ → D-β-hidroxibutiril-ACP + NADP⁺} &  & \\
+& \quad c) β-Hidroxiacil-ACP deshidratasa (DH)\newline\quad{\footnotesize EC 4.2.1.59} & {\small D-β-Hidroxibutiril-ACP → trans-Δ²-butenoil-ACP + H₂O} &  & \\
+& \quad d) Enoil-ACP reductasa (ER)\newline\quad{\footnotesize EC 1.3.1.39} & {\small trans-Δ²-Butenoil-ACP + NADPH + H⁺ → butiril-ACP + NADP⁺} &  & \\
+& \quad e) 6 ciclos más + tioesterasa (TE)\newline\quad{\footnotesize EC 3.1.2.14} & {\small Tras 7 ciclos (cada uno añade 2 C del malonil-CoA), la tioesterasa libera palmitato (16:0) del ACP} &  & \\
+\midrule
+9 & \textbf{Acil-CoA sintetasa}\newline{\footnotesize EC 6.2.1.3 · ACSL1} & Palmitato + CoA-SH + ATP → palmitoil-CoA + AMP + PPᵢ;  PPᵢ + H₂O → 2 Pᵢ & \textbf{Cof.:} Mg²⁺ & −34,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Activación por un intermediario acil-adenilato; gasta el equivalente de 2 ATP. En la membrana mitocondrial externa y el RE.} \\
+\midrule
+10 & \textbf{GPAT, AGPAT, lipina y DGAT}\newline{\footnotesize GPAM} & Glicerol-3-P + 3 acil-CoA + H₂O → triacilglicerol + 3 CoA-SH + Pᵢ & — & — \\
+& \quad a) Glicerol-3-P aciltransferasa (GPAT)\newline\quad{\footnotesize EC 2.3.1.15} & {\small Glicerol-3-P + acil-CoA → ácido lisofosfatídico + CoA-SH} &  & \\
+& \quad b) Acilglicerol-3-P aciltransferasa (AGPAT)\newline\quad{\footnotesize EC 2.3.1.51} & {\small Ácido lisofosfatídico + acil-CoA → ácido fosfatídico + CoA-SH} &  & \\
+& \quad c) Fosfatidato fosfatasa (lipina)\newline\quad{\footnotesize EC 3.1.3.4} & {\small Ácido fosfatídico + H₂O → 1,2-diacilglicerol + Pᵢ} &  & \\
+& \quad d) Diacilglicerol aciltransferasa (DGAT)\newline\quad{\footnotesize EC 2.3.1.20} & {\small 1,2-Diacilglicerol + acil-CoA → triacilglicerol + CoA-SH} &  & \\
+\midrule
+11 & \textbf{ATGL, HSL y MGL (lipólisis)}\newline{\footnotesize PNPLA2} & Triacilglicerol + 3 H₂O → glicerol + 3 ácidos grasos & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape En el hepatocito también por lipofagia (lipasa ácida lisosómica).} \\
+\midrule
+\end{longtable}}

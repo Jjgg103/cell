@@ -1,0 +1,126 @@
+\chapter{Etanol, intercambio con la sangre y regulación}
+
+%======================================================================
+\section{Metabolismo del etanol}\label{sec:etanol}
+\textbf{Qué hace.} El hígado oxida más del 90 % del etanol ingerido. No hay manera de
+almacenarlo ni de regular su entrada (difunde libremente), de modo que su oxidación tiene
+prioridad y altera todo el estado redox del hepatocito.
+
+\begin{enumerate}
+\item \textbf{Alcohol deshidrogenasa (ADH1, EC 1.1.1.1)}, citosólica, con Zn²⁺: etanol + NAD⁺ ⇌
+acetaldehído + NADH + H⁺. Saturada a concentraciones bajas de etanol ($K_m$ ≈ 1 mM), por eso la
+eliminación es casi de orden cero (≈ 7 g/h).
+\item \textbf{Sistema microsomal de oxidación del etanol (MEOS, CYP2E1, EC 1.14.14.1)} en el
+retículo: etanol + NADPH + H⁺ + O₂ → acetaldehído + NADP⁺ + 2 H₂O, con hemo (P-450) y la
+reductasa con FAD y FMN (B2). De $K_m$ alto, gana importancia con concentraciones altas y es
+\emph{inducible} por el consumo crónico, lo que explica la tolerancia y la mayor toxicidad del
+paracetamol en alcohólicos. Genera especies reactivas de oxígeno.
+\item \textbf{Aldehído deshidrogenasa 2 (ALDH2, EC 1.2.1.3)}, mitocondrial: acetaldehído +
+NAD⁺ + H₂O → acetato + NADH + 2 H⁺. Elimina el acetaldehído, tóxico. La variante ALDH2*2,
+frecuente en el este de Asia, y el disulfiram (que la inhibe) acumulan acetaldehído y provocan
+rubefacción.
+\item El \textbf{acetato} sale a la sangre (MCT) y lo activan a acetil-CoA otros tejidos.
+\end{enumerate}
+\eq{Etanol + 2 NAD⁺ + H₂O → acetato + 2 NADH + 3 H⁺}
+
+\subsection{Consecuencias del exceso de NADH}
+El cociente NADH/NAD⁺ sube en el citosol y en la mitocondria. Todas las deshidrogenasas
+cercanas al equilibrio se desplazan hacia la forma reducida:
+\begin{itemize}
+\item piruvato → \textbf{lactato} (LDH): el hígado deja de captar lactato y puede exportarlo
+(acidosis láctica);
+\item oxalacetato → malato (MDH) y DHAP → glicerol-3-P (GPD1): sin oxalacetato ni triosas se
+frena la \textbf{gluconeogénesis}, lo que causa hipoglucemia en el ayuno con alcohol;
+\item el glicerol-3-P y el NADH favorecen la esterificación de ácidos grasos e inhiben la
+β-oxidación (NADH/NAD⁺ mitocondrial alto): \textbf{hígado graso};
+\item el acetil-CoA sobrante va a cuerpos cetónicos, con un cociente β-hidroxibutirato
+/acetoacetato muy alto.
+\end{itemize}
+En el escenario simulado, la captación de lactato se invierte (de +0,24 a −0,08 µmol/g/min), la
+liberación de glucosa cae a la mitad (0,20) y la cetogénesis aumenta (0,28). La lanzadera del
+malato–aspartato saturada no da abasto para devolver los electrones a la mitocondria.
+
+\figruta{etanol}{Metabolismo del etanol: ADH y CYP2E1 en el citosol y el retículo, ALDH2 en la
+matriz y salida del acetato a la sangre. El NADH producido desplaza la LDH hacia el lactato.}
+\tablasruta{etanol}
+
+%======================================================================
+\section{Intercambio con la sangre sinusoidal}\label{sec:intercambio}
+El hepatocito es un órgano de intercambio: lo que entra y sale por su membrana basolateral
+define su función en el organismo. Los transportadores del modelo son:
+\begin{description}
+\item[GLUT2] (glucosa, también fructosa): difusión facilitada bidireccional; la glucosa sale en
+el ayuno y entra en el estado alimentado.
+\item[MCT1/MCT2] (lactato, piruvato, cuerpos cetónicos, acetato): simporte con H⁺.
+\item[SNAT2/SNAT4, ASCT1, LAT1, SNAT3] (aminoácidos): sistemas A (con Na⁺, concentrativos), ASC y
+L (intercambiador); glutamina por SNAT3.
+\item[FATP5/CD36] (ácidos grasos de cadena larga, liberados de la albúmina).
+\item[Acuagliceroporina 9] (glicerol).
+\item[NH₃] difunde y se reprotona (NH₄⁺) en la matriz.
+\item[UT-A] (urea) y difusión.
+\item[PiT-2] (fosfato, con 2 Na⁺).
+\item[VLDL] por exocitosis (triacilgliceroles, colesterol, fosfolípidos y apoB-100).
+\end{description}
+La tabla \ref{tab:escenarios} (capítulo~\ref{cap:integracion}) muestra cómo cambian estos
+intercambios entre los estados fisiológicos.
+
+\figrutaancha{intercambio}{Intercambio de metabolitos entre la sangre sinusoidal y el hepatocito.}
+\tablasruta{intercambio}
+
+%======================================================================
+\section{Regulación hormonal y energética}\label{sec:senalizacion}
+\textbf{Qué hace.} Coordina todas las rutas anteriores para que el hígado trabaje en
+\emph{un solo sentido} cada vez: almacenar (insulina) o exportar (glucagón). El simulador la
+implementa con una red de señalización explícita.
+
+\subsection{Glucagón y adrenalina: la vía del AMPc}
+\begin{enumerate}
+\item El glucagón se une a su receptor acoplado a proteína G (Gs); la subunidad Gsα·GTP activa
+la \textbf{adenilato ciclasa}, que forma AMPc a partir de ATP. La adrenalina hace lo mismo por
+receptores β-adrenérgicos (y aumenta el Ca²⁺ por receptores α₁).
+\item El AMPc libera las subunidades catalíticas de la \textbf{proteína quinasa A (PKA)}.
+\item La PKA fosforila:
+  \begin{itemize}
+  \item la \textbf{PFK-2/FBPasa-2}: baja la fructosa-2,6-bisfosfato, se frena la glucólisis y se
+  libera la gluconeogénesis;
+  \item la \textbf{piruvato quinasa L}, que queda inactiva;
+  \item la \textbf{fosforilasa quinasa} → la glucógeno fosforilasa pasa a la forma \emph{a}, y la
+  \textbf{glucógeno sintasa} se inactiva;
+  \item la \textbf{acetil-CoA carboxilasa}, que se inactiva (cae el malonil-CoA y se activa la
+  β-oxidación);
+  \item la \textbf{HMG-CoA reductasa}, que se inactiva;
+  \item el factor \textbf{CREB}, que induce PEPCK, G6Pasa y PGC-1α (programa gluconeogénico,
+  horas).
+  \end{itemize}
+\item Las \textbf{fosfodiesterasas} degradan el AMPc; la insulina las activa (vía PKB/Akt).
+\end{enumerate}
+
+\subsection{Insulina}
+El receptor de insulina (tirosina quinasa) activa la vía PI3K → PKB/Akt, que:
+\begin{itemize}
+\item activa la fosfodiesterasa 3B (baja el AMPc);
+\item activa la \textbf{fosfoproteína fosfatasa 1} (desfosforila glucógeno sintasa, fosforilasa,
+PFK-2/FBPasa-2, PK-L y ACC: todas vuelven a su forma «alimentada»);
+\item inactiva GSK3 (activa la glucógeno sintasa);
+\item vía SREBP-1c (y ChREBP, activado por la glucosa), induce el \textbf{programa lipogénico}:
+glucoquinasa, PK-L, ACLY, ACC, FAS, enzima málica, G6PD;
+\item excluye FOXO1 del núcleo y reprime PEPCK y G6Pasa.
+\end{itemize}
+
+\subsection{AMPK: el sensor de energía}
+La \textbf{proteína quinasa activada por AMP} se activa cuando el AMP sube (la adenilato
+quinasa lo genera en cuanto el ATP baja). Fosforila e inactiva la ACC y la HMG-CoA reductasa:
+detiene las biosíntesis que gastan ATP y favorece la β-oxidación. La metformina actúa en parte
+por esta vía.
+
+\subsection{Cómo lo modela el simulador}
+Cada enzima regulada tiene un factor de señal (columna «Control covalente, hormonal o génico» de
+las tablas de regulación) que depende de la fracción fosforilada (AMPc → PKA, con quinasas y
+fosfatasas explícitas), de la AMPK o de dos variables lentas de expresión génica
+(\texttt{gng\_gene}, τ ≈ horas; \texttt{lipo\_gene}, τ ≈ 6 h). Las concentraciones de insulina y
+glucagón son parámetros del escenario; con la opción «páncreas automático» las calcula la propia
+glucemia.
+
+\figruta{senalizacion}{Regulación hormonal y energética: la PFK-2/FBPasa-2 bajo control de la
+PKA, la adenilato quinasa como generadora de la señal de AMP y las dianas de la AMPK.}
+\tablasruta{senalizacion}

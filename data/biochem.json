@@ -2726,7 +2726,7 @@
    }
   },
   "pdh_tca": {
-   "summary": "Acetil-CoA + 3 NAD⁺ + FAD (Q) + GDP + Pᵢ + 2 H₂O → 2 CO₂ + 3 NADH + 3 H⁺ + FADH₂ (QH₂) + GTP + CoA-SH",
+   "summary": "Acetil-CoA + 3 NAD⁺ + FAD (Q) + GDP + Pᵢ + 2 H₂O → 2 CO₂ + 3 NADH + 2 H⁺ + FADH₂ (QH₂) + GTP + CoA-SH",
    "bands": [
     {
      "id": "c",

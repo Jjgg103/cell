@@ -1,0 +1,255 @@
+\chapter{El metabolismo oxidativo de la mitocondria}
+
+%======================================================================
+\section{Piruvato deshidrogenasa y ciclo del ácido cítrico}\label{sec:pdh}
+\textbf{Qué hace.} El ciclo de Krebs es la vía final común de la oxidación de carbohidratos,
+grasas y aminoácidos: oxida los dos carbonos del acetil-CoA a dos CO₂ y recoge los electrones en
+3 NADH y 1 QH₂ (FADH₂), además de 1 GTP. Es \emph{anfibólico}: sus intermediarios también son
+puntos de partida de biosíntesis (citrato → ácidos grasos, α-cetoglutarato → glutamato,
+oxalacetato → glucosa y aspartato, succinil-CoA → hemo), de modo que lo que sale
+(cataplerosis) debe reponerse (anaplerosis).
+
+\eq{Acetil-CoA + 3 NAD⁺ + FAD (Q) + GDP + Pᵢ + 2 H₂O → 2 CO₂ + 3 NADH + FADH₂ (QH₂) + GTP + 2 H⁺ + CoA-SH}
+
+\subsection{La entrada: complejo piruvato deshidrogenasa (PDH)}
+El piruvato entra en la matriz por MPC1/MPC2 (con un H⁺) y el complejo PDH (EC 1.2.4.1) lo
+descarboxila oxidativamente:
+\eq{Piruvato + CoA-SH + NAD⁺ → acetil-CoA + CO₂ + NADH + H⁺ \quad (ΔG°' = −33,4 kJ/mol)}
+Es un complejo de tres enzimas y cinco coenzimas, el ejemplo clásico de \emph{canalización de
+sustratos}:
+\begin{description}
+\item[E1, piruvato descarboxilasa] con \textbf{TPP (B1)}: el carbanión del tiazolio ataca al
+piruvato, sale el CO₂ y queda un hidroxietil-TPP.
+\item[E2, dihidrolipoil transacetilasa] con \textbf{lipoato}, unido a una lisina como brazo de
+14 Å: oxida el hidroxietilo a acetilo (el lipoato se reduce) y lo transfiere a la
+\textbf{coenzima A (B5)}.
+\item[E3, dihidrolipoil deshidrogenasa] con \textbf{FAD (B2)}: reoxida el lipoato y pasa los
+electrones al \textbf{NAD⁺ (B3)}.
+\end{description}
+El déficit de tiamina (beriberi, encefalopatía de Wernicke en alcohólicos) bloquea este paso y
+acumula piruvato y lactato. La PDH es irreversible: los animales \emph{no pueden} convertir
+acetil-CoA en glucosa.
+
+\textbf{Regulación de la PDH.} Sus productos la inhiben (acetil-CoA/CoA y NADH/NAD⁺ altos), y la
+\emph{PDH quinasa} la inactiva por fosforilación. La propia PDK se activa con ATP, acetil-CoA y
+NADH, es decir, cuando la β-oxidación ya cubre la demanda. La \emph{PDH fosfatasa} (activada por
+Ca²⁺ e insulina) la reactiva. En el ayuno la PDH está casi apagada: el piruvato se reserva para
+la gluconeogénesis (PC). El simulador lo modela con la fracción activa \texttt{pdh\_a}.
+
+\subsection{Los ocho pasos del ciclo}
+\begin{enumerate}
+\item \textbf{Citrato sintasa (EC 2.3.3.1).} Acetil-CoA + oxalacetato + H₂O → citrato + CoA-SH
++ H⁺. Condensación de Claisen a través de citroil-CoA, cuya hidrólisis hace la reacción muy
+exergónica (ΔG°' = −32,2). Ajuste inducido: el oxalacetato se une primero y crea el sitio del
+acetil-CoA. La inhiben el citrato, el succinil-CoA y el NADH; la limita la disponibilidad de
+oxalacetato (que la gluconeogénesis consume en el ayuno: por eso se desvía acetil-CoA a cuerpos
+cetónicos).
+\item \textbf{Aconitasa (EC 4.2.1.3).} Citrato ⇌ cis-aconitato ⇌ isocitrato, con un centro
+[4Fe-4S]. Deshidratación y rehidratación que mueven el OH a un carbono secundario oxidable.
+El fluoroacetato (veneno) se convierte en fluorocitrato y la bloquea.
+\item \textbf{Isocitrato deshidrogenasa (NAD⁺, IDH3, EC 1.1.1.41).} Isocitrato + NAD⁺ →
+α-cetoglutarato + CO₂ + NADH + H⁺ (Mn²⁺/Mg²⁺). Primera descarboxilación oxidativa,
+vía oxalosuccinato. Paso regulador: el ADP y el Ca²⁺ la activan; el NADH y el ATP la inhiben.
+\item \textbf{Complejo α-cetoglutarato deshidrogenasa (EC 1.2.4.2).} α-Cetoglutarato + CoA-SH +
+NAD⁺ → succinil-CoA + CO₂ + NADH + H⁺. Mismo mecanismo y mismas cinco coenzimas que la PDH (TPP,
+lipoato, CoA, FAD, NAD⁺; vitaminas B1, B5, B2 y B3). Lo inhiben sus productos, succinil-CoA y
+NADH.
+\item \textbf{Succinil-CoA sintetasa (EC 6.2.1.4).} Succinil-CoA + GDP (o ADP) + Pᵢ ⇌ succinato
++ CoA-SH + GTP (o ATP). Única fosforilación a nivel de sustrato del ciclo: la energía del
+tioéster pasa por una histidina fosforilada al GDP. La nucleósido difosfato quinasa equilibra
+GTP y ATP.
+\item \textbf{Succinato deshidrogenasa (complejo II, EC 1.3.5.1).} Succinato + Q ⇌ fumarato +
+QH₂. Única enzima del ciclo unida a la membrana interna: su FAD está unido covalentemente y los
+electrones pasan por tres centros Fe-S directamente a la ubiquinona, sin bombear protones. El
+malonato es su inhibidor competitivo clásico; el oxalacetato también la inhibe.
+\item \textbf{Fumarasa (EC 4.2.1.2).} Fumarato + H₂O ⇌ L-malato (adición trans
+estereoespecífica).
+\item \textbf{Malato deshidrogenasa (EC 1.1.1.37).} L-Malato + NAD⁺ ⇌ oxalacetato + NADH + H⁺.
+ΔG°' = +29,7 kJ/mol: solo avanza porque la citrato sintasa retira el oxalacetato, que está en
+concentraciones de nanomolar.
+\end{enumerate}
+
+\subsection{Balance energético}
+Por acetil-CoA: 3 NADH × 2,5 + 1 QH₂ × 1,5 + 1 GTP = \textbf{10 ATP}. Por glucosa (2 piruvato →
+2 acetil-CoA con 2 NADH de la PDH, más la glucólisis) se obtienen 30–32 ATP según la lanzadera
+que transfiera el NADH citosólico.
+
+\subsection{Anaplerosis y cataplerosis}
+La \textbf{piruvato carboxilasa} (biotina, activada por acetil-CoA) repone oxalacetato; también
+entran esqueletos de aminoácidos (glutamato → α-cetoglutarato, aspartato → oxalacetato,
+fenilalanina/tirosina → fumarato). Salen el citrato (lipogénesis, por el transportador de
+citrato), el malato (gluconeogénesis) y el α-cetoglutarato/glutamato (transaminaciones). En el
+hígado la cataplerosis gluconeogénica es tan intensa que el ciclo funciona más como «máquina de
+convertir esqueletos» que como oxidador de acetil-CoA, y el acetil-CoA sobrante sale como
+cuerpos cetónicos.
+
+\subsection{Regulación}
+Tres puntos: citrato sintasa, IDH3 y α-cetoglutarato deshidrogenasa. Todos se inhiben con
+NADH/NAD⁺ alto y con sus productos, y se activan con Ca²⁺ y ADP: el ciclo se acelera cuando la
+cadena respiratoria consume NADH, es decir, cuando la célula gasta ATP (control respiratorio).
+
+\figruta{pdh_tca}{PDH y ciclo del ácido cítrico dibujados como anillo en la matriz
+mitocondrial, con los cosustratos (NAD⁺ → NADH, CO₂, GDP → GTP, Q → QH₂) y las vitaminas de
+cada enzima.}
+\figruta{pdh_tca_3d}{El mismo ciclo en la vista 3D: enzimas numeradas en la matriz, la membrana
+interna con la entrada del piruvato y la leyenda con cofactores y vitaminas.}
+\tablasruta{pdh_tca}
+
+%======================================================================
+\section{Fosforilación oxidativa}\label{sec:oxphos}
+\textbf{Qué hace.} Reoxida el NADH y el QH₂ con O₂ y usa la energía liberada
+($\Delta G^{\circ\prime}$ = −220 kJ/mol por NADH) para bombear protones de la matriz al espacio
+intermembrana. La fuerza protón-motriz resultante ($\Delta p = \Delta\Psi - 2{,}303\,RT\,\Delta
+\mathrm{pH}/F$, unos 180–200 mV, de los que ≈ 145 mV son potencial eléctrico en el simulador)
+impulsa la síntesis de ATP. Es la teoría quimiosmótica de Mitchell.
+
+\subsection{Flujo de electrones (cadena respiratoria)}
+Los complejos están en la membrana interna y los electrones van de menor a mayor potencial de
+reducción (de NADH, $E^{\circ\prime}$ = −0,32 V, a O₂, +0,82 V):
+\begin{enumerate}
+\item \textbf{Complejo I, NADH:ubiquinona oxidorreductasa (EC 7.1.1.2).}
+\eq{NADH + 5 H⁺(matriz) + Q → NAD⁺ + QH₂ + 4 H⁺(espacio intermembrana)}
+El NADH cede dos electrones al \textbf{FMN (B2)}, que los pasa uno a uno por una cadena de 8–9
+centros Fe-S hasta la ubiquinona. El brazo de membrana bombea \textbf{4 H⁺} por par de
+electrones. Lo inhiben la rotenona y la amital.
+\item \textbf{Complejo II, succinato deshidrogenasa} (sección~\ref{sec:pdh}) y otras
+flavoproteínas que reducen Q \emph{sin bombear}: la \textbf{glicerol-3-P deshidrogenasa
+mitocondrial} (lanzadera del glicerol-3-P) y la acil-CoA deshidrogenasa vía ETF/ETF-QO
+(β-oxidación). Por eso sus electrones rinden menos ATP.
+\item \textbf{Ubiquinona (Q).} Transportador liposoluble móvil: recoge electrones de I, II y las
+flavoproteínas y los lleva al complejo III.
+\item \textbf{Complejo III, citocromo bc₁ (EC 7.1.1.8).}
+\eq{QH₂ + 2 cit c(oxidado) + 2 H⁺(matriz) → Q + 2 cit c(reducido) + 4 H⁺(espacio intermembrana)}
+El \emph{ciclo Q}: de cada QH₂ un electrón va por la proteína Fe-S de Rieske y el citocromo c₁
+al citocromo c, y el otro vuelve por los hemos b$_L$ y b$_H$ a reducir otra Q. El resultado
+neto es la salida de 4 H⁺ por cada QH₂. La antimicina A lo inhibe.
+\item \textbf{Citocromo c.} Proteína soluble del espacio intermembrana que transporta un
+electrón cada vez del complejo III al IV.
+\item \textbf{Complejo IV, citocromo c oxidasa (EC 7.1.1.9).}
+\eq{2 cit c(reducido) + 4 H⁺(matriz) + ½ O₂ → 2 cit c(oxidado) + H₂O + 2 H⁺(espacio intermembrana)}
+Los electrones pasan por el Cu$_A$, el hemo a y el centro binuclear hemo a₃–Cu$_B$, que reduce el
+O₂ a agua con 4 electrones sin liberar especies reactivas. De los 4 H⁺ que toma de la matriz
+por par de electrones, 2 forman agua («protones químicos») y 2 se bombean. Lo inhiben el
+cianuro, la azida y el CO.
+\end{enumerate}
+\eq{NADH + 11 H⁺(matriz) + ½ O₂ → NAD⁺ + 10 H⁺(espacio intermembrana) + H₂O}
+
+En el simulador, los complejos III y IV forman una sola reacción cinética
+(QH₂ + ½ O₂ + 6 H⁺ₘ → Q + H₂O + 6 H⁺ᵢₘ) y el diagrama los muestra como dos pasos unidos por el
+citocromo c.
+
+\subsection{Síntesis de ATP}
+\begin{enumerate}[resume]
+\item \textbf{ATP sintasa (F₀F₁, EC 7.1.2.2).} ADP + Pᵢ + 3 H⁺(espacio intermembrana) → ATP +
+H₂O + 3 H⁺(matriz). El paso de los protones por el anillo c de F₀ lo hace girar; el eje γ gira
+dentro de F₁ y cada una de sus tres subunidades β pasa sucesivamente por los estados abierto,
+laxo y tenso (mecanismo de cambio de unión de Boyer). La energía no se usa para formar el enlace
+(en el sitio tenso ΔG ≈ 0) sino para \emph{liberar} el ATP. La oligomicina la inhibe.
+\item \textbf{Translocasa de nucleótidos de adenina (ANT).} ATP⁴⁻(matriz) + ADP³⁻(citosol) →
+ATP⁴⁻(citosol) + ADP³⁻(matriz). Antiporte electrogénico: saca una carga negativa, así que lo
+impulsa ΔΨ. El atractilósido la inhibe.
+\item \textbf{Transportador de fosfato (PiC).} H₂PO₄⁻ + H⁺ (citosol) → (matriz): consume un
+protón del gradiente.
+\end{enumerate}
+Con 3 H⁺ por ATP en la sintasa y 1 H⁺ para el transporte, cuesta \textbf{4 H⁺ por ATP} citosólico.
+De ahí los cocientes P/O: 10 H⁺/4 = \textbf{2,5 ATP por NADH} y 6/4 = \textbf{1,5 ATP por QH₂}.
+
+\subsection{Fuga de protones y desacoplamiento}
+Una parte de los protones vuelve a la matriz sin pasar por la ATP sintasa (fuga basal, UCP,
+ácidos grasos libres). Los desacoplantes como el 2,4-dinitrofenol transportan H⁺ y disipan
+el gradiente como calor: el consumo de O₂ sube y el ATP baja (en el escenario «desacoplante» ΔΨ
+cae de 145 a 122 mV y ATP/ADP de 3,8 a 2,3).
+
+\subsection{Control respiratorio}
+La velocidad de la cadena depende de la disponibilidad de ADP. Si el ATP se consume
+(\textbf{trabajo celular}, ATP + H₂O → ADP + Pᵢ + H⁺), el ADP entra en la matriz, la ATP sintasa
+deja pasar protones, ΔΨ baja un poco y la cadena acelera. La \textbf{adenilato quinasa}
+(2 ADP ⇌ ATP + AMP) amplifica las caídas de energía en forma de AMP, la señal de la PFK-1, la
+FBPasa-1 y la AMPK.
+
+\subsection{Conexiones}
+Recibe NADH del ciclo de Krebs, de la PDH, de la β-oxidación, de la glutamato deshidrogenasa,
+de la BCKDH y, vía lanzaderas, de la glucólisis y de la alcohol deshidrogenasa; recibe QH₂ de la
+succinato deshidrogenasa, de la acil-CoA deshidrogenasa y de la glicerol-3-P deshidrogenasa. El
+ATP que produce paga la gluconeogénesis, la síntesis de urea, la lipogénesis y el trabajo de
+membrana (Na⁺/K⁺-ATPasa). Sin oxígeno (hipoxia) todo se detiene: ΔΨ cae a ≈ 100 mV, ATP/ADP a
+0,6, y el hígado pasa a \emph{producir} lactato.
+
+\figrutaancha{fosforilacion_oxidativa}{Fosforilación oxidativa por compartimentos: el NADH y el
+succinato de la matriz (abajo), los complejos y transportadores en la membrana interna, el
+citocromo c y ΔΨ en el espacio intermembrana, y el ATP exportado al citosol (arriba). Las
+etiquetas rojas indican los H⁺ que cada complejo bombea.}
+\figruta{fosforilacion_oxidativa_3d}{Vista 3D de la fosforilación oxidativa: los complejos I–IV
+y la ATP sintasa atraviesan la bicapa de la membrana interna; las partículas rojas son protones
+bombeados hacia el espacio intermembrana y de vuelta a la matriz por la ATP sintasa.}
+\tablasruta{fosforilacion_oxidativa}
+
+%======================================================================
+\section{Lanzaderas de equivalentes de reducción}\label{sec:lanzaderas}
+\textbf{El problema.} La glucólisis (GAPDH), la alcohol deshidrogenasa, la lactato
+deshidrogenasa cuando oxida lactato a piruvato y la glicerol-3-P deshidrogenasa citosólica
+cuando oxida glicerol producen NADH en el \emph{citosol}, pero la cadena respiratoria está en la membrana interna, que no tiene
+transportador de NADH ni de NAD⁺. Si el NADH citosólico no se reoxidara, la glucólisis se
+pararía por falta de NAD⁺. La solución son dos «lanzaderas»: no transportan el NADH sino sus
+\emph{electrones}, a bordo de metabolitos que sí cruzan la membrana.
+
+\subsection{Lanzadera del malato–aspartato (hígado, corazón, riñón)}
+Es la principal en el hígado y conserva todo el rendimiento del NADH (2,5 ATP):
+\begin{enumerate}
+\item \textbf{Malato deshidrogenasa citosólica (MDH1):} oxalacetato + NADH + H⁺ → L-malato +
+NAD⁺. El NADH citosólico se oxida y sus electrones quedan en el malato.
+\item \textbf{Transportador de α-cetoglutarato/malato (OGC):} el malato entra en la matriz a
+cambio de α-cetoglutarato.
+\item \textbf{Malato deshidrogenasa mitocondrial (MDH2):} L-malato + NAD⁺ → oxalacetato +
+NADH + H⁺. Se regenera el NADH, ahora en la matriz, donde el complejo I lo oxida.
+\item \textbf{Aspartato aminotransferasa mitocondrial (GOT2, PLP = B6):} oxalacetato +
+glutamato → aspartato + α-cetoglutarato. El oxalacetato no puede salir, así que sale como
+aspartato.
+\item \textbf{Citrina (transportador de aspartato/glutamato, AGC2):} aspartato (matriz) +
+glutamato + H⁺ (citosol) → aspartato (citosol) + glutamato + H⁺ (matriz). Como introduce un H⁺
+(una carga positiva), está impulsada por ΔΨ y hace la lanzadera \emph{unidireccional}: solo
+transfiere electrones hacia dentro.
+\item \textbf{Aspartato aminotransferasa citosólica (GOT1, PLP):} aspartato + α-cetoglutarato
+→ oxalacetato + glutamato. Se cierra el ciclo; el α-cetoglutarato es el que sale por el OGC.
+\end{enumerate}
+\eq{NADH + H⁺ (citosol) + NAD⁺ (matriz) → NAD⁺ (citosol) + NADH + H⁺ (matriz)}
+El déficit de citrina (citrulinemia de tipo II) muestra el doble papel de esta lanzadera: falla
+la transferencia de NADH y falta aspartato citosólico para el ciclo de la urea.
+
+\subsection{Lanzadera del glicerol-3-fosfato (músculo esquelético, cerebro; menor en hígado)}
+\begin{enumerate}
+\item \textbf{Glicerol-3-P deshidrogenasa citosólica (GPD1, NAD⁺):} dihidroxiacetona fosfato
++ NADH + H⁺ → L-glicerol-3-fosfato + NAD⁺.
+\item \textbf{Glicerol-3-P deshidrogenasa mitocondrial (GPD2, FAD = B2):} en la cara externa de
+la membrana interna. Glicerol-3-P + Q → DHAP + QH₂, a través de su FAD. Los electrones entran
+directamente en la ubiquinona, sin pasar por el complejo I.
+\end{enumerate}
+\eq{NADH + H⁺ (citosol) + Q → NAD⁺ (citosol) + QH₂}
+Es irreversible y rápida, pero solo rinde \textbf{1,5 ATP por NADH}, porque los electrones
+evitan el bombeo de 4 H⁺ del complejo I.
+
+\subsection{Cómo se enlazan con las demás rutas}
+\begin{itemize}
+\item Con la \textbf{glucólisis}: reoxidan el NADH de la GAPDH; la DHAP de la lanzadera del
+glicerol-3-P es la misma de la glucólisis.
+\item Con el \textbf{ciclo de Krebs}: malato, oxalacetato y α-cetoglutarato son intermediarios
+del ciclo; la MDH2 es la misma enzima.
+\item Con la \textbf{transaminación y el ciclo de la urea}: glutamato, aspartato y las dos AST
+son compartidos; el aspartato que sale por la citrina aporta el segundo nitrógeno de la urea.
+\item Con la \textbf{gluconeogénesis}: en ayuno la lanzadera funciona parcialmente \emph{al
+revés} (el malato sale de la mitocondria por el transportador de dicarboxilatos) para exportar
+equivalentes de reducción y oxalacetato al citosol.
+\item Con el \textbf{metabolismo del etanol}: el NADH masivo de la ADH satura las lanzaderas,
+eleva el NADH/NAD⁺ citosólico y desvía piruvato a lactato y DHAP a glicerol-3-P (hígado graso
+alcohólico).
+\item Con la \textbf{fosforilación oxidativa}: entregan NADH a la matriz (complejo I) o QH₂ a la
+membrana (directo a Q).
+\end{itemize}
+
+\figruta{lanzaderas}{Lanzaderas de equivalentes de reducción. Izquierda: malato–aspartato, con
+la MDH y la AST a ambos lados de la membrana interna y los transportadores OGC y citrina.
+Derecha: glicerol-3-fosfato, con la GPD2 entregando QH₂ a la ubiquinona.}
+\figruta{lanzaderas_3d}{Lanzaderas en 3D: los transportadores atraviesan la membrana interna y
+las partículas muestran el sentido del flujo de malato, aspartato, glutamato y
+α-cetoglutarato.}
+\tablasruta{lanzaderas}

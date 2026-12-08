@@ -70,6 +70,8 @@ namespace Cell.UI
         public PathwayInfo Pathway => graph?.Pathway;
         public PathwayGraph Graph => graph;
         public float Zoom => zoom;
+        /// <summary>Tamaño natural del diagrama (escala 1) en píxeles de la interfaz.</summary>
+        public Vector2 ContentSize => new Vector2(contentW, contentH);
 
         // ------------------------------------------------------------------ construcción
         public void SetPathway(ModelInfo m, PathwayInfo p)

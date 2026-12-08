@@ -33,3 +33,7 @@ __pycache__/
 # Varios
 *.log
 .DS_Store
+docs/informe/*.aux
+docs/informe/*.log
+docs/informe/*.toc
+docs/informe/*.out

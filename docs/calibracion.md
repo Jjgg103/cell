@@ -113,6 +113,12 @@ regulación (cinética, alostérica, hormonal y transcripcional). Valores a las 
 | déficit de OTC | 0,39 | 218 | 0,32 | 0,18 | 4,2 | 145 | 0,05 ↓ | **0,40** ↑ |
 | MCAD | 0,56 | 171 | −0,05 | **0,03** | 1,6 | 112 | 0,02 | 0,14 |
 | estatina | 0,45 | 211 | 0,24 | 0,17 | 3,9 | 142 | 0,12 | 0,05 |
+| fenilcetonuria | 0,44 | 215 | 0,24 | 0,18 | 3,8 | 145 | 0,16 | 0,05 (Phe 1,24 mM ↑) |
+| jarabe de arce | 0,44 | 215 | 0,24 | 0,18 | 3,8 | 145 | 0,15 | 0,05 (Leu 1,17 mM ↑) |
+
+Con el catabolismo de aminoácidos (diciembre de 2026) la urea postabsortiva sube a 0,155
+µmol/g/min. La tabla completa y actualizada de los 17 escenarios la genera el motor con
+`scripts/informe/resultados.py` y está en el informe (`docs/informe/informe.pdf`, tabla 7.2).
 
 En negrita, la firma esperada de cada estado según Lehninger (caps. 14–19 y 23).
 

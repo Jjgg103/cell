@@ -1,0 +1,311 @@
+\chapter{Metabolismo de los carbohidratos}
+
+%======================================================================
+\section{Glucólisis}\label{sec:glucolisis}
+\textbf{Qué hace.} Rompe una glucosa (6 C) en dos piruvatos (3 C) en el citosol, con una
+ganancia neta de 2 ATP y 2 NADH. En el hígado su papel principal no es dar energía (el hepatocito
+obtiene la mayor parte de su ATP de los ácidos grasos) sino proporcionar piruvato y acetil-CoA
+para la lipogénesis en el estado alimentado, y glicerol-3-fosfato para esterificar los ácidos
+grasos. Por eso solo funciona con intensidad cuando la glucosa portal es alta y la insulina
+predomina.
+
+\eq{Glucosa + 2 NAD⁺ + 2 ADP + 2 Pᵢ → 2 piruvato + 2 NADH + 2 H⁺ + 2 ATP + 2 H₂O}
+
+\subsection{Entrada de la glucosa}
+La glucosa entra por \textbf{GLUT2}, un transportador de difusión facilitada de alta capacidad
+y baja afinidad ($K_m$ ≈ 17 mM). Como no está regulado por insulina, la glucosa del citosol sigue
+a la de la sangre portal: el hepatocito «ve» la glucemia real. El mismo GLUT2 sirve para
+exportar glucosa en el ayuno, porque es bidireccional.
+
+\subsection{Fase preparatoria (inversión de 2 ATP)}
+\begin{enumerate}
+\item \textbf{Glucoquinasa (hexoquinasa IV, EC 2.7.1.2).} Glucosa + ATP → glucosa-6-fosfato +
+ADP + H⁺, con Mg²⁺ (el sustrato real es MgATP²⁻). ΔG°' = −16,7 kJ/mol: irreversible. A
+diferencia de las hexoquinasas I–III, la glucoquinasa tiene baja afinidad ($S_{0,5}$ ≈ 8 mM,
+cinética sigmoide) y \emph{no} se inhibe por su producto, de modo que fosforila glucosa en
+proporción a la glucemia sin vaciar el ATP. La regula la proteína reguladora de la glucoquinasa
+(GKRP): con fructosa-6-fosfato alta la secuestra inactiva en el núcleo, y la glucosa alta (o la
+fructosa-1-fosfato) la libera. La fosforilación atrapa la glucosa en la célula, porque GLUT2 no
+transporta G6P.
+\item \textbf{Fosfohexosa isomerasa (EC 5.3.1.9).} Glucosa-6-P ⇌ fructosa-6-P. Isomerización
+aldosa–cetosa por apertura del anillo y un intermedio enediol; ΔG°' = +1,7 kJ/mol, cerca del
+equilibrio.
+\item \textbf{Fosfofructoquinasa-1 (PFK-1, EC 2.7.1.11).} Fructosa-6-P + ATP →
+fructosa-1,6-bisfosfato + ADP + H⁺ (Mg²⁺). Es el \emph{paso comprometido} de la glucólisis
+(ΔG°' = −14,2 kJ/mol, ΔG real ≈ −20 kJ/mol). Enzima alostérica: la inhiben el ATP (en un sitio
+distinto del catalítico) y el citrato (señal de que la mitocondria ya tiene combustible), y la
+activan el AMP y, sobre todo, la \textbf{fructosa-2,6-bisfosfato}, la señal hormonal.
+\item \textbf{Aldolasa B (EC 4.1.2.13).} Fructosa-1,6-bisP ⇌ dihidroxiacetona fosfato (DHAP) +
+gliceraldehído-3-fosfato (GAP). Condensación aldólica inversa mediante una base de Schiff con
+una lisina del sitio activo. ΔG°' = +23,8 kJ/mol, pero en la célula ΔG ≈ 0 porque los
+productos están a concentraciones micromolares. La aldolasa B hepática también rompe la
+fructosa-1-fosfato (sección~\ref{sec:fructosa}).
+\item \textbf{Triosa fosfato isomerasa (EC 5.3.1.1).} DHAP ⇌ GAP. Enzima «catalíticamente
+perfecta» (limitada por difusión). Gracias a ella las dos mitades de la glucosa siguen el mismo
+camino; la DHAP también es el punto de entrada del glicerol y la salida hacia el glicerol-3-P
+de los triacilgliceroles.
+\end{enumerate}
+
+\subsection{Fase de beneficios (2 × por glucosa)}
+\begin{enumerate}[resume]
+\item \textbf{Gliceraldehído-3-P deshidrogenasa (EC 1.2.1.12).} GAP + NAD⁺ + Pᵢ ⇌
+1,3-bisfosfoglicerato + NADH + H⁺. Es la única oxidación de la glucólisis: una cisteína del
+sitio activo forma un tiohemiacetal, el NAD⁺ (\textbf{vitamina B3}) lo oxida a tioéster de
+alta energía y el fosfato inorgánico lo rompe (fosforólisis), conservando la energía en un
+acil-fosfato. Necesita NAD⁺ continuamente: el NADH se reoxida por las lanzaderas hacia la
+mitocondria o, sin oxígeno, por la lactato deshidrogenasa.
+\item \textbf{Fosfoglicerato quinasa (EC 2.7.2.3).} 1,3-BPG + ADP ⇌ 3-fosfoglicerato + ATP
+(Mg²⁺). Primera fosforilación a nivel de sustrato. Su ΔG°' (−18,5) arrastra a la reacción
+anterior, que sola sería desfavorable.
+\item \textbf{Fosfoglicerato mutasa (EC 5.4.2.11).} 3-PG ⇌ 2-PG, con una histidina fosforilada y
+2,3-bisfosfoglicerato como cebador.
+\item \textbf{Enolasa (EC 4.2.1.11).} 2-PG ⇌ fosfoenolpiruvato (PEP) + H₂O (Mg²⁺). La
+deshidratación redistribuye la energía del enlace y convierte un éster fosfórico corriente en
+uno de muy alta energía (el PEP, −61,9 kJ/mol de hidrólisis). El fluoruro la inhibe.
+\item \textbf{Piruvato quinasa L (EC 2.7.1.40).} PEP + ADP + H⁺ → piruvato + ATP (Mg²⁺, K⁺).
+ΔG°' = −31,4: irreversible. Segunda fosforilación a nivel de sustrato. La isoforma hepática (L)
+se activa por fructosa-1,6-bisfosfato (alimentación anterógrada), se inhibe por ATP y alanina
+(señal de que hay sustrato gluconeogénico) y la inactiva la PKA al fosforilarla cuando hay
+glucagón, para que el PEP de la gluconeogénesis no se recicle a piruvato.
+\end{enumerate}
+
+\subsection{Destino del piruvato y del NADH}
+El piruvato entra en la mitocondria por el \textbf{transportador de piruvato (MPC1/MPC2)}, en
+simporte con H⁺, y allí la PDH lo convierte en acetil-CoA (sección~\ref{sec:pdh}) o la piruvato
+carboxilasa en oxalacetato (sección~\ref{sec:gng}). Sin oxígeno, la \textbf{lactato
+deshidrogenasa} (EC 1.1.1.27) reduce el piruvato a lactato regenerando el NAD⁺ (piruvato + NADH
++ H⁺ ⇌ L-lactato + NAD⁺); en el hígado normalmente funciona al revés, captando el lactato del
+músculo y de los eritrocitos por \textbf{MCT1} para la gluconeogénesis (ciclo de Cori).
+
+\subsection{Regulación}
+\begin{itemize}
+\item \textbf{Fructosa-2,6-bisfosfato.} La enzima bifuncional PFK-2/FBPasa-2 la sintetiza
+(dominio quinasa, PFK-2) o la destruye (dominio fosfatasa, FBPasa-2). El glucagón, vía AMPc y
+PKA, fosforila una serina de la enzima, apaga la PFK-2 y enciende la FBPasa-2: la F-2,6-BP cae,
+la PFK-1 se frena y la fructosa-1,6-bisfosfatasa se libera de su inhibición. La insulina hace lo
+contrario a través de la fosfoproteína fosfatasa. Es el interruptor principal entre glucólisis
+y gluconeogénesis en el hígado.
+\item \textbf{Ciclos de sustrato.} Cada paso irreversible (GK/G6Pasa, PFK-1/FBPasa-1,
+PK/PC+PEPCK) tiene su contrario en la gluconeogénesis. Regulando a la vez los dos sentidos, una
+pequeña señal cambia mucho el flujo neto.
+\item \textbf{Expresión génica.} La insulina induce glucoquinasa y piruvato quinasa L (vía
+SREBP-1c y ChREBP); el glucagón las reprime.
+\end{itemize}
+
+\subsection{Conexiones}
+G6P → glucógeno y pentosas fosfato; DHAP → glicerol-3-P (triacilgliceroles, lanzadera del
+glicerol-3-P); GAP y F6P ← vía de las pentosas (fase no oxidativa); DHAP y gliceraldehído ←
+fructosa; piruvato ⇌ alanina (ALT) y lactato; piruvato → acetil-CoA (lipogénesis, Krebs). El
+NADH citosólico se transfiere a la mitocondria por las lanzaderas.
+
+\figruta{glucolisis}{Glucólisis en el simulador (vista completa). Arriba la sangre, con GLUT2 y
+MCT1 en la membrana plasmática; abajo la entrada del piruvato en la matriz.}
+\tablasruta{glucolisis}
+
+%======================================================================
+\section{Gluconeogénesis}\label{sec:gng}
+\textbf{Qué hace.} Sintetiza glucosa a partir de precursores no glucídicos (lactato, piruvato,
+alanina y otros aminoácidos glucogénicos, glicerol) cuando el glucógeno no basta, es decir, a
+partir de unas 12–24 h de ayuno. El hígado aporta el 90 % de la gluconeogénesis del organismo
+(el riñón, el resto). Usa los siete pasos reversibles de la glucólisis en sentido contrario y
+sortea los tres irreversibles con cuatro enzimas propias.
+
+\eq{2 Piruvato + 4 ATP + 2 GTP + 2 NADH + 2 H⁺ + 4 H₂O → glucosa + 4 ADP + 2 GDP + 6 Pᵢ + 2 NAD⁺}
+
+Cuesta 6 enlaces fosfato de alta energía por glucosa (frente a los 2 que da la glucólisis): la
+diferencia es el precio de hacer la ruta irreversible en sentido sintético. Ese ATP lo
+proporciona la β-oxidación de los ácidos grasos, de modo que la gluconeogénesis hepática y la
+oxidación de grasas están acopladas energéticamente.
+
+\subsection{Rodeo 1: piruvato → fosfoenolpiruvato}
+\begin{enumerate}
+\item \textbf{Piruvato carboxilasa (PC, EC 6.4.1.1), en la matriz.} Piruvato + HCO₃⁻ + ATP →
+oxalacetato + ADP + Pᵢ. Necesita \textbf{biotina (B7)} unida covalentemente a una lisina: el
+ATP activa el bicarbonato como carboxifosfato, la biotina lo recibe (carboxibiotina) y, con su
+brazo flexible, lo transfiere al piruvato en otro sitio activo. El acetil-CoA es su activador
+alostérico obligado: cuando la β-oxidación llena la mitocondria de acetil-CoA, la PC se
+enciende y la PDH se apaga, desviando el piruvato hacia la glucosa. Es también la principal
+reacción \emph{anaplerótica} del ciclo de Krebs.
+\item \textbf{Salida del oxalacetato.} La membrana interna no tiene transportador de
+oxalacetato. Se reduce a malato con la malato deshidrogenasa mitocondrial (que aporta NADH de la
+matriz al citosol), el malato sale por el \textbf{transportador de α-cetoglutarato/malato} o
+el \textbf{de dicarboxilatos} y la MDH citosólica lo reoxida a oxalacetato generando el NADH que
+la gliceraldehído-3-P deshidrogenasa necesitará en sentido inverso. Desde el lactato la
+estrategia cambia: la LDH ya produce NADH citosólico, y el oxalacetato sale como
+\textbf{aspartato} (AST mitocondrial, citrina, AST citosólica).
+\item \textbf{PEP carboxiquinasa (PEPCK, EC 4.1.1.32), en el citosol.} Oxalacetato + GTP ⇌
+fosfoenolpiruvato + CO₂ + GDP (Mg²⁺, Mn²⁺). La descarboxilación impulsa la fosforilación: el CO₂
+que la PC introdujo sale aquí, de modo que el bicarbonato solo actúa como catalizador. Su
+regulación es transcripcional: el glucagón (CREB) y los glucocorticoides la inducen y la
+insulina la reprime (FOXO1).
+\end{enumerate}
+
+\subsection{Pasos comunes, en sentido inverso}
+Enolasa, fosfoglicerato mutasa, fosfoglicerato quinasa (consume ATP), gliceraldehído-3-P
+deshidrogenasa (consume NADH), triosa fosfato isomerasa y aldolasa B funcionan al revés porque
+están cerca del equilibrio: basta con que cambien las concentraciones.
+
+\subsection{Rodeo 2 y 3}
+\begin{enumerate}[resume]
+\item \textbf{Fructosa-1,6-bisfosfatasa-1 (FBPasa-1, EC 3.1.3.11).} Fructosa-1,6-bisP + H₂O →
+fructosa-6-P + Pᵢ (Mg²⁺). La inhiben el AMP y la fructosa-2,6-bisfosfato, exactamente las
+señales que activan la PFK-1, de modo que las dos enzimas no funcionan a la vez.
+\item \textbf{Glucosa-6-fosfatasa (EC 3.1.3.9), en el retículo endoplasmático.} Glucosa-6-P +
+H₂O → glucosa + Pᵢ. El transportador T1 introduce la G6P en la luz del retículo, la fosfatasa la
+hidroliza y la glucosa vuelve al citosol y sale por GLUT2. Solo el hígado y el riñón la tienen:
+por eso son los únicos órganos que exportan glucosa. Su déficit es la enfermedad de von Gierke
+(sección~\ref{sec:escenarios}).
+\end{enumerate}
+
+\subsection{Entradas de otros precursores}
+\begin{itemize}
+\item \textbf{Lactato} (ciclo de Cori): MCT1 → LDH → piruvato.
+\item \textbf{Alanina} (ciclo glucosa–alanina): SNAT2/SNAT4 (con Na⁺) → alanina
+aminotransferasa (ALT, PLP, \textbf{B6}): alanina + α-cetoglutarato ⇌ piruvato + glutamato. El
+nitrógeno pasa al glutamato y de ahí a la urea.
+\item \textbf{Glicerol} (de la lipólisis del tejido adiposo): acuagliceroporina 9 → glicerol
+quinasa (glicerol + ATP → glicerol-3-P + ADP) → glicerol-3-P deshidrogenasa citosólica
+(glicerol-3-P + NAD⁺ ⇌ DHAP + NADH + H⁺) → entra como triosa.
+\item \textbf{Otros aminoácidos}: serina → piruvato; aspartato → oxalacetato; glutamato →
+α-cetoglutarato; fenilalanina/tirosina → fumarato (capítulo~\ref{cap:nitrogeno}). Los
+intermediarios del ciclo de Krebs salen como malato hacia el oxalacetato citosólico
+(cataplerosis). La leucina, puramente cetogénica, no puede dar glucosa.
+\end{itemize}
+
+\subsection{Regulación}
+Glucagón → AMPc → PKA: baja la fructosa-2,6-bisfosfato (FBPasa-1 libre), fosforila e
+inactiva la piruvato quinasa L (el PEP no se pierde) e induce PEPCK y G6Pasa. El acetil-CoA de la
+β-oxidación activa la PC e inhibe la PDH. La insulina invierte todas estas señales. El
+simulador implementa los tres niveles: alostérico (instantáneo), covalente (minutos) y
+transcripcional (horas, programa \texttt{gng\_gene}).
+
+\figruta{gluconeogenesis}{Gluconeogénesis: los rodeos mitocondriales (PC, MDH, transportadores
+de malato) y los citosólicos (PEPCK, FBPasa-1, G6Pasa).}
+\tablasruta{gluconeogenesis}
+
+%======================================================================
+\section{Metabolismo del glucógeno}\label{sec:glucogeno}
+\textbf{Qué hace.} El glucógeno es un polímero ramificado de glucosa (enlaces α1→4 con
+ramificaciones α1→6 cada 8–12 restos) almacenado en gránulos citosólicos. El hígado guarda hasta
+~100 g (≈ 400 mM de glucosa equivalente) y los libera a la sangre en las primeras horas del
+ayuno.
+
+\subsection{Síntesis (glucogénesis)}
+\begin{enumerate}
+\item Glucoquinasa: glucosa → G6P (como en la glucólisis).
+\item \textbf{Fosfoglucomutasa (EC 5.4.2.2).} G6P ⇌ glucosa-1-P, con glucosa-1,6-bisfosfato
+como intermediario y Mg²⁺.
+\item \textbf{UDP-glucosa pirofosforilasa (EC 2.7.7.9).} Glucosa-1-P + UTP → UDP-glucosa +
+PPᵢ. La pirofosfatasa inorgánica hidroliza el PPᵢ a 2 Pᵢ y hace irreversible el conjunto
+(ΔG°' global ≈ −19 kJ/mol). La UDP-glucosa es la forma activada del azúcar.
+\item \textbf{Glucógeno sintasa (EC 2.4.1.11).} UDP-glucosa + glucógeno(n) → glucógeno(n+1) +
+UDP, añadiendo glucosas en α1→4 a los extremos no reductores. Necesita un cebador (glucogenina) y
+la enzima ramificante (amilo-(1,4→1,6)-transglicosilasa) crea las ramas, que multiplican los
+extremos sobre los que actúan la sintasa y la fosforilasa.
+\item \textbf{Nucleósido difosfato quinasa (EC 2.7.4.6).} UDP + ATP ⇌ UTP + ADP regenera el UTP.
+\end{enumerate}
+Coste: 1 ATP (GK) + 1 UTP (= 1 ATP) por glucosa almacenada.
+
+\subsection{Degradación (glucogenólisis)}
+\begin{enumerate}
+\item \textbf{Glucógeno fosforilasa (EC 2.4.1.1).} Glucógeno(n) + Pᵢ → glucógeno(n−1) +
+glucosa-1-P. Es una \emph{fosforólisis}, no una hidrólisis: el fosfato rompe el enlace α1→4 y
+se conserva la energía del enlace glucosídico en el éster fosfato, sin gastar ATP. Su cofactor es
+el \textbf{piridoxal fosfato (B6)}, que aquí actúa como ácido–base a través de su fosfato. Se
+detiene a 4 restos de cada rama; la enzima desramificante transfiere el trisacárido y libera la
+glucosa del enlace α1→6 como glucosa libre (≈ 10 %).
+\item Fosfoglucomutasa: glucosa-1-P → G6P.
+\item Glucosa-6-fosfatasa: G6P → glucosa, que sale por GLUT2.
+\end{enumerate}
+
+\subsection{Regulación recíproca}
+\begin{itemize}
+\item \textbf{Glucagón y adrenalina} → AMPc → PKA → fosforilasa quinasa → la fosforilasa pasa a
+su forma \emph{a} (fosforilada, activa); a la vez la PKA y la GSK3 fosforilan la glucógeno
+sintasa, que pasa a su forma \emph{b} (inactiva).
+\item \textbf{Insulina} → fosfoproteína fosfatasa 1 (PP1): desfosforila ambas enzimas, activa la
+sintasa e inactiva la fosforilasa.
+\item \textbf{Alostérica:} la glucosa libre se une a la fosforilasa \emph{a} hepática, la
+convierte al estado T y la expone a la PP1: el hígado deja de liberar glucosa cuando la glucemia
+es alta. La G6P activa la glucógeno sintasa \emph{b}. La fructosa-1-fosfato inhibe la
+fosforilasa (relevante en la intolerancia hereditaria a la fructosa).
+\end{itemize}
+
+\figruta{glucogeno}{Metabolismo del glucógeno: síntesis por UDP-glucosa y degradación por
+fosforólisis, con la glucosa-6-fosfatasa como salida a la sangre.}
+\tablasruta{glucogeno}
+
+%======================================================================
+\section{Vía de las pentosas fosfato}\label{sec:pentosas}
+\textbf{Qué hace.} Produce NADPH (para la síntesis de ácidos grasos y colesterol, la
+glutatión reductasa y los citocromos P-450) y ribosa-5-fosfato (para nucleótidos). En el hígado
+alimentado, una fracción importante de la G6P pasa por ella para sostener la lipogénesis.
+
+\subsection{Fase oxidativa (irreversible)}
+\begin{enumerate}
+\item \textbf{Glucosa-6-P deshidrogenasa (G6PD, EC 1.1.1.49).} G6P + NADP⁺ →
+6-fosfoglucono-δ-lactona + NADPH + H⁺. Paso limitante: el NADP⁺ es su sustrato y el NADPH la
+inhibe fuertemente, de modo que la ruta se acelera solo cuando se consume NADPH.
+\item \textbf{Lactonasa (EC 3.1.1.31).} Lactona + H₂O → 6-fosfogluconato + H⁺.
+\item \textbf{6-Fosfogluconato deshidrogenasa (EC 1.1.1.44).} 6-fosfogluconato + NADP⁺ →
+ribulosa-5-P + CO₂ + NADPH + H⁺ (descarboxilación oxidativa).
+\end{enumerate}
+\eq{Glucosa-6-P + 2 NADP⁺ + H₂O → ribulosa-5-P + CO₂ + 2 NADPH + 2 H⁺}
+
+\subsection{Fase no oxidativa (reversible)}
+\begin{enumerate}[resume]
+\item \textbf{Ribosa-5-P isomerasa (EC 5.3.1.6):} ribulosa-5-P ⇌ ribosa-5-P.
+\item \textbf{Ribulosa-5-P 3-epimerasa (EC 5.1.3.1):} ribulosa-5-P ⇌ xilulosa-5-P.
+\item \textbf{Transcetolasa (EC 2.2.1.1, TPP = vitamina B1):} transfiere 2 C de una cetosa a una
+aldosa. Xilulosa-5-P + ribosa-5-P ⇌ sedoheptulosa-7-P + gliceraldehído-3-P.
+\item \textbf{Transaldolasa (EC 2.2.1.2):} transfiere 3 C (base de Schiff con lisina).
+Sedoheptulosa-7-P + GAP ⇌ eritrosa-4-P + fructosa-6-P.
+\item \textbf{Transcetolasa} de nuevo: xilulosa-5-P + eritrosa-4-P ⇌ GAP + fructosa-6-P.
+\end{enumerate}
+\eq{3 Pentosas-5-P ⇌ 2 fructosa-6-P + gliceraldehído-3-P}
+Los productos vuelven a la glucólisis o, vía gluconeogénesis, a G6P, lo que permite obtener solo
+NADPH sin acumular pentosas. Cuando se necesitan nucleótidos, la \textbf{PRPP sintetasa} (EC
+2.7.6.1) convierte la ribosa-5-P en PRPP (ribosa-5-P + ATP → PRPP + AMP). La transcetolasa
+eritrocitaria se usa clínicamente para diagnosticar el déficit de tiamina.
+
+\subsection{Consumo del NADPH}
+El modelo agrupa como «consumo de NADPH» la glutatión reductasa (NADPH + H⁺ + GSSG → NADP⁺ +
+2 GSH, con FAD de la \textbf{B2}), que mantiene reducido el glutatión frente al estrés oxidativo,
+y las biosíntesis reductoras. La síntesis de ácidos grasos (14 NADPH por palmitato), la
+HMG-CoA reductasa y el CYP2E1 están representados explícitamente en sus rutas. La otra gran
+fuente de NADPH en el hígado es la \textbf{enzima málica} (sección~\ref{sec:sintesis_ag}).
+
+\figruta{pentosas}{Vía de las pentosas fosfato: fase oxidativa (NADPH) y no oxidativa
+(transcetolasa con TPP, transaldolasa) con el retorno a la glucólisis.}
+\tablasruta{pentosas}
+
+%======================================================================
+\section{Metabolismo de la fructosa}\label{sec:fructosa}
+\textbf{Qué hace.} La fructosa de la dieta (sacarosa, jarabes) se metaboliza casi toda en el
+hígado por una vía propia que \emph{evita la PFK-1}, el principal punto de control de la
+glucólisis. Por eso una carga de fructosa genera triosas sin freno, alimenta la lipogénesis y,
+en exceso, agota el fosfato y el ATP.
+
+\begin{enumerate}
+\item \textbf{GLUT2/GLUT5}: entrada de la fructosa portal.
+\item \textbf{Fructoquinasa (cetohexoquinasa, KHK, EC 2.7.1.3).} Fructosa + ATP →
+fructosa-1-fosfato + ADP + H⁺. Muy rápida y no regulada.
+\item \textbf{Aldolasa B (EC 4.1.2.13).} Fructosa-1-P ⇌ dihidroxiacetona fosfato +
+gliceraldehído. Es la misma aldolasa de la glucólisis, pero con otro sustrato y mucho más lenta
+con este.
+\item \textbf{Triosa quinasa (EC 2.7.1.28).} Gliceraldehído + ATP → gliceraldehído-3-P + ADP +
+H⁺.
+\item \textbf{Triosa fosfato isomerasa}: DHAP ⇌ GAP. Las dos triosas siguen la glucólisis (o la
+gluconeogénesis, o hacia glicerol-3-P).
+\end{enumerate}
+\eq{Fructosa + 2 ATP → dihidroxiacetona fosfato + gliceraldehído-3-P + 2 ADP}
+
+\textbf{Intolerancia hereditaria a la fructosa (IHF).} Con aldolasa B defectuosa, la
+fructosa-1-P se acumula y secuestra el fosfato: el ATP no se regenera (el ATP/ADP simulado cae a
+1,5), el AMP se degrada a ácido úrico y la fructosa-1-P inhibe la glucógeno fosforilasa, lo que
+provoca hipoglucemia tras comer fructosa. \textbf{Fructosuria esencial} (déficit de KHK):
+benigna, la fructosa se elimina por la orina.
+
+\figruta{fructosa}{Metabolismo de la fructosa: fructoquinasa, aldolasa B y triosa quinasa
+desembocan en las triosas fosfato, después de la PFK-1.}
+\tablasruta{fructosa}

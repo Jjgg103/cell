@@ -115,11 +115,19 @@ namespace Cell
         void StartupFocus()
         {
             var args = System.Environment.GetCommandLineArgs();
+            // -cellExportDiagrams <carpeta> [escala]: exporta los diagramas de todas las rutas y sale
+            int ei = System.Array.IndexOf(args, "-cellExportDiagrams");
+            if (ei >= 0 && ei + 1 < args.Length)
+            {
+                float sc = ei + 2 < args.Length && float.TryParse(args[ei + 2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : 2f;
+                ui.ExportDiagrams(args[ei + 1], sc);
+                return;
+            }
             // -cellPresent <ruta> [2d|3d]: abre la vista de presentación a pantalla completa
             int pi = System.Array.IndexOf(args, "-cellPresent");
             if (pi >= 0 && pi + 1 < args.Length)
             {
-                ui.Present(args[pi + 1], pi + 2 < args.Length && args[pi + 2] == "3d");
+                ui.Present(args[pi + 1], pi + 2 < args.Length && args[pi + 2] == "3d", System.Array.IndexOf(args, "-cellFitAll") >= 0);
                 return;
             }
             int i = System.Array.IndexOf(args, "-cellFocus");

@@ -200,13 +200,55 @@ escenarios fisiológicos).
   - La fuente no tiene los símbolos ✕, ❚❚, ▶, 📖 ni ∝, y en Windows salían como cuadros
     vacíos. Se sustituyeron por ×, texto o «~».
 
+## 6 bis. Revisión de diciembre de 2026
+
+Observaciones de la revisión y respuesta:
+
+- **Flujos poco claros (fosforilación oxidativa) y rutas mal distribuidas.** Los diagramas se
+  rehicieron por compartimentos: cada ruta tiene en `data/biochem.json` una disposición en
+  franjas (sangre, citosol, espacio intermembrana, membrana interna, matriz) con bicapas
+  dibujadas. Los ciclos son anillos y los complejos respiratorios están sobre la membrana con
+  sus H⁺.
+- **Diagramas pequeños y nombres cortados.** La vista de presentación ocupa toda la pantalla,
+  tiene zoom y las etiquetas de enzima ajustan el texto en varias líneas. Se colocan buscando
+  un hueco libre.
+- **No se podía desplazar el panel derecho.** La rueda se gestiona en la fase de captura, con un
+  paso mayor, y las barras de desplazamiento son oscuras y siempre visibles.
+- **Cofactores, coproductos y vitaminas.** La capa didáctica describe las 123 reacciones con su
+  ecuación balanceada (Lehninger). Para las agrupadas, el motor mantiene una sola reacción
+  cinética, pero se dibujan y explican todos sus pasos enzimáticos.
+- **Conexión entre rutas.** Cada metabolito muestra «↔ n» con las rutas que lo comparten, y su
+  ficha permite saltar a ellas. El informe incluye un mapa y la tabla de metabolitos nudo.
+- **Lanzaderas y compuestos aislados.** Se rediseñó la ruta: malato–aspartato a la izquierda y
+  glicerol-3-P a la derecha, a ambos lados de la membrana interna. Los nodos sin reacción en la
+  ruta ya no se dibujan.
+- **Catabolismo de proteínas.** Nueva ruta con proteólisis y seis aminoácidos (alanina,
+  aspartato, glutamato, serina, fenilalanina/tirosina y leucina), dos escenarios nuevos
+  (fenilcetonuria, jarabe de arce) y recalibración.
+- **Visión 3D, paneles minimizables y contraste** (propuestas propias). Se añadieron la escena 3D
+  de cada ruta (`PathwayStage`, cámara propia en una RenderTexture), los botones « » para ocultar
+  paneles y un panel derecho opaco con texto más claro.
+- **Informe detallado.** `docs/informe/informe.pdf` (LaTeX, ~90 páginas). Las tablas se generan
+  desde los datos del modelo y las figuras se exportan desde la propia aplicación.
+
+Problemas encontrados:
+
+- **Fuente de la interfaz.** Inter no tiene ⇌, ⇄ ni ▶; se sustituyen al mostrarlos por ⟷ y ↔
+  (`Format.Ui`).
+- **Material de partículas destruido.** El material de las partículas 3D se destruía al
+  reconstruir la escena (excepción por material nulo). Ahora queda fuera de la lista de objetos
+  desechables.
+- **Etiquetas 3D solapadas.** Se colocan por prioridad, evitando colisiones en pantalla. Las
+  enzimas se sustituyeron por insignias numeradas con leyenda.
+- **Figuras del informe.** Las capturas de pantalla limitaban la resolución. Ahora cada diagrama
+  se dibuja en un panel de UI Toolkit con `targetTexture` a su tamaño natural (escala 2).
+
 ## 7. Trabajo futuro
 
 - Ver la aplicación en el editor (aspecto, rendimiento de la GPU Intel, disposición de la UI) y
   ajustar colores y escalas.
 - Mejorar la cetogénesis en la diabetes T1 (lipólisis periférica, equilibrio ácido-base) y la
   velocidad de síntesis de glucógeno en el estado alimentado.
-- Añadir rutas: metabolismo de aminoácidos ramificados y aromáticos, hemo, bilirrubina y ácidos
-  biliares, gluconeogénesis desde propionato y glutatión.
+- Añadir rutas: aminoácidos que entran por succinil-CoA (valina, isoleucina, metionina,
+  treonina), hemo, bilirrubina y ácidos biliares, gluconeogénesis desde propionato y glutatión.
 - Compilar el motor a WebAssembly (el módulo WebGL de Unity está instalado).
-- Informe en LaTeX con las ecuaciones completas y las figuras de los escenarios.

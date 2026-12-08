@@ -4,7 +4,7 @@ Simulación del metabolismo de un **hepatocito** (célula del parénquima hepát
 bioquímicas principales, fundamentada en *Lehninger. Principios de Bioquímica* (Nelson y Cox).
 El proyecto tiene tres capas:
 
-1. **Motor biofisicoquímico en C++** (`engine/`). Es un sistema de 112 especies y 109 reacciones
+1. **Motor biofisicoquímico en C++** (`engine/`). Es un sistema de 127 especies y 123 reacciones
    en 3 compartimentos (sangre portal, citosol y matriz mitocondrial). Incluye:
    - cinética modular reversible y termodinámica de cada reacción (ΔG = ΔG°' + RT ln Q);
    - potencial de membrana mitocondrial dinámico;
@@ -13,16 +13,24 @@ El proyecto tiene tres capas:
 
    Se distribuye como biblioteca compartida con API C (`libcellengine.so`).
 2. **Modelo de datos** (`data/hepatocyte.json`): especies, reacciones con su referencia al
-   Lehninger, 16 rutas con su disposición para los diagramas, orgánulos, canales de tráfico
-   3D y 15 escenarios fisiológicos y patológicos.
+   Lehninger, 17 rutas, orgánulos, canales de tráfico 3D y 17 escenarios fisiológicos y
+   patológicos. La **capa didáctica** (`data/biochem.json`) añade, sin afectar al motor, la
+   química completa de cada reacción: ecuación balanceada, cosustratos y coproductos,
+   cofactores, vitaminas, protones bombeados, pasos enzimáticos de las reacciones agrupadas y la
+   disposición de cada ruta por compartimentos.
 3. **Aplicación Unity** (`unity/`, Unity 6000.3, C#). Carga el motor por P/Invoke y lo ejecuta
    en un hilo propio. Ofrece:
    - un modelo 3D procedural de la célula y sus orgánulos;
    - partículas de flujo metabólico calculadas en la GPU (compute shader + dibujo procedural);
    - gránulos de glucógeno instanciados;
-   - una interfaz UI Toolkit para estudiar cada ruta: diagramas animados coloreados por ΔG,
-     ficha de cada enzima, deficiencias enzimáticas, análisis de control metabólico y gráficas
-     temporales.
+   - una interfaz UI Toolkit para estudiar cada ruta: diagramas animados por compartimentos
+     (sangre, citosol, espacio intermembrana, membrana, matriz) coloreados por ΔG, con
+     cofactores, vitaminas y H⁺; una **escena 3D de cada ruta** dentro de su orgánulo; una vista
+     de presentación a pantalla completa; ficha de cada enzima, deficiencias enzimáticas,
+     análisis de control metabólico y gráficas temporales.
+4. **Informe** (`docs/informe/informe.pdf`, LaTeX): cada ruta explicada en detalle, con tablas
+   generadas a partir de los mismos datos del simulador, figuras de los diagramas y resultados
+   de todos los escenarios.
 
 ```
 cell/
@@ -31,10 +39,11 @@ cell/
 │   ├── src/           Implementación
 │   ├── apps/          cell_cli (línea de órdenes)
 │   └── tests/         cell_tests (conservación, 2.ª ley, API C, fisiología)
-├── data/              hepatocyte.json (modelo) y calibration.json (calibración)
+├── data/              hepatocyte.json (modelo), biochem.json (capa didáctica), calibration.json
 ├── scripts/           build.sh, calibración (Python), informes de flujos y escenarios
 ├── unity/             Proyecto Unity (Assets/Scripts, Resources/Shaders, Resources/UI…)
 └── docs/              Documentación (teoría, arquitectura, motor, calibración, Unity, bitácora)
+    └── informe/       Informe LaTeX (informe.pdf; scripts/informe/compilar.sh lo regenera)
 ```
 
 ## Inicio rápido
@@ -90,6 +99,7 @@ scripts/build_windows.sh --player
 | [docs/calibracion.md](docs/calibracion.md) | Estado de referencia, programa lineal de flujos y resultados por escenario |
 | [docs/unity.md](docs/unity.md) | Proyecto Unity: scripts, sombreadores, interfaz y guía de uso |
 | [docs/bitacora.md](docs/bitacora.md) | Bitácora del desarrollo: decisiones, errores y soluciones |
+| [docs/informe/informe.pdf](docs/informe/informe.pdf) | **Informe detallado de todas las rutas** (reacciones, enzimas, cofactores, vitaminas, regulación, conexiones e integración) |
 
 ## Requisitos
 

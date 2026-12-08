@@ -1,0 +1,22 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «Metabolismo del etanol» en el modelo (6 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:etanol}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{Difusión} & Etanol (sangre) ⇌ etanol (citosol) & — & +0,0 \\
+\midrule
+2 & \textbf{MCT} & Acetato⁻ + H⁺ (citosol) → acetato⁻ + H⁺ (sangre) & Cotransporte: H⁺ & +0,0 \\
+\midrule
+3 & \textbf{Lactato deshidrogenasa}\newline{\footnotesize EC 1.1.1.27 · LDHA} & Piruvato + NADH + H⁺ ⇌ L-lactato + NAD⁺ & \textbf{Vit.:} B3 (niacina) → NAD⁺ & −23,5 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape En el hepatocito funciona sobre todo de lactato a piruvato (ciclo de Cori).} \\
+\midrule
+4 & \textbf{Alcohol deshidrogenasa}\newline{\footnotesize EC 1.1.1.1 · ADH1B} & Etanol + NAD⁺ ⇌ acetaldehído + NADH + H⁺ & \textbf{Cof.:} Zn²⁺ \newline \textbf{Vit.:} B3 (niacina) → NAD⁺ & +23,7 \\
+\midrule
+5 & \textbf{Aldehído deshidrogenasa 2 (mitocondria)}\newline{\footnotesize EC 1.2.1.3 · ALDH2} & Acetaldehído + NAD⁺ + H₂O → acetato + NADH + 2 H⁺ & \textbf{Vit.:} B3 (niacina) → NAD⁺ & — \\
+\midrule
+6 & \textbf{CYP2E1 (sistema microsomal, MEOS)}\newline{\footnotesize EC 1.14.14.1 · CYP2E1} & Etanol + NADPH + H⁺ + O₂ → acetaldehído + NADP⁺ + 2 H₂O & \textbf{Cof.:} hemo (citocromo P-450), FAD y FMN (reductasa) \newline \textbf{Vit.:} B2 (riboflavina) → FAD, FMN & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Oxidasa de función mixta del RE liso; inducible por el consumo crónico de alcohol; genera especies reactivas de oxígeno.} \\
+\midrule
+\end{longtable}}

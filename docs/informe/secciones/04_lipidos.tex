@@ -1,0 +1,249 @@
+\chapter{Metabolismo de los lípidos}
+
+%======================================================================
+\section{β-oxidación de los ácidos grasos}\label{sec:beta}
+\textbf{Qué hace.} Oxida los ácidos grasos (en el modelo, el palmitato, 16:0, como
+representante) a acetil-CoA en la matriz mitocondrial, generando NADH y FADH₂. En el ayuno es la
+principal fuente de ATP del hepatocito y el ATP que sostiene la gluconeogénesis y la síntesis de
+urea.
+
+\subsection{Activación y entrada}
+\begin{enumerate}
+\item \textbf{Captación (FATP5/CD36).} Los ácidos grasos llegan a la sangre por la lipólisis del
+tejido adiposo, unidos a albúmina. También pueden salir de los triacilgliceroles del propio
+hepatocito por la \textbf{lipólisis} (ATGL → HSL → MGL: triacilglicerol + 3 H₂O → glicerol +
+3 ácidos grasos), que el glucagón estimula vía PKA.
+\item \textbf{Acil-CoA sintetasa (ACSL, EC 6.2.1.3)}, en la membrana externa mitocondrial y el
+retículo. Palmitato + CoA-SH + ATP → palmitoil-CoA + AMP + PPᵢ, en dos pasos (acil-adenilato y
+luego tioéster). La pirofosfatasa hidroliza el PPᵢ: la activación cuesta \textbf{2 enlaces de
+alta energía}.
+\item \textbf{Lanzadera de la carnitina.} La membrana interna no deja pasar acil-CoA de cadena
+larga:
+  \begin{enumerate}
+  \item \textbf{Carnitina palmitoiltransferasa 1 (CPT1, EC 2.3.1.21)}, en la membrana externa:
+  palmitoil-CoA + carnitina → palmitoil-carnitina + CoA-SH. \textbf{Paso limitante y
+  regulado} de la β-oxidación: el \textbf{malonil-CoA} (primer intermediario de la síntesis de
+  ácidos grasos) la inhibe. Así un hepatocito no sintetiza y oxida ácidos grasos a la vez.
+  \item \textbf{Translocasa acil-carnitina/carnitina (CACT)}, en la membrana interna:
+  intercambia acil-carnitina hacia dentro por carnitina libre hacia fuera.
+  \item \textbf{CPT2}, en la cara interna de la membrana interna: palmitoil-carnitina + CoA-SH
+  → palmitoil-CoA (matriz) + carnitina.
+  \end{enumerate}
+\end{enumerate}
+
+\subsection{Una vuelta de la β-oxidación (cuatro reacciones)}
+\begin{enumerate}
+\item \textbf{Acil-CoA deshidrogenasa (ACADL/ACADM, EC 1.3.8.7).} Acil-CoA + E-FAD →
+trans-Δ²-enoil-CoA + E-FADH₂. Introduce un doble enlace trans entre C2 y C3 (los carbonos α y
+β). El FAD (\textbf{B2}) cede sus electrones a la flavoproteína transferidora de electrones
+(ETF) y a la ETF:ubiquinona oxidorreductasa, que reducen Q: rinde 1,5 ATP. Hay isoformas para
+cadena muy larga, larga, media (MCAD) y corta.
+\item \textbf{Enoil-CoA hidratasa (EC 4.2.1.17).} trans-Δ²-Enoil-CoA + H₂O →
+L-β-hidroxiacil-CoA.
+\item \textbf{β-Hidroxiacil-CoA deshidrogenasa (EC 1.1.1.35).} L-β-Hidroxiacil-CoA + NAD⁺ →
+β-cetoacil-CoA + NADH + H⁺ (\textbf{B3}); rinde 2,5 ATP.
+\item \textbf{Tiolasa (acil-CoA acetiltransferasa, EC 2.3.1.16).} β-Cetoacil-CoA + CoA-SH
+(\textbf{B5}) → acil-CoA (2 C más corto) + acetil-CoA. Ruptura tiolítica: una cisteína ataca el
+carbono β, y el nuevo acil-CoA ya está activado para la siguiente vuelta.
+\end{enumerate}
+Las mismas reacciones (oxidación, hidratación, oxidación) aparecen en el ciclo de Krebs
+(succinato → fumarato → malato → oxalacetato): es una estrategia química general para oxidar un
+CH₂ a C=O.
+
+\subsection{Balance del palmitato}
+Siete vueltas producen 8 acetil-CoA:
+\eq{Palmitoil-CoA + 7 CoA-SH + 7 FAD + 7 NAD⁺ + 7 H₂O → 8 acetil-CoA + 7 FADH₂ + 7 NADH + 7 H⁺}
+ATP: 7 FADH₂ × 1,5 + 7 NADH × 2,5 = 28; 8 acetil-CoA × 10 (Krebs) = 80; total 108, menos 2 de la
+activación = \textbf{106 ATP por palmitato}. Por carbono rinde más que la glucosa porque el
+ácido graso está más reducido.
+
+\subsection{Regulación}
+\begin{itemize}
+\item \textbf{Malonil-CoA → CPT1}, el control principal. En el estado alimentado la insulina
+activa la acetil-CoA carboxilasa, sube el malonil-CoA y se bloquea la entrada; en el ayuno el
+glucagón (PKA) y la AMPK fosforilan e inactivan la ACC, la \textbf{malonil-CoA descarboxilasa}
+(malonil-CoA + H⁺ → acetil-CoA + CO₂) elimina el malonil-CoA y la CPT1 se libera.
+\item \textbf{Estado redox y CoA libre:} NADH/NAD⁺ y acetil-CoA/CoA altos frenan la
+β-hidroxiacil-CoA deshidrogenasa y la tiolasa.
+\item \textbf{Transcripcional:} PPARα, activado por los propios ácidos grasos en el ayuno,
+induce las enzimas de la β-oxidación y de la cetogénesis.
+\end{itemize}
+
+\subsection{Conexiones}
+El acetil-CoA va al ciclo de Krebs si hay oxalacetato, o a la cetogénesis si la gluconeogénesis
+lo ha agotado. Además activa la piruvato carboxilasa e inhibe la PDH: la β-oxidación
+\emph{dirige} el piruvato hacia la glucosa. NADH y QH₂ van a la cadena respiratoria. El glicerol
+de la lipólisis va a la gluconeogénesis. El \textbf{déficit de MCAD}, el defecto más frecuente,
+produce hipoglucemia \emph{hipocetósica} en el ayuno: no hay acetil-CoA para cetonas (0,03
+µmol/g/min simulados) ni ATP para la gluconeogénesis.
+
+\figruta{beta_oxidacion}{β-oxidación por compartimentos: captación del palmitato desde la sangre,
+activación en el citosol, lanzadera de la carnitina a través de las dos membranas y espiral de
+cuatro reacciones en la matriz (el bucle discontinuo indica las 7 vueltas).}
+\figruta{beta_oxidacion_3d}{β-oxidación en la vista 3D.}
+\tablasruta{beta_oxidacion}
+
+%======================================================================
+\section{Cetogénesis}\label{sec:cetogenesis}
+\textbf{Qué hace.} Cuando la β-oxidación produce más acetil-CoA del que el ciclo de Krebs puede
+oxidar (porque la gluconeogénesis ha consumido el oxalacetato), la mitocondria hepática lo
+convierte en \textbf{cuerpos cetónicos}: acetoacetato y D-β-hidroxibutirato (la acetona se forma
+por descarboxilación espontánea y se elimina por el aliento). Son combustibles hidrosolubles que
+el cerebro, el corazón y el músculo oxidan en el ayuno prolongado; el hígado no puede usarlos
+porque carece de la succinil-CoA:3-cetoácido CoA transferasa (tioforasa).
+
+\begin{enumerate}
+\item \textbf{Tiolasa (acetoacetil-CoA tiolasa, ACAT1, EC 2.3.1.9).} 2 acetil-CoA ⇌
+acetoacetil-CoA + CoA-SH. Es la tiolasa en sentido inverso (ΔG°' = +25 kJ/mol): solo avanza
+con acetil-CoA alto.
+\item \textbf{HMG-CoA sintasa mitocondrial (HMGCS2, EC 2.3.3.10).} Acetoacetil-CoA + acetil-CoA +
+H₂O → β-hidroxi-β-metilglutaril-CoA (HMG-CoA) + CoA-SH. \textbf{Paso limitante}: la inducen el
+glucagón y PPARα (programa del ayuno), y la reprime la insulina. Es la isoforma mitocondrial;
+la citosólica (HMGCS1) sirve para el colesterol.
+\item \textbf{HMG-CoA liasa (EC 4.1.3.4).} HMG-CoA → acetoacetato + acetil-CoA.
+\item \textbf{D-β-Hidroxibutirato deshidrogenasa (BDH1, EC 1.1.1.30).} Acetoacetato + NADH +
+H⁺ ⇌ D-β-hidroxibutirato + NAD⁺. El cociente β-hidroxibutirato/acetoacetato refleja el
+NADH/NAD⁺ de la matriz (≈ 3 en el ayuno).
+\item \textbf{Exportación por MCT1} (con H⁺) a la sangre.
+\end{enumerate}
+\eq{2 Acetil-CoA + H₂O → acetoacetato + 2 CoA-SH + H⁺}
+
+Además de exportar combustible, la cetogénesis \emph{libera CoA-SH} para que la β-oxidación
+pueda continuar. Sin control (diabetes tipo 1 sin insulina) la producción de cetoácidos supera a
+su uso y provoca cetoacidosis.
+
+\subsection{Conexiones}
+Recibe acetil-CoA de la β-oxidación y del catabolismo de la leucina (que llega por HMG-CoA y
+produce acetoacetato, sección~\ref{sec:cat_aa}); compite con la citrato sintasa por el
+acetil-CoA; su NADH sale de la β-oxidación.
+
+\figruta{cetogenesis}{Cetogénesis en la matriz mitocondrial y exportación de acetoacetato y
+β-hidroxibutirato a la sangre.}
+\tablasruta{cetogenesis}
+
+%======================================================================
+\section{Síntesis de ácidos grasos y triacilgliceroles}\label{sec:sintesis_ag}
+\textbf{Qué hace.} En el estado alimentado convierte el exceso de glucosa (y de fructosa) en
+palmitato, lo esterifica con glicerol-3-P como triacilglicerol y lo exporta en VLDL. No es la
+β-oxidación al revés: ocurre en otro compartimento (citosol), usa otro transportador de acilos
+(ACP en vez de CoA), otro reductor (NADPH en vez de NAD⁺/FAD) y otro isómero (D-β-hidroxiacilo),
+y empieza con un intermediario carboxilado (malonil-CoA) cuya descarboxilación impulsa cada
+condensación.
+
+\eq{8 Acetil-CoA + 7 ATP + 14 NADPH + 14 H⁺ → palmitato + 8 CoA-SH + 7 ADP + 7 Pᵢ + 14 NADP⁺ + 6 H₂O}
+
+\subsection{Salida del acetil-CoA al citosol (lanzadera del citrato)}
+El acetil-CoA se forma en la matriz (PDH) y la membrana no lo deja pasar:
+\begin{enumerate}
+\item Citrato sintasa (matriz): acetil-CoA + oxalacetato → citrato.
+\item \textbf{Transportador de citrato (CIC)}: citrato (matriz) + malato (citosol) ⇌ citrato
+(citosol) + malato (matriz).
+\item \textbf{ATP-citrato liasa (ACLY, EC 2.3.3.8)}: citrato + ATP + CoA-SH + H₂O →
+acetil-CoA + oxalacetato + ADP + Pᵢ. Inducida por la insulina (programa lipogénico).
+\item El oxalacetato vuelve: MDH1 lo reduce a malato (oxidando NADH de la glucólisis), y la
+\textbf{enzima málica (ME1, EC 1.1.1.40)} descarboxila el malato a piruvato produciendo
+\textbf{NADPH}: L-malato + NADP⁺ → piruvato + CO₂ + NADPH + H⁺. El piruvato regresa a la
+mitocondria. Así la lanzadera transfiere también poder reductor: NADH glucolítico → NADPH para
+la síntesis.
+\end{enumerate}
+
+\subsection{Acetil-CoA carboxilasa: el paso comprometido}
+\textbf{Acetil-CoA carboxilasa (ACC1, EC 6.4.1.2)}: acetil-CoA + HCO₃⁻ + ATP → malonil-CoA +
+ADP + Pᵢ + H⁺. Igual que la piruvato carboxilasa, usa \textbf{biotina (B7)} con un dominio
+biotina carboxilasa y otro carboxiltransferasa. Es el principal punto de control:
+\begin{itemize}
+\item el \textbf{citrato} la activa (polimerización en filamentos) y el
+\textbf{palmitoil-CoA} la inhibe (retroalimentación);
+\item el \textbf{glucagón} (PKA) y la \textbf{AMPK} (AMP alto) la fosforilan e inactivan; la
+insulina la desfosforila;
+\item la insulina induce su expresión (SREBP-1c).
+\end{itemize}
+El malonil-CoA que produce inhibe la CPT1: síntesis y oxidación nunca coinciden.
+
+\subsection{Ácido graso sintasa (FAS, EC 2.3.1.85)}
+Complejo multifuncional dimérico; la cadena crece unida a la 4′-fosfopanteteína de la ACP
+(\textbf{B5}). Cada ciclo añade dos carbonos:
+\begin{enumerate}
+\item \textbf{Carga (MAT)} del acetilo y del malonilo sobre la ACP y la cisteína del dominio KS.
+\item \textbf{Condensación (β-cetoacil-ACP sintasa, KS):} acetil-ACP + malonil-ACP →
+acetoacetil-ACP + CO₂ + ACP. La descarboxilación del malonilo (el CO₂ que puso la ACC) impulsa
+la condensación.
+\item \textbf{Reducción (KR):} acetoacetil-ACP + NADPH + H⁺ → D-β-hidroxibutiril-ACP + NADP⁺.
+\item \textbf{Deshidratación (DH):} → trans-Δ²-butenoil-ACP + H₂O.
+\item \textbf{Reducción (ER):} + NADPH + H⁺ → butiril-ACP + NADP⁺.
+\item Seis ciclos más, cada uno con un malonil-CoA y 2 NADPH; la \textbf{tioesterasa (TE)}
+libera el palmitato (16:0).
+\end{enumerate}
+\eq{Acetil-CoA + 7 malonil-CoA + 14 NADPH + 14 H⁺ → palmitato + 7 CO₂ + 8 CoA-SH + 14 NADP⁺ + 6 H₂O}
+Los 14 NADPH vienen de la vía de las pentosas fosfato y de la enzima málica.
+
+\subsection{Esterificación y exportación}
+\begin{enumerate}
+\item \textbf{Acil-CoA sintetasa}: palmitato → palmitoil-CoA (2 ATP equivalentes).
+\item \textbf{Glicerol-3-fosfato}: de la DHAP glucolítica por la GPD1 (NADH), o del glicerol
+por la glicerol quinasa.
+\item \textbf{GPAT} (glicerol-3-P + acil-CoA → ácido lisofosfatídico), \textbf{AGPAT} (→ ácido
+fosfatídico), \textbf{lipina} (fosfatidato fosfatasa: → 1,2-diacilglicerol + Pᵢ) y
+\textbf{DGAT} (+ acil-CoA → triacilglicerol). El ácido fosfatídico y el diacilglicerol son
+también los precursores de los fosfolípidos.
+\item \textbf{VLDL}: la proteína de transferencia microsomal (MTP) carga los triacilgliceroles,
+el colesterol y los fosfolípidos sobre la apoB-100 en el retículo, y la VLDL se secreta a la
+sangre. Si la exportación no da abasto, los triacilgliceroles se acumulan (esteatosis).
+\end{enumerate}
+
+\subsection{Conexiones}
+Glucólisis y PDH (acetil-CoA), ciclo de Krebs (citrato), pentosas fosfato y enzima málica
+(NADPH), glucólisis (glicerol-3-P desde DHAP), β-oxidación (inhibición recíproca por
+malonil-CoA), fructosa (triosas sin control de la PFK-1) y etanol (NADH alto → glicerol-3-P).
+Sus genes (ACC, FAS, ACLY, ME1, GK, PK-L) forman el \emph{programa lipogénico}, que el simulador
+activa con insulina y glucosa altas, con una constante de tiempo de unas 6 h.
+
+\figruta{sintesis_ag}{Síntesis de ácidos grasos: lanzadera del citrato, carboxilación por la
+ACC (biotina), ciclo de cuatro reacciones de la FAS con NADPH y esterificación a
+triacilglicerol.}
+\tablasruta{sintesis_ag}
+
+%======================================================================
+\section{Síntesis de colesterol}\label{sec:colesterol}
+\textbf{Qué hace.} El hígado sintetiza la mayor parte del colesterol del organismo a partir de
+acetil-CoA citosólico, lo exporta en VLDL, lo convierte en ácidos biliares y lo excreta por la
+bilis. Todos sus carbonos vienen del acetato.
+
+\subsection{Etapa 1: acetil-CoA → mevalonato}
+\begin{enumerate}
+\item \textbf{Tiolasa citosólica (EC 2.3.1.9):} 2 acetil-CoA ⇌ acetoacetil-CoA + CoA-SH.
+\item \textbf{HMG-CoA sintasa citosólica (HMGCS1):} + acetil-CoA + H₂O → HMG-CoA + CoA-SH.
+\item \textbf{HMG-CoA reductasa (HMGCR, EC 1.1.1.34)}, en la membrana del retículo:
+HMG-CoA + 2 NADPH + 2 H⁺ → mevalonato + 2 NADP⁺ + CoA-SH. \textbf{Paso limitante y
+comprometido} y diana de las \textbf{estatinas} (inhibidores competitivos). La regulan: el
+colesterol (vía SREBP-2: con colesterol bajo se induce su gen; con colesterol alto, INSIG
+promueve su degradación), la AMPK y el glucagón (fosforilación inactivadora) y la insulina
+(desfosforilación activadora).
+\end{enumerate}
+
+\subsection{Etapa 2: mevalonato → isoprenos activados}
+Tres fosforilaciones con ATP: \textbf{mevalonato quinasa} (→ 5-fosfomevalonato),
+\textbf{fosfomevalonato quinasa} (→ 5-pirofosfomevalonato) y \textbf{pirofosfomevalonato
+descarboxilasa} (→ Δ³-isopentenil pirofosfato + CO₂ + Pᵢ; el tercer ATP fosforila el OH en C3 y
+facilita la descarboxilación). La \textbf{IPP isomerasa} da dimetilalil pirofosfato (DMAPP).
+
+\subsection{Etapa 3: seis isoprenos → escualeno}
+La \textbf{prenil transferasa} (FPP sintasa) condensa cabeza–cola DMAPP + IPP → geranil-PP
+(C10) y geranil-PP + IPP → farnesil-PP (C15), liberando PPᵢ. La \textbf{escualeno sintasa} une
+dos farnesil-PP cola–cola con NADPH: escualeno (C30). El farnesil-PP también se usa para la
+ubiquinona, el dolicol y la prenilación de proteínas.
+
+\subsection{Etapa 4: escualeno → colesterol}
+La \textbf{escualeno monooxigenasa} (O₂, NADPH) forma 2,3-epoxiescualeno; la \textbf{lanosterol
+sintasa} lo cicla en una cascada concertada hasta lanosterol; unos 19 pasos más (CYP51 y otras
+enzimas) eliminan tres metilos y reorganizan los dobles enlaces hasta el colesterol (C27).
+\eq{18 Acetil-CoA + 18 ATP + ≈ 16 NADPH + O₂ → colesterol + …}
+
+\subsection{Salida}
+El \textbf{CYP7A1} (7α-hidroxilasa, P-450 con hemo, paso limitante) convierte el colesterol en
+ácidos biliares, y los transportadores \textbf{ABCG5/ABCG8} excretan colesterol libre a la
+bilis. Ambas salidas son la única vía real de eliminación del colesterol del organismo.
+
+\figruta{colesterol}{Síntesis de colesterol desde el acetil-CoA citosólico hasta el colesterol,
+con la HMG-CoA reductasa como paso limitante.}
+\tablasruta{colesterol}

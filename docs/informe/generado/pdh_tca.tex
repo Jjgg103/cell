@@ -1,0 +1,39 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «PDH y ciclo del ácido cítrico» en el modelo (11 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:pdh_tca}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{Transportador de piruvato (MPC1/MPC2)}\newline{\footnotesize MPC1} & Piruvato⁻ + H⁺ (citosol) → piruvato⁻ + H⁺ (matriz) & Cotransporte: H⁺ & +0,0 \\
+\midrule
+2 & \textbf{Piruvato carboxilasa}\newline{\footnotesize EC 6.4.1.1 · PC} & Piruvato + HCO₃⁻ + ATP → oxalacetato + ADP + Pᵢ & \textbf{Cof.:} biotina, Mg²⁺ \newline \textbf{Vit.:} B7 (biotina) & −2,1 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Reacción anaplerótica; el acetil-CoA es su activador alostérico obligado.} \\
+\midrule
+3 & \textbf{Complejo piruvato deshidrogenasa}\newline{\footnotesize EC 1.2.4.1 · PDHA1} & Piruvato + CoA-SH + NAD⁺ → acetil-CoA + CO₂ + NADH + H⁺ & \textbf{Cof.:} TPP (E1), lipoato (E2), CoA (E2), FAD (E3), NAD⁺ (E3) \newline \textbf{Vit.:} B1 (tiamina) → TPP, B5 (pantotenato) → CoA, B2 (riboflavina) → FAD, B3 (niacina) → NAD⁺, ácido lipoico & −33,4 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Irreversible: compromete el piruvato a la oxidación o a la lipogénesis. Inhibida por acetil-CoA, NADH y por fosforilación (PDK); la PDP la reactiva.} \\
+\midrule
+4 & \textbf{Citrato sintasa}\newline{\footnotesize EC 2.3.3.1 · CS} & Acetil-CoA + oxalacetato + H₂O → citrato + CoA-SH + H⁺ & — & −32,2 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Condensación aldólica con hidrólisis del tioéster (ΔG°' = −32,2 kJ/mol).} \\
+\midrule
+5 & \textbf{Aconitasa}\newline{\footnotesize EC 4.2.1.3 · ACO2} & Citrato ⇌ cis-aconitato + H₂O ⇌ isocitrato & \textbf{Cof.:} centro [4Fe-4S] & +13,3 \\
+\midrule
+6 & \textbf{Isocitrato deshidrogenasa (NAD⁺)}\newline{\footnotesize EC 1.1.1.41 · IDH3A} & Isocitrato + NAD⁺ → α-cetoglutarato + CO₂ + NADH + H⁺ & \textbf{Cof.:} Mn²⁺ o Mg²⁺ \newline \textbf{Vit.:} B3 (niacina) → NAD⁺ & −20,9 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Activada por ADP y Ca²⁺; inhibida por ATP y NADH. Primer CO₂ del ciclo.} \\
+\midrule
+7 & \textbf{Complejo α-cetoglutarato deshidrogenasa}\newline{\footnotesize EC 1.2.4.2 · OGDH} & α-Cetoglutarato + CoA-SH + NAD⁺ → succinil-CoA + CO₂ + NADH + H⁺ & \textbf{Cof.:} TPP, lipoato, CoA, FAD, NAD⁺ \newline \textbf{Vit.:} B1 (tiamina) → TPP, B5 (pantotenato) → CoA, B2 (riboflavina) → FAD, B3 (niacina) → NAD⁺, ácido lipoico & −33,5 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Homólogo del complejo PDH. Segundo CO₂ del ciclo.} \\
+\midrule
+8 & \textbf{Succinil-CoA sintetasa}\newline{\footnotesize EC 6.2.1.4 · SUCLG1} & Succinil-CoA + GDP (o ADP) + Pᵢ ⇌ succinato + CoA-SH + GTP (o ATP) & \textbf{Cof.:} Mg²⁺ & −2,9 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Única fosforilación a nivel de sustrato del ciclo; el hígado expresa las isoformas de GTP y de ATP.} \\
+\midrule
+9 & \textbf{Succinato deshidrogenasa (complejo II)}\newline{\footnotesize EC 1.3.5.1 · SDHA} & Succinato + Q ⇌ fumarato + QH₂ (E-FAD → Fe-S → Q) & \textbf{Cof.:} FAD unido covalentemente, centros Fe-S, hemo b \newline \textbf{Vit.:} B2 (riboflavina) → FAD & −2,7 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Única enzima del ciclo unida a la membrana interna; no bombea protones.} \\
+\midrule
+10 & \textbf{Fumarasa}\newline{\footnotesize EC 4.2.1.2 · FH} & Fumarato + H₂O ⇌ L-malato & — & −3,8 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Hidratación estereoespecífica (trans).} \\
+\midrule
+11 & \textbf{Malato deshidrogenasa mitocondrial}\newline{\footnotesize EC 1.1.1.37 · MDH2} & L-Malato + NAD⁺ ⇌ oxalacetato + NADH + H⁺ & \textbf{Vit.:} B3 (niacina) → NAD⁺ & +29,7 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape ΔG°' = +29,7 kJ/mol: la citrato sintasa mantiene el oxalacetato muy bajo y tira de la reacción.} \\
+\midrule
+\end{longtable}}

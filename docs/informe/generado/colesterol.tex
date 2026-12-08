@@ -1,0 +1,30 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «Síntesis de colesterol» en el modelo (6 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:colesterol}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{CYP7A1 / ABCG5-ABCG8} & Colesterol → ácidos biliares (CYP7A1, paso limitante) y colesterol biliar (ABCG5/G8) → canalículo biliar & \textbf{Cof.:} hemo (P-450) & — \\
+\midrule
+2 & \textbf{Tiolasa citosólica}\newline{\footnotesize EC 2.3.1.9 · ACAT2} & 2 Acetil-CoA ⇌ acetoacetil-CoA + CoA-SH & \textbf{Vit.:} B5 (pantotenato) → CoA & +25,0* \\
+\midrule
+3 & \textbf{HMG-CoA sintasa citosólica}\newline{\footnotesize EC 2.3.3.10 · HMGCS1} & Acetoacetil-CoA + acetil-CoA + H₂O → HMG-CoA + CoA-SH & — & — \\
+\midrule
+4 & \textbf{HMG-CoA reductasa}\newline{\footnotesize EC 1.1.1.34 · HMGCR} & HMG-CoA + 2 NADPH + 2 H⁺ → mevalonato + 2 NADP⁺ + CoA-SH & \textbf{Vit.:} B3 (niacina) → NADPH & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Paso limitante de la síntesis de colesterol, en la membrana del RE. Diana de las estatinas; la regulan SREBP-2, su degradación (INSIG), la AMPK y la insulina/glucagón.} \\
+\midrule
+5 & \textbf{Mevalonato quinasas y descarboxilasa}\newline{\footnotesize MVK} & Mevalonato + 3 ATP → Δ³-isopentenil pirofosfato + 3 ADP + Pᵢ + CO₂ & — & — \\
+& \quad a) Mevalonato quinasa\newline\quad{\footnotesize EC 2.7.1.36} & {\small Mevalonato + ATP → 5-fosfomevalonato + ADP} &  & \\
+& \quad b) Fosfomevalonato quinasa\newline\quad{\footnotesize EC 2.7.4.2} & {\small 5-Fosfomevalonato + ATP → 5-pirofosfomevalonato + ADP} &  & \\
+& \quad c) Pirofosfomevalonato descarboxilasa\newline\quad{\footnotesize EC 4.1.1.33} & {\small 5-Pirofosfomevalonato + ATP → Δ³-isopentenil pirofosfato + ADP + Pᵢ + CO₂} &  & \\
+\midrule
+6 & \textbf{Isoprenos → escualeno → colesterol}\newline{\footnotesize FDFT1} & 6 IPP → escualeno → lanosterol → colesterol (con NADPH y O₂; se pierden 3 C) & — & — \\
+& \quad a) IPP isomerasa\newline\quad{\footnotesize EC 5.3.3.2} & {\small Δ³-Isopentenil pirofosfato ⇌ dimetilalil pirofosfato} &  & \\
+& \quad b) Prenil transferasa (FPP sintasa)\newline\quad{\footnotesize EC 2.5.1.1} & {\small Dimetilalil-PP + IPP → geranil pirofosfato (C10) + PPᵢ (condensación cabeza-cola)} &  & \\
+& \quad c) Prenil transferasa (FPP sintasa)\newline\quad{\footnotesize EC 2.5.1.10} & {\small Geranil-PP + IPP → farnesil pirofosfato (C15) + PPᵢ} &  & \\
+& \quad d) Escualeno sintasa\newline\quad{\footnotesize EC 2.5.1.21} & {\small 2 Farnesil-PP + NADPH + H⁺ → escualeno (C30) + 2 PPᵢ + NADP⁺ (cola-cola)} &  & \\
+& \quad e) Escualeno monooxigenasa + lanosterol sintasa\newline\quad{\footnotesize EC 1.14.14.17} & {\small Escualeno + O₂ + NADPH + H⁺ → 2,3-epoxiescualeno + H₂O + NADP⁺ → (ciclación) lanosterol} &  & \\
+& \quad f) ≈ 19 pasos (CYP51 y otros) & {\small Lanosterol → colesterol: eliminación de 3 metilos, desplazamiento y reducción de dobles enlaces} &  & \\
+\midrule
+\end{longtable}}

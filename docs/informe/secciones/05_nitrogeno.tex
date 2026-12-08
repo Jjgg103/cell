@@ -1,0 +1,223 @@
+\chapter{Metabolismo del nitrógeno}\label{cap:nitrogeno}
+
+%======================================================================
+\section{Catabolismo de proteínas y aminoácidos}\label{sec:cat_aa}
+\textbf{Qué hace.} Las proteínas celulares se renuevan continuamente (el hígado degrada y
+resintetiza ≈ 20 % de sus proteínas al día) y en el ayuno el músculo exporta aminoácidos. El
+hepatocito degrada los aminoácidos en dos partes que siguen caminos distintos:
+\begin{itemize}
+\item el \textbf{grupo α-amino}, que se concentra en el glutamato y se libera como NH₄⁺ para el
+ciclo de la urea;
+\item el \textbf{esqueleto de carbono} (un α-cetoácido), que se convierte en uno de siete
+productos: piruvato, oxalacetato, α-cetoglutarato, succinil-CoA, fumarato, acetil-CoA o
+acetoacetato. Los cinco primeros pueden dar glucosa (aminoácidos \emph{glucogénicos}); el
+acetil-CoA y el acetoacetato solo pueden dar cuerpos cetónicos o ácidos grasos
+(\emph{cetogénicos}).
+\end{itemize}
+El simulador desarrolla seis ejemplos que cubren todos los tipos de destino:
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}\toprule
+Aminoácido & Eliminación del N & Enzimas clave (vitaminas) & Esqueleto & Tipo \\ \midrule
+Alanina & transaminación (ALT) & ALT (B6) & piruvato & glucogénico \\
+Aspartato & transaminación (AST) & AST (B6) & oxalacetato & glucogénico \\
+Glutamato & desaminación oxidativa & GDH (B3) & α-cetoglutarato & glucogénico \\
+Serina & desaminación no oxidativa & serina deshidratasa (B6) & piruvato & glucogénico \\
+Fenilalanina/tirosina & transaminación (TAT) & PAH (BH₄), TAT (B6), HPD (vit. C) & fumarato + acetoacetato & mixto \\
+Leucina & transaminación (BCAT) & BCAT (B6), BCKDH (B1, B2, B3, B5), MCC (B7) & acetil-CoA + acetoacetato & cetogénico \\
+\bottomrule\end{tabular}\end{center}
+La glutamina, transportadora de amonio no tóxico desde los tejidos periféricos, completa el
+cuadro (glutaminasa, sección~\ref{sec:urea}).
+
+\subsection{Proteólisis}
+\textbf{Proteasoma 26S y autofagia lisosómica.} Proteína + (n−1) H₂O → n aminoácidos. Las
+proteínas de vida corta o dañadas se marcan con cadenas de poliubiquitina, una cascada E1–E2–E3
+que gasta ATP, y el proteasoma 26S las despliega (también con ATP) y corta en péptidos que las
+peptidasas citosólicas terminan de hidrolizar. Las proteínas de vida larga y los orgánulos se
+degradan en los \textbf{lisosomas} (catepsinas, pH ≈ 5) por autofagia. El glucagón y el ayuno
+activan la autofagia; la insulina y los aminoácidos la inhiben a través de mTORC1. En el modelo,
+la proteólisis libera una mezcla representativa de alanina, serina, aspartato, glutamato,
+fenilalanina, tirosina y leucina, y la frena la insulina.
+
+\subsection{Transaminación: el grupo amino pasa al glutamato}
+Todas las \textbf{aminotransferasas} (transaminasas) usan \textbf{piridoxal fosfato (PLP,
+vitamina B6)}. El mecanismo es un ping-pong:
+\begin{enumerate}
+\item El PLP está unido a una lisina de la enzima como base de Schiff (aldimina interna).
+\item El aminoácido desplaza a la lisina y forma una aldimina externa. El anillo de piridinio
+actúa como «sumidero de electrones» y estabiliza el carbanión que se forma al perder el H-α.
+\item La tautomerización y la hidrólisis liberan el α-cetoácido y dejan la enzima como
+\textbf{piridoxamina fosfato (PMP)}.
+\item El α-cetoglutarato entra y recorre el camino inverso: sale como \textbf{glutamato} y se
+regenera el PLP.
+\end{enumerate}
+\eq{Aminoácido + α-cetoglutarato ⇌ α-cetoácido + glutamato \quad (ΔG°' ≈ 0)}
+Como son reversibles, las mismas enzimas sintetizan aminoácidos no esenciales cuando sobra
+nitrógeno. Ejemplos del modelo:
+\begin{itemize}
+\item \textbf{Alanina aminotransferasa (ALT, EC 2.6.1.2):} alanina + α-cetoglutarato ⇌
+piruvato + glutamato. La alanina llega del músculo (ciclo glucosa–alanina) por SNAT2/SNAT4 con
+Na⁺. Una ALT alta en el suero indica daño hepatocelular.
+\item \textbf{Aspartato aminotransferasa (AST, EC 2.6.1.1), citosólica y mitocondrial:}
+aspartato + α-cetoglutarato ⇌ oxalacetato + glutamato. Es la misma enzima de la lanzadera del
+malato–aspartato y la que aporta el aspartato del ciclo de la urea.
+\item \textbf{Tirosina aminotransferasa (TAT, EC 2.6.1.5):} inducida por glucagón y
+glucocorticoides.
+\item \textbf{Aminotransferasa de aminoácidos ramificados (BCAT, EC 2.6.1.42):} en el modelo,
+mitocondrial.
+\end{itemize}
+
+\subsection{Desaminación oxidativa: glutamato deshidrogenasa}
+El glutamato entra en la matriz (transportador GC1, con H⁺) y la \textbf{glutamato
+deshidrogenasa (GDH, EC 1.4.1.3)} libera el amonio:
+\eq{L-Glutamato + NAD(P)⁺ + H₂O ⇌ α-cetoglutarato + NH₄⁺ + NAD(P)H + H⁺}
+Es una de las pocas deshidrogenasas que usan indistintamente NAD⁺ o NADP⁺ (\textbf{B3}). La activa el ADP (señal
+de energía baja) y la inhiben el GTP y el ATP. Transaminasas y GDH juntas constituyen la
+\emph{transdesaminación}: el nitrógeno de casi cualquier aminoácido acaba como NH₄⁺ en la
+matriz, junto a la carbamoil fosfato sintetasa I. El α-cetoglutarato vuelve a las transaminasas
+o entra en el ciclo de Krebs, y el NADH va a la cadena respiratoria.
+
+\subsection{Serina: desaminación no oxidativa}
+\textbf{Serina deshidratasa (EC 4.3.1.17)}, también con PLP: serina → aminoacrilato (tras
+eliminar el OH como H₂O) → iminopiruvato → piruvato + NH₄⁺. No necesita α-cetoglutarato ni
+NAD⁺. La inducen el glucagón y los glucocorticoides: es una vía gluconeogénica directa. La serina
+entra por ASCT1/SNAT2.
+
+\subsection{Fenilalanina y tirosina: glucogénicas y cetogénicas}
+\begin{enumerate}
+\item \textbf{Fenilalanina hidroxilasa (PAH, EC 1.14.16.1).} Fenilalanina + O₂ +
+tetrahidrobiopterina (BH₄) → tirosina + dihidrobiopterina + H₂O. Es una oxigenasa de función
+mixta con Fe²⁺: un átomo del O₂ va al anillo y el otro forma agua con los electrones de la BH₄.
+\item \textbf{Dihidrobiopterina reductasa (QDPR, EC 1.5.1.34).} Dihidrobiopterina + NADH + H⁺ →
+BH₄ + NAD⁺: regenera el cofactor.
+\item \textbf{Tirosina aminotransferasa (PLP):} tirosina + α-cetoglutarato ⇌
+p-hidroxifenilpiruvato + glutamato.
+\item \textbf{p-Hidroxifenilpiruvato dioxigenasa (EC 1.13.11.27)}, con Fe²⁺ y
+\textbf{ascorbato (vitamina C)}: + O₂ → homogentisato + CO₂. Descarboxilación,
+hidroxilación del anillo y migración de la cadena lateral en un solo paso.
+\item \textbf{Homogentisato 1,2-dioxigenasa (EC 1.13.11.5):} + O₂ → 4-maleilacetoacetato
+(apertura del anillo aromático). Su déficit es la \emph{alcaptonuria}: el homogentisato se
+excreta y oscurece la orina.
+\item \textbf{Maleilacetoacetato isomerasa (EC 5.2.1.2), con glutatión:} isomerización cis →
+trans a 4-fumarilacetoacetato.
+\item \textbf{Fumarilacetoacetasa (EC 3.7.1.2):} + H₂O → \textbf{fumarato} + \textbf{acetoacetato}.
+Su déficit es la \emph{tirosinemia de tipo I}.
+\end{enumerate}
+\eq{p-Hidroxifenilpiruvato + 2 O₂ + H₂O → fumarato + acetoacetato + CO₂}
+El fumarato pasa al ciclo de Krebs (por malato y oxalacetato puede dar glucosa) y el
+acetoacetato sale a la sangre (MCT1) como cuerpo cetónico. Por eso son aminoácidos glucogénicos
+y cetogénicos a la vez.
+
+\textbf{Fenilcetonuria (PKU).} Con la PAH defectuosa (o sin BH₄), la fenilalanina se acumula
+(en el escenario simulado, 1,24 mM en el citosol frente a 0,06 mM en condiciones normales), se
+transamina a fenilpiruvato, que se excreta, y daña el cerebro en desarrollo. La tirosina se
+vuelve un aminoácido esencial. Se trata con dieta pobre en fenilalanina.
+
+\subsection{Leucina: puramente cetogénica}
+\begin{enumerate}
+\item \textbf{LAT1 y el transportador mitocondrial} introducen la leucina.
+\item \textbf{BCAT (PLP):} leucina + α-cetoglutarato ⇌ α-cetoisocaproato + glutamato. En el
+organismo esta transaminación ocurre sobre todo en el músculo, que exporta el cetoácido al
+hígado.
+\item \textbf{Complejo α-cetoácido deshidrogenasa de cadena ramificada (BCKDH, EC 1.2.4.4):}
+α-cetoisocaproato + CoA-SH + NAD⁺ → isovaleril-CoA + CO₂ + NADH + H⁺. Es el tercer complejo de
+la familia de la PDH, con las mismas cinco coenzimas (TPP, lipoato, CoA, FAD, NAD⁺; vitaminas
+B1, B5, B2, B3) y el mismo tipo de regulación por quinasa y fosfatasa. Su déficit es la
+\emph{enfermedad del jarabe de arce}: se acumulan leucina (1,17 mM en el escenario simulado),
+isoleucina, valina y sus cetoácidos, con olor característico de la orina y daño neurológico.
+\item \textbf{Isovaleril-CoA deshidrogenasa (IVD, EC 1.3.8.4), FAD (B2):} → β-metilcrotonil-CoA,
+análoga a la acil-CoA deshidrogenasa.
+\item \textbf{β-Metilcrotonil-CoA carboxilasa (MCC, EC 6.4.1.4), biotina (B7):} + HCO₃⁻ + ATP
+→ β-metilglutaconil-CoA + ADP + Pᵢ.
+\item \textbf{Metilglutaconil-CoA hidratasa (EC 4.2.1.18):} + H₂O → HMG-CoA.
+\item \textbf{HMG-CoA liasa} (la misma de la cetogénesis): HMG-CoA → acetil-CoA + acetoacetato.
+\end{enumerate}
+Ningún carbono de la leucina puede convertirse en glucosa: el acetil-CoA no vuelve a piruvato.
+
+\subsection{Conexiones}
+Este capítulo es el que más rutas une: el glutamato y el α-cetoglutarato conectan con el ciclo
+de Krebs y con todas las transaminaciones; el piruvato y el oxalacetato con la gluconeogénesis;
+el fumarato con el ciclo de Krebs y con la urea; el acetil-CoA y el acetoacetato con la
+cetogénesis; el NH₄⁺ con el ciclo de la urea; y el NADH de la GDH y de la BCKDH con la cadena
+respiratoria. La regulación hormonal es la del ayuno: el glucagón y el cortisol inducen las
+enzimas (TAT, serina deshidratasa) y la autofagia, y la insulina las frena.
+
+\figruta{catabolismo_aa}{Catabolismo de proteínas y aminoácidos. Arriba, los aminoácidos de la
+sangre y sus transportadores; en el centro, la proteólisis y las transaminaciones citosólicas
+(alanina, serina, aspartato, fenilalanina → tirosina → fumarato + acetoacetato); abajo, la
+glutamato deshidrogenasa y la degradación de la leucina en la matriz.}
+\tablasruta{catabolismo_aa}
+
+%======================================================================
+\section{Ciclo de la urea}\label{sec:urea}
+\textbf{Qué hace.} Convierte el amonio, muy tóxico para el cerebro, en urea, que es neutra,
+soluble y no tóxica, y se elimina por el riñón. Fue la primera ruta cíclica descrita (Krebs y
+Henseleit, 1932). Cada urea contiene dos nitrógenos: uno del NH₄⁺ libre y otro del aspartato.
+\eq{NH₄⁺ + HCO₃⁻ + aspartato + 3 ATP + H₂O → urea + fumarato + 2 ADP + AMP + 4 Pᵢ}
+
+\subsection{Fuentes del nitrógeno}
+\begin{itemize}
+\item \textbf{NH₄⁺} de la glutamato deshidrogenasa y de la serina deshidratasa (matriz), y de la
+sangre portal (bacterias intestinales).
+\item \textbf{Glutaminasa hepática (GLS2, EC 3.5.1.2):} glutamina + H₂O → glutamato + NH₄⁺. La
+glutamina transporta el amonio de los tejidos periféricos; la glutaminasa hepática, periportal,
+la activa el propio amonio y el glucagón.
+\item \textbf{Aspartato} de la AST mitocondrial y citosólica, que lo obtienen por
+transaminación del oxalacetato con glutamato.
+\end{itemize}
+
+\subsection{Los cinco pasos}
+\textbf{En la matriz mitocondrial:}
+\begin{enumerate}
+\item \textbf{Carbamoil fosfato sintetasa I (CPS1, EC 6.3.4.16).} NH₄⁺ + HCO₃⁻ + 2 ATP →
+carbamoil fosfato + 2 ADP + Pᵢ. Paso limitante: un ATP activa el bicarbonato como
+carboxifosfato, el amonio lo ataca y forma carbamato, y otro ATP fosforila el carbamato. Su
+activador alostérico obligado es el \textbf{N-acetilglutamato}, que la N-acetilglutamato sintasa
+forma a partir de acetil-CoA y glutamato y que la arginina estimula: cuando hay mucho nitrógeno
+(glutamato) y aminoácidos (arginina), el ciclo se acelera.
+\item \textbf{Ornitina transcarbamilasa (OTC, EC 2.1.3.3).} Carbamoil fosfato + ornitina →
+citrulina + Pᵢ.
+\end{enumerate}
+\textbf{Transporte:} el \textbf{antiportador ornitina/citrulina (ORNT1)} saca la citrulina al
+citosol a cambio de ornitina.
+
+\textbf{En el citosol:}
+\begin{enumerate}[resume]
+\item \textbf{Argininosuccinato sintetasa (ASS1, EC 6.3.4.5).} Citrulina + aspartato + ATP →
+argininosuccinato + AMP + PPᵢ, a través de un intermediario citrulil-AMP. El PPᵢ se hidroliza:
+este paso cuesta 2 enlaces de alta energía. Aquí entra el \textbf{segundo nitrógeno}, el del
+aspartato.
+\item \textbf{Argininosuccinato liasa (ASL, EC 4.3.2.1).} Argininosuccinato ⇌ arginina +
+\textbf{fumarato}.
+\item \textbf{Arginasa 1 (ARG1, EC 3.5.3.1)}, con Mn²⁺ binuclear. Arginina + H₂O →
+\textbf{urea} + ornitina. La ornitina vuelve a la mitocondria y la urea difunde a la sangre
+(transportadores UT-A).
+\end{enumerate}
+
+\subsection{La «bicicleta de Krebs»: unión con el ciclo del ácido cítrico}
+El fumarato liberado por la ASL se hidrata a malato (\textbf{fumarasa citosólica}), la
+\textbf{MDH citosólica} lo oxida a oxalacetato (generando NADH, que rinde 2,5 ATP en la
+mitocondria) y la \textbf{AST} lo transamina a aspartato con el nitrógeno de un glutamato.
+Los dos ciclos quedan así engranados. El coste real del ciclo de la urea (4 enlaces de alta
+energía por urea) se reduce en parte por ese NADH.
+
+\subsection{Regulación}
+\begin{itemize}
+\item \textbf{A corto plazo:} N-acetilglutamato (y arginina) → CPS1; disponibilidad de NH₄⁺,
+aspartato y ATP.
+\item \textbf{A largo plazo:} las cinco enzimas se inducen con dietas ricas en proteínas y en el
+ayuno prolongado (glucagón y glucocorticoides), cuando las proteínas musculares se usan como
+combustible.
+\end{itemize}
+
+\subsection{Defectos del ciclo}
+El \textbf{déficit de OTC} (ligado al cromosoma X, el más frecuente) acumula carbamoil fosfato
+(que se desvía a ácido orótico) y amonio. En el escenario simulado el NH₄⁺ mitocondrial sube de
+0,05 a 0,43 mM y la urea cae a la mitad. La hiperamonemia agota el α-cetoglutarato cerebral (la
+GDH lo consume para fijar NH₄⁺) y altera el glutamato y la glutamina: es neurotóxica. Se trata
+con dieta pobre en proteínas, benzoato y fenilbutirato (que eliminan nitrógeno como hipurato y
+fenilacetilglutamina) y arginina o citrulina.
+
+\figruta{urea}{Ciclo de la urea: la CPS1 y la OTC en la matriz, el intercambio
+ornitina/citrulina en la membrana interna, la ASS1, la ASL y la arginasa en el citosol, y la
+bicicleta fumarato → malato → oxalacetato → aspartato que lo enlaza con el ciclo de Krebs.}
+\tablasruta{urea}

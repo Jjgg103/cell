@@ -60,7 +60,12 @@ así que la aplicación funciona igual.
 | `World/CellVisuals.cs` | Estado metabólico → brillo, tinte y tamaño de los orgánulos |
 | `World/OrbitCamera.cs` | Cámara orbital y vuelo a un orgánulo |
 | `UI/CellUI.cs` | Interfaz completa (paneles, pestañas, fichas de enzima y metabolito, vista de enfoque) |
-| `UI/PathwayView.cs` | Diagrama de ruta con Painter2D y tarjetas con estructura; utilidades de formato en español |
+| `UI/PathwayView.cs` | Diagrama 2D de ruta (Painter2D): bandas de compartimentos, bicapas, pasos enzimáticos, cosustratos, vitaminas, H⁺, zoom y desplazamiento; utilidades de formato |
+| `UI/PathwayGraph.cs` | Grafo de una ruta (nodos, aristas por paso enzimático, compartimentos) común al 2D y al 3D |
+| `UI/Stage3DView.cs` | Vista 3D de la ruta: imagen de la cámara propia, etiquetas proyectadas, enzimas numeradas y leyenda |
+| `World/PathwayStage.cs` | Escena 3D de la ruta: compartimentos, bicapas lipídicas, proteínas, tubos, partículas de flujo, arcos de cofactores y corrientes de H⁺ |
+| `Engine/Didactic.cs` | Carga la capa didáctica `biochem.json` (StreamingAssets) |
+| `UI/DiagramExporter.cs` | Exporta los diagramas de todas las rutas a PNG a su tamaño natural (`-cellExportDiagrams`) |
 | `Engine/StructureLibrary.cs` | Carga las estructuras químicas (`Resources/Structures`) y su índice |
 | `Editor/StructureTextureImporter.cs` | Ajustes de importación de las imágenes de estructuras |
 | `UI/TimeSeriesChart.cs` | Gráfica temporal multiserie con autoescala |
@@ -103,7 +108,7 @@ Golgi→sinusoide.
 
 - **Tiempo:** pausa o continuar (también con la barra espaciadora), reiniciar el escenario y
   velocidad de 1 s a 2,8 h simuladas por segundo (escala logarítmica).
-- **Escenario:** 15 estados fisiológicos y patológicos, con su descripción.
+- **Escenario:** 17 estados fisiológicos y patológicos, con su descripción.
 - **Hormonas y parámetros:** insulina, glucagón, páncreas automático, demanda de ATP,
   desacoplante, estrés oxidativo e inducción de CYP2E1.
 - **Orgánulo:**
@@ -142,9 +147,29 @@ Golgi→sinusoide.
 - **Especies sin estructura** (ΔΨ, AMPc‑PKA, programas génicos): la tarjeta muestra su símbolo.
 - `Editor/StructureTextureImporter.cs` importa las imágenes sin compresión, con alfa limpio.
 
+**Paneles ocultables:** los botones « y » de la cabecera de cada panel lateral lo ocultan y
+dejan una franja estrecha con el botón para volver a mostrarlo. Así la célula 3D o la vista de
+presentación ocupan toda la pantalla.
+
+**Vista de presentación (rutas en 2D y 3D):**
+
+- Se abre con «Ampliar 2D» o «Ver en 3D» bajo el selector de ruta, o al pulsar un orgánulo.
+- Botones: **2D / 3D**, **− / +** (zoom), **Ver todo / Ajustar al ancho**, **Girar** (giro
+  automático en 3D), **Pantalla completa / Restaurar** (también la tecla F) y **×** (Esc).
+- **2D:** los compartimentos son franjas (sangre arriba, matriz abajo) separadas por bicapas;
+  los transportadores son cajas violetas sobre la membrana; cada flecha lleva su enzima, sus
+  insignias de vitaminas (B1, B2, B3, B5, B6, B7, C) y una etiqueta naranja con los
+  cosustratos que entran y los coproductos que salen; los complejos respiratorios muestran los
+  H⁺ bombeados. Arrastrar desplaza y Ctrl + rueda acerca.
+- **3D:** la ruta dentro de su compartimento, con las proteínas de membrana atravesando la
+  bicapa, partículas que avanzan en el sentido del flujo, arcos de cofactores que salen del plano
+  y corrientes de protones. Las enzimas son números; la leyenda de la izquierda da su nombre,
+  cofactores y vitaminas. Arrastrar gira, el botón derecho desplaza y la rueda acerca.
+- Para abrirla al arrancar: `-cellPresent <id_de_ruta> 2d|3d [-cellFitAll]`.
+
 **Panel derecho, pestaña Ruta:**
 
-- Selector de las 16 rutas.
+- Selector de las 17 rutas, su descripción y su **ecuación global**.
 - Diagrama animado:
   - nodo = tarjeta con la estructura del metabolito, su nombre y su concentración (sufijo ᵐ en
     la matriz, ˢ en la sangre);
@@ -155,7 +180,11 @@ Golgi→sinusoide.
   concentración en vivo, las reacciones en que participa y el botón «Graficar en el tiempo».
 - Clic en una enzima: abre su ficha:
   - nombre, gen y EC;
-  - ecuación, flujo y ΔG en vivo;
+  - ecuación balanceada, con «Consume», «Produce», «Cofactores», «Vitaminas» y «Protones»;
+  - pasos enzimáticos de las reacciones agrupadas (β-oxidación, FAS, colesterol…), cada uno
+    con su ecuación y sus vitaminas;
+  - nota bioquímica;
+  - flujo y ΔG en vivo;
   - ΔG°' y V_max;
   - activadores, inhibidores y control hormonal;
   - referencia al Lehninger;

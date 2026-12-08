@@ -1,0 +1,29 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «Regulación hormonal y energética» en el modelo (6 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:senalizacion}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{PFK-2 (dominio quinasa)}\newline{\footnotesize EC 2.7.1.105 · PFKFB1} & Fructosa-6-fosfato + ATP → fructosa-2,6-bisfosfato + ADP + H⁺ & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Enzima bifuncional: la PKA (glucagón) fosforila la Ser32 e inactiva la quinasa.} \\
+\midrule
+2 & \textbf{FBPasa-2 (dominio fosfatasa)}\newline{\footnotesize EC 3.1.3.46 · PFKFB1} & Fructosa-2,6-bisfosfato + H₂O → fructosa-6-fosfato + Pᵢ & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Activa cuando la PKA fosforila la enzima bifuncional.} \\
+\midrule
+3 & \textbf{Adenilato quinasa}\newline{\footnotesize EC 2.7.4.3 · AK1} & 2 ADP ⇌ ATP + AMP & \textbf{Cof.:} Mg²⁺ & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape El AMP amplifica las caídas de ATP y activa la AMPK.} \\
+\midrule
+4 & \textbf{Acetil-CoA carboxilasa}\newline{\footnotesize EC 6.4.1.2 · ACACA} & Acetil-CoA + HCO₃⁻ + ATP → malonil-CoA + ADP + Pᵢ + H⁺ & \textbf{Cof.:} biotina, Mg²⁺ \newline \textbf{Vit.:} B7 (biotina) & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Paso limitante de la síntesis de ácidos grasos: citrato la activa (polimeriza); palmitoil-CoA, AMPK y PKA la inhiben. El malonil-CoA inhibe la CPT1.} \\
+\midrule
+5 & \textbf{Lanzadera de carnitina (CPT1 → CACT → CPT2)}\newline{\footnotesize EC 2.3.1.21 · CPT1A} & Palmitoil-CoA (citosol) + carnitina → palmitoil-carnitina → (matriz) palmitoil-carnitina + CoA-SH → palmitoil-CoA (matriz) + carnitina & — & — \\
+& \quad a) Carnitina palmitoiltransferasa 1 (CPT1)\newline\quad{\footnotesize EC 2.3.1.21} & {\small Palmitoil-CoA + carnitina → palmitoil-carnitina + CoA-SH (membrana externa; inhibida por malonil-CoA)} &  & \\
+& \quad b) Translocasa acil-carnitina/carnitina (CACT) & {\small Palmitoil-carnitina (esp. intermembrana) + carnitina (matriz) → palmitoil-carnitina (matriz) + carnitina (esp. intermembrana)} &  & \\
+& \quad c) Carnitina palmitoiltransferasa 2 (CPT2)\newline\quad{\footnotesize EC 2.3.1.21} & {\small Palmitoil-carnitina + CoA-SH → palmitoil-CoA + carnitina (cara interna de la membrana interna)} &  & \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape La CPT1 (membrana externa) es el paso limitante de la β-oxidación y la inhibe el malonil-CoA: así no se oxidan los ácidos grasos mientras se sintetizan.} \\
+\midrule
+6 & \textbf{HMG-CoA reductasa}\newline{\footnotesize EC 1.1.1.34 · HMGCR} & HMG-CoA + 2 NADPH + 2 H⁺ → mevalonato + 2 NADP⁺ + CoA-SH & \textbf{Vit.:} B3 (niacina) → NADPH & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Paso limitante de la síntesis de colesterol, en la membrana del RE. Diana de las estatinas; la regulan SREBP-2, su degradación (INSIG), la AMPK y la insulina/glucagón.} \\
+\midrule
+\end{longtable}}

@@ -1,0 +1,30 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «Cetogénesis» en el modelo (7 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:cetogenesis}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{MCT1} & Acetoacetato⁻ + H⁺ (matriz) → acetoacetato⁻ + H⁺ (sangre) & Cotransporte: H⁺ & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Atraviesa la membrana interna, el citosol y la membrana plasmática.} \\
+\midrule
+2 & \textbf{MCT1} & D-β-Hidroxibutirato⁻ + H⁺ (matriz) → D-β-hidroxibutirato⁻ + H⁺ (sangre) & Cotransporte: H⁺ & +0,0 \\
+\midrule
+3 & \textbf{β-oxidación (4 enzimas, 7 vueltas)}\newline{\footnotesize ACADM} & Palmitoil-CoA + 7 CoA-SH + 7 FAD + 7 NAD⁺ + 7 H₂O → 8 acetil-CoA + 7 FADH₂ + 7 NADH + 7 H⁺ & \textbf{Cof.:} FAD, NAD⁺, CoA \newline \textbf{Vit.:} B2 (riboflavina) → FAD, B3 (niacina) → NAD⁺, B5 (pantotenato) → CoA & −10,0* \\
+& \quad a) Acil-CoA deshidrogenasa (ACADL/ACADM)\newline\quad{\footnotesize EC 1.3.8.7} & {\small Acil-CoA + E-FAD → trans-Δ²-enoil-CoA + E-FADH₂} & {\small Vit.: B2} & \\
+& \quad b) Enoil-CoA hidratasa (ECHS1)\newline\quad{\footnotesize EC 4.2.1.17} & {\small trans-Δ²-Enoil-CoA + H₂O → L-β-hidroxiacil-CoA} &  & \\
+& \quad c) β-Hidroxiacil-CoA deshidrogenasa (HADH)\newline\quad{\footnotesize EC 1.1.1.35} & {\small L-β-Hidroxiacil-CoA + NAD⁺ → β-cetoacil-CoA + NADH + H⁺} & {\small Vit.: B3} & \\
+& \quad d) Acil-CoA acetiltransferasa (tiolasa, ACAA2)\newline\quad{\footnotesize EC 2.3.1.16} & {\small β-Cetoacil-CoA + CoA-SH → acil-CoA (2 C menos) + acetil-CoA} & {\small Vit.: B5} & \\
+\midrule
+4 & \textbf{Tiolasa (acetoacetil-CoA tiolasa)}\newline{\footnotesize EC 2.3.1.9 · ACAT1} & 2 Acetil-CoA ⇌ acetoacetil-CoA + CoA-SH & \textbf{Vit.:} B5 (pantotenato) → CoA & +25,0* \\
+\midrule
+5 & \textbf{HMG-CoA sintasa mitocondrial}\newline{\footnotesize EC 2.3.3.10 · HMGCS2} & Acetoacetil-CoA + acetil-CoA + H₂O → HMG-CoA + CoA-SH & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Enzima comprometida de la cetogénesis; inducida en el ayuno (PPARα).} \\
+\midrule
+6 & \textbf{HMG-CoA liasa}\newline{\footnotesize EC 4.1.3.4 · HMGCL} & HMG-CoA → acetoacetato + acetil-CoA & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape El acetoacetato se descarboxila espontáneamente en parte a acetona + CO₂.} \\
+\midrule
+7 & \textbf{D-β-Hidroxibutirato deshidrogenasa}\newline{\footnotesize EC 1.1.1.30 · BDH1} & Acetoacetato + NADH + H⁺ ⇌ D-β-hidroxibutirato + NAD⁺ & \textbf{Vit.:} B3 (niacina) → NAD⁺ & −7,7 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape El cociente β-hidroxibutirato/acetoacetato refleja el NADH/NAD⁺ mitocondrial.} \\
+\midrule
+\end{longtable}}

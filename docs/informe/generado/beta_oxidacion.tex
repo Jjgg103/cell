@@ -1,0 +1,31 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «β-oxidación de ácidos grasos» en el modelo (6 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:beta_oxidacion}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{FATP5/CD36}\newline{\footnotesize SLC27A5} & Palmitato (unido a albúmina, sangre) → palmitato (citosol) & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape La proteína de unión a ácidos grasos (FABP1) lo transporta en el citosol.} \\
+\midrule
+2 & \textbf{Malonil-CoA descarboxilasa}\newline{\footnotesize EC 4.1.1.9 · MLYCD} & Malonil-CoA + H⁺ → acetil-CoA + CO₂ & — & — \\
+\midrule
+3 & \textbf{Acil-CoA sintetasa}\newline{\footnotesize EC 6.2.1.3 · ACSL1} & Palmitato + CoA-SH + ATP → palmitoil-CoA + AMP + PPᵢ;  PPᵢ + H₂O → 2 Pᵢ & \textbf{Cof.:} Mg²⁺ & −34,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Activación por un intermediario acil-adenilato; gasta el equivalente de 2 ATP. En la membrana mitocondrial externa y el RE.} \\
+\midrule
+4 & \textbf{ATGL, HSL y MGL (lipólisis)}\newline{\footnotesize PNPLA2} & Triacilglicerol + 3 H₂O → glicerol + 3 ácidos grasos & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape En el hepatocito también por lipofagia (lipasa ácida lisosómica).} \\
+\midrule
+5 & \textbf{Lanzadera de carnitina (CPT1 → CACT → CPT2)}\newline{\footnotesize EC 2.3.1.21 · CPT1A} & Palmitoil-CoA (citosol) + carnitina → palmitoil-carnitina → (matriz) palmitoil-carnitina + CoA-SH → palmitoil-CoA (matriz) + carnitina & — & — \\
+& \quad a) Carnitina palmitoiltransferasa 1 (CPT1)\newline\quad{\footnotesize EC 2.3.1.21} & {\small Palmitoil-CoA + carnitina → palmitoil-carnitina + CoA-SH (membrana externa; inhibida por malonil-CoA)} &  & \\
+& \quad b) Translocasa acil-carnitina/carnitina (CACT) & {\small Palmitoil-carnitina (esp. intermembrana) + carnitina (matriz) → palmitoil-carnitina (matriz) + carnitina (esp. intermembrana)} &  & \\
+& \quad c) Carnitina palmitoiltransferasa 2 (CPT2)\newline\quad{\footnotesize EC 2.3.1.21} & {\small Palmitoil-carnitina + CoA-SH → palmitoil-CoA + carnitina (cara interna de la membrana interna)} &  & \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape La CPT1 (membrana externa) es el paso limitante de la β-oxidación y la inhibe el malonil-CoA: así no se oxidan los ácidos grasos mientras se sintetizan.} \\
+\midrule
+6 & \textbf{β-oxidación (4 enzimas, 7 vueltas)}\newline{\footnotesize ACADM} & Palmitoil-CoA + 7 CoA-SH + 7 FAD + 7 NAD⁺ + 7 H₂O → 8 acetil-CoA + 7 FADH₂ + 7 NADH + 7 H⁺ & \textbf{Cof.:} FAD, NAD⁺, CoA \newline \textbf{Vit.:} B2 (riboflavina) → FAD, B3 (niacina) → NAD⁺, B5 (pantotenato) → CoA & −10,0* \\
+& \quad a) Acil-CoA deshidrogenasa (ACADL/ACADM)\newline\quad{\footnotesize EC 1.3.8.7} & {\small Acil-CoA + E-FAD → trans-Δ²-enoil-CoA + E-FADH₂} & {\small Vit.: B2} & \\
+& \quad b) Enoil-CoA hidratasa (ECHS1)\newline\quad{\footnotesize EC 4.2.1.17} & {\small trans-Δ²-Enoil-CoA + H₂O → L-β-hidroxiacil-CoA} &  & \\
+& \quad c) β-Hidroxiacil-CoA deshidrogenasa (HADH)\newline\quad{\footnotesize EC 1.1.1.35} & {\small L-β-Hidroxiacil-CoA + NAD⁺ → β-cetoacil-CoA + NADH + H⁺} & {\small Vit.: B3} & \\
+& \quad d) Acil-CoA acetiltransferasa (tiolasa, ACAA2)\newline\quad{\footnotesize EC 2.3.1.16} & {\small β-Cetoacil-CoA + CoA-SH → acil-CoA (2 C menos) + acetil-CoA} & {\small Vit.: B5} & \\
+\midrule
+\end{longtable}}

@@ -1,0 +1,40 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «Fosforilación oxidativa» en el modelo (10 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:fosforilacion_oxidativa}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{Glicerol-3-P DH mitocondrial (FAD)}\newline{\footnotesize EC 1.1.5.3 · GPD2} & L-Glicerol-3-fosfato + Q → dihidroxiacetona fosfato + QH₂ (vía E-FAD → E-FADH₂) & \textbf{Cof.:} FAD \newline \textbf{Vit.:} B2 (riboflavina) → FAD & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape En la cara externa de la membrana interna: los electrones entran a la ubiquinona sin pasar por el complejo I (P/O ≈ 1,5).} \\
+\midrule
+2 & \textbf{Succinato deshidrogenasa (complejo II)}\newline{\footnotesize EC 1.3.5.1 · SDHA} & Succinato + Q ⇌ fumarato + QH₂ (E-FAD → Fe-S → Q) & \textbf{Cof.:} FAD unido covalentemente, centros Fe-S, hemo b \newline \textbf{Vit.:} B2 (riboflavina) → FAD & −2,7 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Única enzima del ciclo unida a la membrana interna; no bombea protones.} \\
+\midrule
+3 & \textbf{Complejo I (NADH:ubiquinona oxidorreductasa)}\newline{\footnotesize EC 7.1.1.2 · NDUFS1} & NADH + 5 H⁺(matriz) + Q → NAD⁺ + QH₂ + 4 H⁺(espacio intermembrana) & \textbf{Cof.:} FMN, 8–9 centros Fe-S \newline \textbf{Vit.:} B2 (riboflavina) → FMN \newline 4 H⁺ matriz → espacio intermembrana & −70,4 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Los electrones van del NADH al FMN, a los centros Fe-S y a la ubiquinona; la reducción de Q impulsa el bombeo de 4 H⁺. Inhibido por rotenona y amital.} \\
+\midrule
+4 & \textbf{Complejos III y IV}\newline{\footnotesize EC 7.1.1.8 · MT-CO1} & QH₂ + ½ O₂ + 6 H⁺(matriz) → Q + H₂O + 6 H⁺(espacio intermembrana) & \textbf{Cof.:} hemos b, c₁ (III), centro Rieske 2Fe-2S (III), hemos a, a₃ (IV), CuA, CuB (IV) \newline 6 H⁺ matriz → espacio intermembrana & −148,8 \\
+& \quad a) Complejo III (citocromo bc₁)\newline\quad{\footnotesize EC 7.1.1.8} & {\small QH₂ + 2 cit c(oxidado) + 2 H⁺(matriz) → Q + 2 cit c(reducido) + 4 H⁺(esp. intermembrana)} &  & \\
+& \quad b) Complejo IV (citocromo c oxidasa)\newline\quad{\footnotesize EC 7.1.1.9} & {\small 2 cit c(reducido) + 4 H⁺(matriz) + ½ O₂ → 2 cit c(oxidado) + H₂O + 2 H⁺(esp. intermembrana)} &  & \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Ciclo Q del complejo III: 4 H⁺ al espacio intermembrana por cada QH₂. Complejo IV: 2 H⁺ bombeados y 2 consumidos para formar agua por cada ½ O₂. Inhibidos por antimicina A (III) y por cianuro, CO y azida (IV).} \\
+\midrule
+5 & \textbf{ATP sintasa (F₀F₁)}\newline{\footnotesize EC 7.1.2.2 · ATP5F1A} & ADP + Pᵢ + 3 H⁺(espacio intermembrana) → ATP + H₂O + 3 H⁺(matriz) & \textbf{Cof.:} Mg²⁺ \newline 3 H⁺ espacio intermembrana → matriz & +30,5 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Catálisis rotacional (mecanismo de cambio de unión de Boyer): el paso de H⁺ por F₀ hace girar el eje γ, que cambia la conformación de las subunidades β. Inhibida por oligomicina.} \\
+\midrule
+6 & \textbf{Translocasa de nucleótidos de adenina (ANT)}\newline{\footnotesize SLC25A4} & ATP⁴⁻(matriz) + ADP³⁻(citosol) → ATP⁴⁻(citosol) + ADP³⁻(matriz) & — & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Antiportador electrogénico impulsado por ΔΨ (sale una carga negativa). Inhibido por atractilósido.} \\
+\midrule
+7 & \textbf{Transportador de fosfato (PiC)}\newline{\footnotesize SLC25A3} & H₂PO₄⁻ + H⁺ (citosol) → H₂PO₄⁻ + H⁺ (matriz) & Cotransporte: H⁺ & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Simporte con H⁺ (equivale a antiporte con OH⁻): consume el ΔpH. Con la ANT, cada ATP exportado cuesta 1 H⁺ más (4 H⁺ por ATP).} \\
+\midrule
+8 & \textbf{Fuga de H⁺ (UCP, desacoplantes)} & H⁺(espacio intermembrana) → H⁺(matriz) (energía disipada como calor) & 1 H⁺ espacio intermembrana → matriz & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Desacoplantes como el 2,4-dinitrofenol o la termogenina (UCP1) disipan el gradiente sin sintetizar ATP.} \\
+\midrule
+9 & \textbf{Trabajo celular (ATPasas)} & ATP + H₂O → ADP + Pᵢ + H⁺ & — & −30,5 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Bombas iónicas (Na⁺/K⁺-ATPasa), síntesis de proteínas y otros procesos que consumen ATP.} \\
+\midrule
+10 & \textbf{Adenilato quinasa}\newline{\footnotesize EC 2.7.4.3 · AK1} & 2 ADP ⇌ ATP + AMP & \textbf{Cof.:} Mg²⁺ & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape El AMP amplifica las caídas de ATP y activa la AMPK.} \\
+\midrule
+\end{longtable}}

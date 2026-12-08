@@ -1,0 +1,208 @@
+\chapter{Integración: el hepatocito como una sola red}\label{cap:integracion}
+
+\section{Mapa de conexiones}
+La figura \ref{fig:mapa} resume cómo se enlazan las rutas. Cada flecha es un metabolito que una
+ruta produce y otra consume. Cinco metabolitos actúan como \emph{nudos} por los que pasa casi
+todo: \textbf{glucosa-6-fosfato} (glucólisis, gluconeogénesis, glucógeno y pentosas),
+\textbf{piruvato} (glucólisis, gluconeogénesis, lactato, alanina, serina y PDH),
+\textbf{acetil-CoA} (PDH, β-oxidación, Krebs, cetogénesis, lipogénesis, colesterol y leucina),
+\textbf{oxalacetato} (Krebs, gluconeogénesis, aspartato, urea y lanzaderas) y
+\textbf{glutamato/α-cetoglutarato} (todas las transaminaciones, GDH, urea y Krebs). La tabla
+\ref{tab:conexiones}, generada a partir de los diagramas del simulador, enumera todos los
+metabolitos compartidos.
+
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  ruta/.style={draw=borde,fill=caja,rounded corners=3pt,align=center,font=\footnotesize\bfseries,minimum width=2.6cm,minimum height=0.9cm},
+  nudo/.style={draw=orange!70!black,fill=orange!12,ellipse,align=center,font=\footnotesize\itshape,inner sep=1.5pt},
+  fl/.style={-{Stealth[length=2mm]},thick,draw=black!65},
+  lbl/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+% carbohidratos (arriba)
+\node[ruta] (glc) at (0,7) {Glucógeno};
+\node[nudo] (g6p) at (3,7) {Glucosa-6-P};
+\node[ruta] (ppp) at (3,9) {Pentosas fosfato};
+\node[ruta] (sangreglc) at (-2.6,9) {Glucosa en sangre};
+\node[ruta] (gli) at (6.4,7) {Glucólisis};
+\node[ruta] (gng) at (6.4,9) {Gluconeogénesis};
+\node[ruta] (fru) at (10,9) {Fructosa};
+\node[nudo] (pyr) at (9.8,5.4) {Piruvato};
+\node[ruta] (lac) at (13.2,6.6) {Lactato (Cori)};
+% mitocondria
+\node[nudo] (accoa) at (6.4,3.4) {Acetil-CoA};
+\node[ruta] (tca) at (9.8,2) {Ciclo de Krebs};
+\node[nudo] (oaa) at (13.2,3.4) {Oxalacetato};
+\node[ruta] (ox) at (9.8,-0.6) {Cadena respiratoria\\y ATP sintasa};
+\node[ruta] (lanz) at (13.4,-0.6) {Lanzaderas};
+\node[ruta] (beta) at (3,2) {β-oxidación};
+\node[ruta] (ceto) at (3,4.8) {Cetogénesis};
+\node[ruta] (sag) at (0,3.4) {Síntesis de ácidos\\grasos y TAG};
+\node[ruta] (col) at (0,5.6) {Colesterol};
+% nitrógeno
+\node[nudo] (glu) at (13.2,0.9) {Glutamato /\\α-cetoglutarato};
+\node[ruta] (aa) at (16.4,3.4) {Catabolismo de\\aminoácidos};
+\node[ruta] (urea) at (16.4,0.9) {Ciclo de la urea};
+\node[ruta] (etoh) at (6.4,-2.4) {Etanol};
+% flechas
+\draw[fl] (sangreglc) -- node[lbl]{GK} (g6p);
+\draw[fl] (g6p) -- node[lbl]{G6Pasa} (sangreglc);
+\draw[fl,<->] (glc) -- (g6p);
+\draw[fl] (g6p) -- node[lbl]{NADPH} (ppp);
+\draw[fl] (g6p) -- (gli);
+\draw[fl] (gng) -- (g6p);
+\draw[fl] (fru) -- node[lbl]{triosas} (gli);
+\draw[fl] (gli) -- (pyr);
+\draw[fl] (pyr) -- node[lbl,pos=0.4]{PC} (gng);
+\draw[fl,<->] (pyr) -- node[lbl]{LDH} (lac);
+\draw[fl] (pyr) -- node[lbl]{PDH} (accoa);
+\draw[fl] (accoa) -- (tca);
+\draw[fl] (beta) -- (accoa);
+\draw[fl] (accoa) -- (ceto);
+\draw[fl] (accoa) -- node[lbl]{citrato} (sag);
+\draw[fl] (accoa) -- (col);
+\draw[fl] (sag) -- node[lbl]{malonil-CoA ⊣ CPT1} (beta);
+\draw[fl] (tca) -- node[lbl]{NADH, QH₂} (ox);
+\draw[fl] (beta) -- node[lbl,pos=0.35]{NADH, QH₂} (ox);
+\draw[fl] (lanz) -- node[lbl]{NADH} (ox);
+\draw[fl] (etoh) -- node[lbl]{NADH} (ox);
+\draw[fl] (etoh) -- node[lbl]{acetato} (accoa);
+\draw[fl,<->] (tca) -- (oaa);
+\draw[fl] (oaa) -- node[lbl]{PEPCK} (gng);
+\draw[fl,<->] (oaa) -- node[lbl]{AST} (aa);
+\draw[fl,<->] (glu) -- (tca);
+\draw[fl] (aa) -- node[lbl]{NH₄⁺ (GDH)} (urea);
+\draw[fl,<->] (aa) -- (glu);
+\draw[fl] (urea) -- node[lbl]{fumarato} (oaa);
+\draw[fl] (oaa) -- node[lbl,pos=0.35]{aspartato} (urea);
+\draw[fl] (aa) -- node[lbl]{piruvato} (pyr);
+\draw[fl] (aa.north) to[bend right=25] node[lbl]{acetoacetato} (ceto.north);
+\draw[fl,<->] (lanz) -- node[lbl]{malato, Asp} (glu);
+\draw[fl,dashed] (ox.south east) to[bend right=20] node[lbl]{ATP} (urea.south);
+\end{tikzpicture}}
+\caption{Mapa simplificado de las conexiones entre rutas en el hepatocito. Rectángulos: rutas;
+elipses: metabolitos nudo. La flecha discontinua es el ATP que la fosforilación oxidativa
+aporta al ciclo de la urea (y, del mismo modo, a la gluconeogénesis y a la lipogénesis).}\label{fig:mapa}
+\end{figure}
+
+\input{generado/conexiones.tex}
+
+\section{Los dos programas del hepatocito}
+\subsection{Estado alimentado (insulina alta, glucagón bajo)}
+\begin{enumerate}
+\item La glucosa portal entra por GLUT2; la glucoquinasa, liberada de la GKRP, la fosforila.
+\item La G6P se almacena como \textbf{glucógeno} (glucógeno sintasa activa, fosforilasa inactiva)
+y alimenta la \textbf{vía de las pentosas} (NADPH).
+\item La fructosa-2,6-bisfosfato sube: la \textbf{glucólisis} se activa y la gluconeogénesis se
+apaga. La PK-L está desfosforilada y activa.
+\item La PDH está activa: el piruvato da acetil-CoA, que sale como citrato al citosol.
+\item La ACC está activa; el malonil-CoA bloquea la CPT1 (no hay β-oxidación) y la FAS sintetiza
+palmitato con NADPH de las pentosas y de la enzima málica.
+\item Los ácidos grasos se esterifican con glicerol-3-P (de la DHAP) y salen en \textbf{VLDL}
+hacia el tejido adiposo.
+\item Los aminoácidos sobrantes se desaminan y su nitrógeno va a la urea; el exceso de colesterol
+reprime la HMG-CoA reductasa.
+\end{enumerate}
+Simulado (2 h): el hígado \emph{capta} glucosa (−0,36 µmol/g/min), el glucógeno sube a 263 mM,
+el lactato se exporta ligeramente, la cetogénesis cae a 0,02 y el ATP/ADP sube a 10.
+
+\subsection{Ayuno (glucagón alto, insulina baja)}
+\begin{enumerate}
+\item \textbf{0–24 h:} el glucagón activa la glucogenólisis. La G6Pasa libera glucosa a la
+sangre.
+\item La fructosa-2,6-bisfosfato cae: \textbf{gluconeogénesis} desde lactato (Cori), alanina
+(glucosa–alanina), glicerol y aminoácidos. La PK-L fosforilada no recicla el PEP.
+\item La lipólisis del tejido adiposo envía ácidos grasos: la ACC está inactiva, no hay
+malonil-CoA y la CPT1 deja entrar los ácidos grasos en la mitocondria. La
+\textbf{β-oxidación} produce el ATP de la gluconeogénesis y el acetil-CoA que activa la PC e
+inhibe la PDH.
+\item El oxalacetato se va a la gluconeogénesis: el acetil-CoA sobrante se convierte en
+\textbf{cuerpos cetónicos}.
+\item La proteólisis muscular aporta aminoácidos; su nitrógeno se excreta como urea.
+\item \textbf{>2 días:} el glucógeno se agota (≈ 0 en la simulación de 48 h); la glucosa sale solo
+de la gluconeogénesis y las cetonas se duplican (0,36), lo que reduce la necesidad de glucosa del
+cerebro y ahorra proteína muscular.
+\end{enumerate}
+
+\section{Ciclos entre órganos}
+\begin{description}
+\item[Ciclo de Cori.] Músculo en ejercicio/eritrocito: glucosa → lactato (glucólisis anaerobia,
+LDH) → sangre → hígado: lactato → glucosa (gluconeogénesis, 6 ATP) → sangre → músculo. El hígado
+paga con ATP de la β-oxidación la energía que el músculo necesita deprisa. En el ejercicio
+simulado la captación de lactato se duplica (0,46) y la liberación de glucosa sube a 0,67.
+\item[Ciclo glucosa–alanina.] El músculo transamina el piruvato a alanina (con el nitrógeno de
+la degradación de sus aminoácidos), la alanina viaja al hígado, la ALT la devuelve a piruvato
+(→ glucosa) y su nitrógeno va a la urea. Transporta a la vez esqueleto carbonado y nitrógeno no
+tóxico.
+\item[Glutamina.] Los tejidos periféricos fijan el NH₄⁺ como glutamina (glutamina sintetasa) y
+el hígado periportal lo libera (glutaminasa) para la urea. Los hepatocitos perivenosos hacen lo
+contrario, y así ningún amonio escapa a la circulación general.
+\item[Cuerpos cetónicos.] El hígado los produce pero no los usa; el cerebro, el corazón y el
+músculo los oxidan (tioforasa) en el ayuno.
+\end{description}
+
+\section{Resultados de la simulación en todos los escenarios}\label{sec:escenarios}
+Las $V_{\max}$ del modelo se calibraron \emph{solo} en el estado postabsortivo. Todos los demás
+estados de la tabla \ref{tab:escenarios} emergen de la regulación implementada (alostérica,
+covalente y transcripcional), sin ajustes adicionales. Los valores salen directamente del motor
+(\texttt{scripts/informe/resultados.py}).
+
+\input{generado/escenarios.tex}
+
+\noindent Lectura bioquímica de cada fila:
+\begin{itemize}
+\item \textbf{Hipoxia:} sin O₂ se para la cadena respiratoria; ΔΨ cae a ≈ 100 mV y ATP/ADP a
+0,6. El NADH se acumula, la LDH convierte el piruvato en lactato y el hígado pasa de captar a
+\emph{exportar} lactato; la cetogénesis y la urea caen por falta de NAD⁺ y de ATP.
+\item \textbf{Desacoplante (DNP):} los protones vuelven sin hacer ATP; ΔΨ baja (122 mV), ATP/ADP
+cae a 2,3 y el consumo de O₂ aumenta.
+\item \textbf{Fructosa:} la vía de la fructoquinasa, que no pasa por la PFK-1, inunda de triosas
+la glucólisis: el hígado exporta lactato (−1,01) y capta glucosa.
+\item \textbf{Intolerancia hereditaria a la fructosa:} la aldolasa B defectuosa atrapa el
+fosfato como fructosa-1-P: ATP/ADP cae a 1,5 y se bloquea la glucogenólisis (la glucosa
+neta se invierte a −0,19): hipoglucemia.
+\item \textbf{von Gierke (glucosa-6-fosfatasa):} la liberación de glucosa es ≈ 0 aunque haya
+glucógeno: hipoglucemia de ayuno con glucógeno almacenado y lactato no captado.
+\item \textbf{Hers (glucógeno fosforilasa):} el glucógeno se queda alto (256 mM) y la glucosa se
+mantiene por gluconeogénesis.
+\item \textbf{Déficit de OTC:} el amonio mitocondrial sube 8 veces (0,43 mM) y la urea cae a la
+mitad.
+\item \textbf{MCAD:} sin β-oxidación completa no hay acetil-CoA para cetonas (0,03) ni ATP
+suficiente (ATP/ADP 1,7; ΔΨ 113 mV): hipoglucemia hipocetósica.
+\item \textbf{Fenilcetonuria} y \textbf{jarabe de arce:} el aminoácido sin degradar se acumula
+en el citosol (fenilalanina 1,24 mM; leucina 1,17 mM), unas veinte veces su valor normal.
+\item \textbf{Etanol:} NADH alto → la captación de lactato se invierte, la gluconeogénesis cae y
+suben las cetonas.
+\item \textbf{Diabetes tipo 1:} sin insulina, glucagón dominante: gluconeogénesis y catabolismo
+de aminoácidos (0,17) aumentados, ATP/ADP bajo.
+\end{itemize}
+
+\section{Limitaciones del modelo}
+\begin{itemize}
+\item Se modela un único hepatocito «promedio». No se distinguen la zona periportal
+(gluconeogénica, ureagénica) y la perivenosa (glucolítica, glutamina sintetasa).
+\item Las secuencias largas (β-oxidación, FAS, colesterol, degradación de la tirosina y de la
+leucina) son una sola reacción cinética en el motor. El simulador y este informe muestran todos
+sus pasos, pero sus intermediarios no tienen concentración propia.
+\item El palmitato representa a todos los ácidos grasos y seis aminoácidos representan a los
+veinte. No se modelan los aminoácidos que entran por succinil-CoA (valina, isoleucina,
+metionina, treonina) ni el metabolismo del hemo, la bilirrubina, los ácidos biliares, el
+glutatión o la gluconeogénesis desde propionato.
+\item En la diabetes tipo 1 la cetogénesis simulada es menor que en una cetoacidosis real porque
+no se modela la lipólisis periférica masiva ni la acidosis.
+\item La síntesis de glucógeno en el estado alimentado (≈ 0,1 µmol/g/min) es menor que la medida
+in vivo (0,3–0,5): la UDP-glucosa pirofosforilasa limita.
+\item La lipogénesis necesita simular varias horas porque el programa lipogénico tiene una
+constante de tiempo de unas 6 h.
+\end{itemize}
+
+\section{Conclusión}
+Ninguna ruta del hepatocito tiene sentido sola. La glucólisis y la gluconeogénesis comparten
+siete enzimas y se excluyen por la fructosa-2,6-bisfosfato; la síntesis y la oxidación de ácidos
+grasos se excluyen por el malonil-CoA; la gluconeogénesis depende del ATP de la β-oxidación y
+del oxalacetato del ciclo de Krebs, que a su vez obliga al acetil-CoA a convertirse en cuerpos
+cetónicos; el ciclo de la urea depende del aspartato y del ATP mitocondriales y devuelve
+fumarato al ciclo de Krebs; y todas las oxidaciones convergen en una sola cadena respiratoria a
+través de NADH, ubiquinona y las lanzaderas. Las vitaminas del grupo B son las coenzimas que
+hacen posibles estos puntos de unión. El simulador permite ver estas relaciones en movimiento:
+cambiar una hormona, quitar una enzima o un cofactor, y seguir en tiempo real cómo se reorganiza
+toda la red.

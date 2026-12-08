@@ -296,7 +296,14 @@ namespace Cell.UI
             if (pathwayView.Pathway != p) SelectPathway(pathwayId);
         }
 
-        public void Present(string pathwayId, bool threeD) { SelectPathway(pathwayId); PresentPathway(pathwayId, threeD); }
+        public void ExportDiagrams(string dir, float scale) => StartCoroutine(DiagramExporter.Export(model, runner, snap, dir, scale));
+
+        public void Present(string pathwayId, bool threeD, bool fitAll = false)
+        {
+            SelectPathway(pathwayId);
+            PresentPathway(pathwayId, threeD);
+            if (fitAll && !threeD) { focusView.FitAll = true; UpdateFocusButtons(); }
+        }
 
         /// <summary>Abre la vista de presentación de una ruta desde el panel derecho (sin orgánulo).</summary>
         void PresentPathway(string pathwayId, bool threeD)

@@ -1,0 +1,53 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «Ciclo de la urea y transaminación» en el modelo (18 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:urea}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{SNAT2/SNAT4}\newline{\footnotesize SLC38A} & Alanina + Na⁺ (sangre) → alanina + Na⁺ (citosol) & Cotransporte: Na⁺ & — \\
+\midrule
+2 & \textbf{Difusión de NH₃} & NH₄⁺ (sangre) ⇌ NH₃ + H⁺ → NH₄⁺ (matriz) & — & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape El NH₃ atraviesa las membranas; en la matriz lo toma la carbamoil fosfato sintetasa I.} \\
+\midrule
+3 & \textbf{UT-A / difusión} & Urea (citosol) → urea (sangre) → riñón & — & +0,0 \\
+\midrule
+4 & \textbf{Citrina (glutamato/aspartato, AGC2)}\newline{\footnotesize SLC25A13} & Aspartato (matriz) + glutamato + H⁺ (citosol) → aspartato (citosol) + glutamato + H⁺ (matriz) & Cotransporte: H⁺ & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Electrogénico: el ΔΨ hace irreversible la lanzadera malato-aspartato. Su deficiencia causa la citrulinemia de tipo II.} \\
+\midrule
+5 & \textbf{Transportador de glutamato (GC1)}\newline{\footnotesize SLC25A22} & Glutamato + H⁺ (citosol) → glutamato + H⁺ (matriz) & Cotransporte: H⁺ & +0,0 \\
+\midrule
+6 & \textbf{Malato deshidrogenasa citosólica}\newline{\footnotesize EC 1.1.1.37 · MDH1} & Oxalacetato + NADH + H⁺ ⇌ L-malato + NAD⁺ & \textbf{Vit.:} B3 (niacina) → NAD⁺ & +29,7 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape En la lanzadera acepta el NADH de la glucólisis; en la gluconeogénesis desde piruvato funciona al revés y exporta poder reductor.} \\
+\midrule
+7 & \textbf{Aspartato aminotransferasa citosólica (AST)}\newline{\footnotesize EC 2.6.1.1 · GOT1} & Aspartato + α-cetoglutarato ⇌ oxalacetato + glutamato & \textbf{Cof.:} piridoxal fosfato \newline \textbf{Vit.:} B6 (piridoxina) → PLP & +4,8 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Mecanismo de ping-pong con PLP/PMP.} \\
+\midrule
+8 & \textbf{Alanina aminotransferasa (ALT)}\newline{\footnotesize EC 2.6.1.2 · GPT} & Alanina + α-cetoglutarato ⇌ piruvato + glutamato & \textbf{Cof.:} piridoxal fosfato \newline \textbf{Vit.:} B6 (piridoxina) → PLP & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Ciclo glucosa-alanina: el músculo exporta nitrógeno como alanina y el hígado la convierte en glucosa y urea.} \\
+\midrule
+9 & \textbf{SNAT3 + transportador mitocondrial}\newline{\footnotesize SLC38A3} & Glutamina (sangre) → glutamina (matriz) & Cotransporte: Na⁺ & — \\
+\midrule
+10 & \textbf{Glutaminasa hepática}\newline{\footnotesize EC 3.5.1.2 · GLS2} & Glutamina + H₂O → glutamato + NH₄⁺ & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Libera el NH₄⁺ directamente en la matriz, donde está la CPS I.} \\
+\midrule
+11 & \textbf{Glutamato deshidrogenasa}\newline{\footnotesize EC 1.4.1.3 · GLUD1} & L-Glutamato + NAD(P)⁺ + H₂O ⇌ α-cetoglutarato + NH₄⁺ + NAD(P)H + H⁺ & \textbf{Vit.:} B3 (niacina) → NAD⁺ & +29,0* \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Desaminación oxidativa: la transdesaminación (transaminasa + GDH) libera el nitrógeno de casi todos los aminoácidos. ADP la activa; GTP la inhibe.} \\
+\midrule
+12 & \textbf{Carbamoil fosfato sintetasa I}\newline{\footnotesize EC 6.3.4.16 · CPS1} & NH₄⁺ + HCO₃⁻ + 2 ATP → carbamoil fosfato + 2 ADP + Pᵢ & \textbf{Cof.:} N-acetilglutamato (activador obligado), Mg²⁺ & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Paso limitante del ciclo de la urea. La N-acetilglutamato sintasa (acetil-CoA + glutamato) responde a la arginina.} \\
+\midrule
+13 & \textbf{Ornitina transcarbamilasa}\newline{\footnotesize EC 2.1.3.3 · OTC} & Carbamoil fosfato + ornitina → citrulina + Pᵢ & — & — \\
+\midrule
+14 & \textbf{Antiportador ornitina/citrulina (ORNT1)}\newline{\footnotesize SLC25A15} & Ornitina (citosol) + citrulina (matriz) ⇌ ornitina (matriz) + citrulina (citosol) & — & +0,0 \\
+\midrule
+15 & \textbf{Argininosuccinato sintetasa}\newline{\footnotesize EC 6.3.4.5 · ASS1} & Citrulina + aspartato + ATP → argininosuccinato + AMP + PPᵢ;  PPᵢ + H₂O → 2 Pᵢ & \textbf{Cof.:} Mg²⁺ & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Vía un intermediario citrulil-AMP; entra el segundo nitrógeno (del aspartato).} \\
+\midrule
+16 & \textbf{Argininosuccinato liasa}\newline{\footnotesize EC 4.3.2.1 · ASL} & Argininosuccinato ⇌ arginina + fumarato & — & — \\
+\midrule
+17 & \textbf{Arginasa 1}\newline{\footnotesize EC 3.5.3.1 · ARG1} & Arginina + H₂O → urea + ornitina & \textbf{Cof.:} Mn²⁺ (binuclear) & — \\
+\midrule
+18 & \textbf{Fumarasa citosólica}\newline{\footnotesize EC 4.2.1.2 · FH} & Fumarato + H₂O ⇌ L-malato & — & −3,8 \\
+\midrule
+\end{longtable}}

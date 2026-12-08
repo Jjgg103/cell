@@ -1,0 +1,74 @@
+% Generado por scripts/informe/generar_tablas.py: no editar a mano.
+{\small
+\begin{longtable}{@{}L{0.025\linewidth}L{0.24\linewidth}L{0.34\linewidth}L{0.22\linewidth}L{0.05\linewidth}@{}}
+\caption{Reacciones de «Catabolismo de proteínas y aminoácidos» en el modelo (23 reacciones). Las letras son los pasos enzimáticos que el motor agrupa en una sola reacción cinética. ΔG°' en kJ/mol (* estimado).}\label{tab:catabolismo_aa}\\
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endfirsthead
+\toprule \# & Enzima o transportador & Reacción & Cofactores, vitaminas, H⁺ & ΔG°' \\ \midrule \endhead
+\bottomrule \endlastfoot
+1 & \textbf{SNAT2/SNAT4}\newline{\footnotesize SLC38A} & Alanina + Na⁺ (sangre) → alanina + Na⁺ (citosol) & Cotransporte: Na⁺ & — \\
+\midrule
+2 & \textbf{Citrina (glutamato/aspartato, AGC2)}\newline{\footnotesize SLC25A13} & Aspartato (matriz) + glutamato + H⁺ (citosol) → aspartato (citosol) + glutamato + H⁺ (matriz) & Cotransporte: H⁺ & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Electrogénico: el ΔΨ hace irreversible la lanzadera malato-aspartato. Su deficiencia causa la citrulinemia de tipo II.} \\
+\midrule
+3 & \textbf{Transportador de glutamato (GC1)}\newline{\footnotesize SLC25A22} & Glutamato + H⁺ (citosol) → glutamato + H⁺ (matriz) & Cotransporte: H⁺ & +0,0 \\
+\midrule
+4 & \textbf{Aspartato aminotransferasa citosólica (AST)}\newline{\footnotesize EC 2.6.1.1 · GOT1} & Aspartato + α-cetoglutarato ⇌ oxalacetato + glutamato & \textbf{Cof.:} piridoxal fosfato \newline \textbf{Vit.:} B6 (piridoxina) → PLP & +4,8 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Mecanismo de ping-pong con PLP/PMP.} \\
+\midrule
+5 & \textbf{Aspartato aminotransferasa mitocondrial (AST)}\newline{\footnotesize EC 2.6.1.1 · GOT2} & Oxalacetato + glutamato ⇌ aspartato + α-cetoglutarato & \textbf{Cof.:} piridoxal fosfato \newline \textbf{Vit.:} B6 (piridoxina) → PLP & +4,8 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape El motor la escribe en sentido aspartato → oxalacetato; en la lanzadera forma aspartato, que sale por la citrina.} \\
+\midrule
+6 & \textbf{Alanina aminotransferasa (ALT)}\newline{\footnotesize EC 2.6.1.2 · GPT} & Alanina + α-cetoglutarato ⇌ piruvato + glutamato & \textbf{Cof.:} piridoxal fosfato \newline \textbf{Vit.:} B6 (piridoxina) → PLP & +0,0 \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Ciclo glucosa-alanina: el músculo exporta nitrógeno como alanina y el hígado la convierte en glucosa y urea.} \\
+\midrule
+7 & \textbf{HMG-CoA liasa}\newline{\footnotesize EC 4.1.3.4 · HMGCL} & HMG-CoA → acetoacetato + acetil-CoA & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape El acetoacetato se descarboxila espontáneamente en parte a acetona + CO₂.} \\
+\midrule
+8 & \textbf{Glutaminasa hepática}\newline{\footnotesize EC 3.5.1.2 · GLS2} & Glutamina + H₂O → glutamato + NH₄⁺ & — & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Libera el NH₄⁺ directamente en la matriz, donde está la CPS I.} \\
+\midrule
+9 & \textbf{Glutamato deshidrogenasa}\newline{\footnotesize EC 1.4.1.3 · GLUD1} & L-Glutamato + NAD(P)⁺ + H₂O ⇌ α-cetoglutarato + NH₄⁺ + NAD(P)H + H⁺ & \textbf{Vit.:} B3 (niacina) → NAD⁺ & +29,0* \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Desaminación oxidativa: la transdesaminación (transaminasa + GDH) libera el nitrógeno de casi todos los aminoácidos. ADP la activa; GTP la inhibe.} \\
+\midrule
+10 & \textbf{Proteasoma 26S y autofagia lisosómica}\newline{\footnotesize PSMA1} & Proteína + (n−1) H₂O → n aminoácidos (proteasoma: + ATP para ubiquitinar y desplegar) & — & — \\
+& \quad a) Proteasoma / catepsinas lisosómicas & {\small Proteína → aminoácidos libres (mezcla representativa)} &  & \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Las proteínas marcadas con poliubiquitina se degradan en el proteasoma; los orgánulos y proteínas de vida larga, en los lisosomas (catepsinas) por autofagia, que aumenta en el ayuno (glucagón) y la inhibe la insulina (mTORC1).} \\
+\midrule
+11 & \textbf{ASCT1/SNAT2}\newline{\footnotesize SLC1A4} & Serina + Na⁺ (sangre) ⇌ serina + Na⁺ (citosol) & Cotransporte: Na⁺ & — \\
+\midrule
+12 & \textbf{LAT1 (sistema L)}\newline{\footnotesize SLC7A5} & Fenilalanina (sangre) ⇌ fenilalanina (citosol) & — & — \\
+\midrule
+13 & \textbf{LAT1 (sistema L)}\newline{\footnotesize SLC7A5} & Leucina (sangre) ⇌ leucina (citosol) & — & — \\
+\midrule
+14 & \textbf{Serina deshidratasa}\newline{\footnotesize EC 4.3.1.17 · SDS} & Serina → piruvato + NH₄⁺ (vía aminoacrilato; desaminación no oxidativa) & \textbf{Cof.:} piridoxal fosfato \newline \textbf{Vit.:} B6 (piridoxina) → PLP & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Serina → aminoacrilato (deshidratación) → iminopiruvato → piruvato + NH₄⁺ (hidrólisis). Aminoácido glucogénico.} \\
+\midrule
+15 & \textbf{Fenilalanina hidroxilasa}\newline{\footnotesize EC 1.14.16.1 · PAH} & Fenilalanina + tetrahidrobiopterina + O₂ → tirosina + dihidrobiopterina + H₂O & \textbf{Cof.:} tetrahidrobiopterina (BH₄), Fe²⁺ & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Oxidasa de función mixta: un átomo de O₂ va a la tirosina y otro al agua. Su deficiencia causa la fenilcetonuria (PKU); la deficiencia de la síntesis o regeneración de BH₄, una hiperfenilalaninemia «maligna».} \\
+\midrule
+16 & \textbf{Dihidrobiopterina reductasa}\newline{\footnotesize EC 1.5.1.34 · QDPR} & Dihidrobiopterina + NADH + H⁺ → tetrahidrobiopterina + NAD⁺ & \textbf{Vit.:} B3 (niacina) → NAD⁺ & — \\
+\midrule
+17 & \textbf{Tirosina aminotransferasa}\newline{\footnotesize EC 2.6.1.5 · TAT} & Tirosina + α-cetoglutarato ⇌ p-hidroxifenilpiruvato + glutamato & \textbf{Cof.:} piridoxal fosfato \newline \textbf{Vit.:} B6 (piridoxina) → PLP & +0,0* \\
+\midrule
+18 & \textbf{p-Hidroxifenilpiruvato → fumarato + acetoacetato}\newline{\footnotesize EC 1.13.11.27 · HPD} & p-Hidroxifenilpiruvato + 2 O₂ + H₂O → fumarato + acetoacetato + CO₂ & \textbf{Cof.:} Fe²⁺, ascorbato, glutatión \newline \textbf{Vit.:} C (ascorbato) & — \\
+& \quad a) p-Hidroxifenilpiruvato dioxigenasa\newline\quad{\footnotesize EC 1.13.11.27} & {\small p-Hidroxifenilpiruvato + O₂ → homogentisato + CO₂} & {\small Vit.: C} & \\
+& \quad b) Homogentisato 1,2-dioxigenasa\newline\quad{\footnotesize EC 1.13.11.5} & {\small Homogentisato + O₂ → 4-maleilacetoacetato (su deficiencia: alcaptonuria)} &  & \\
+& \quad c) Maleilacetoacetato isomerasa\newline\quad{\footnotesize EC 5.2.1.2} & {\small 4-Maleilacetoacetato → 4-fumarilacetoacetato (isomerización cis → trans)} &  & \\
+& \quad d) Fumarilacetoacetasa\newline\quad{\footnotesize EC 3.7.1.2} & {\small 4-Fumarilacetoacetato + H₂O → fumarato + acetoacetato (su deficiencia: tirosinemia de tipo I)} &  & \\
+\midrule
+19 & \textbf{MCT1}\newline{\footnotesize SLC16A1} & Acetoacetato⁻ + H⁺ (citosol) → acetoacetato⁻ + H⁺ (sangre) & Cotransporte: H⁺ & — \\
+\midrule
+20 & \textbf{Transportador mitocondrial de BCAA}\newline{\footnotesize SLC25A44} & Leucina (citosol) ⇌ leucina (matriz) & — & — \\
+\midrule
+21 & \textbf{Aminotransferasa de aminoácidos ramificados (BCAT)}\newline{\footnotesize EC 2.6.1.42 · BCAT2} & Leucina + α-cetoglutarato ⇌ α-cetoisocaproato + glutamato & \textbf{Cof.:} piridoxal fosfato \newline \textbf{Vit.:} B6 (piridoxina) → PLP & +0,0* \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Baja en el hepatocito: el músculo transamina la mayor parte de los aminoácidos ramificados.} \\
+\midrule
+22 & \textbf{α-Cetoácido deshidrogenasa de cadena ramificada (BCKDH)}\newline{\footnotesize EC 1.2.4.4 · BCKDHA} & α-Cetoisocaproato + CoA-SH + NAD⁺ → isovaleril-CoA + CO₂ + NADH + H⁺ & \textbf{Cof.:} TPP (E1), lipoato (E2), CoA, FAD (E3), NAD⁺ \newline \textbf{Vit.:} B1 (tiamina) → TPP, B5 (pantotenato) → CoA, B2 (riboflavina) → FAD, B3 (niacina) → NAD⁺, ácido lipoico & — \\
+& \multicolumn{4}{p{0.86\linewidth}}{\footnotesize\itshape Complejo homólogo de la PDH y la α-KGDH (comparte E3). Su deficiencia es la enfermedad de la orina con olor a jarabe de arce.} \\
+\midrule
+23 & \textbf{IVD, MCC y metilglutaconil-CoA hidratasa}\newline{\footnotesize EC 6.4.1.4 · MCCC1} & Isovaleril-CoA + FAD + HCO₃⁻ + ATP + H₂O → HMG-CoA + FADH₂ + ADP + Pᵢ & \textbf{Cof.:} FAD, biotina \newline \textbf{Vit.:} B2 (riboflavina) → FAD, B7 (biotina) & — \\
+& \quad a) Isovaleril-CoA deshidrogenasa (IVD)\newline\quad{\footnotesize EC 1.3.8.4} & {\small Isovaleril-CoA + E-FAD → β-metilcrotonil-CoA + E-FADH₂} & {\small Vit.: B2} & \\
+& \quad b) β-Metilcrotonil-CoA carboxilasa (MCC)\newline\quad{\footnotesize EC 6.4.1.4} & {\small β-Metilcrotonil-CoA + HCO₃⁻ + ATP → β-metilglutaconil-CoA + ADP + Pᵢ} & {\small Vit.: B7 (biotina)} & \\
+& \quad c) Metilglutaconil-CoA hidratasa\newline\quad{\footnotesize EC 4.2.1.18} & {\small β-Metilglutaconil-CoA + H₂O → β-hidroxi-β-metilglutaril-CoA (HMG-CoA)} &  & \\
+\midrule
+\end{longtable}}
