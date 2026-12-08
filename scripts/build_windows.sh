@@ -28,4 +28,7 @@ if [[ "${1:-}" == "--player" ]]; then
     -executeMethod Cell.EditorTools.CellProjectSetup.BatchSetup -cellBuildWindows \
     -logFile "$ROOT/unity/Build/unity_windows.log"
   grep -E "Compilación|error CS" "$ROOT/unity/Build/unity_windows.log" || true
+  # paquete para copiar a Windows
+  (cd "$ROOT/unity/Build" && rm -f Hepatocito-Windows.zip && zip -qr Hepatocito-Windows.zip Windows -x "*_BurstDebugInformation_DoNotShip*" \
+    && echo "== paquete: unity/Build/Hepatocito-Windows.zip ($(du -h Hepatocito-Windows.zip | cut -f1))")
 fi
