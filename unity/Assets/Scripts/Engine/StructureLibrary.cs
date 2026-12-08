@@ -28,7 +28,12 @@ namespace Cell.Engine
         public static string Key(string speciesId)
         {
             Load();
-            return speciesId != null && speciesKey.TryGetValue(speciesId, out var k) ? k : null;
+            if (speciesId == null) return null;
+            string id = Didactic.BaseId(speciesId);
+            if (speciesKey.TryGetValue(id, out var k)) return k;
+            // intermediarios de la capa didáctica (x:…): su clave de estructura
+            Didactic.Load();
+            return Didactic.Species.TryGetValue(id, out var ds) ? ds.Structure : null;
         }
 
         /// <summary>Imagen de la estructura (trazos claros, fondo transparente) o null.</summary>

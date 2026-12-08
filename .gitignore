@@ -10,6 +10,8 @@ unity/Assets/Plugins/x86_64/libcellengine.so
 unity/Assets/Plugins/x86_64/cellengine.dll
 unity/Assets/StreamingAssets/hepatocyte.json
 unity/Assets/StreamingAssets/hepatocyte.json.meta
+unity/Assets/StreamingAssets/biochem.json
+unity/Assets/StreamingAssets/biochem.json.meta
 
 # Unity
 unity/[Ll]ibrary/

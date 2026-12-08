@@ -1,13 +1,17 @@
-// Diagrama interactivo de una ruta metabólica (UI Toolkit + Painter2D).
-//  · Nodos: metabolitos en las posiciones "layout" de la ruta, con su concentración.
-//  · Flechas: reacciones. Grosor ~ log|flujo|; sentido = sentido neto del flujo;
-//    color = ΔG (azul cerca del equilibrio, naranja-rojo muy exergónica: pasos de control);
-//    puntos que avanzan a lo largo de la flecha con velocidad ∝ log|flujo|.
-//  · Etiqueta de enzima clicable → detalles de la reacción (ReactionSelected).
-//  · Con estructuras: cada nodo es una tarjeta con la estructura química del metabolito
-//    (StructureLibrary, dibujada con RDKit) y el diagrama crece para que no se solapen.
+// Diagrama 2D interactivo de una ruta metabólica (UI Toolkit + Painter2D).
+//  · Fondo: compartimentos en franjas horizontales (sangre arriba, citosol, espacio intermembrana,
+//    membrana interna, matriz abajo) y membranas dibujadas como bicapas.
+//  · Nodos: tarjetas con la estructura química, el nombre y la concentración en vivo. Los
+//    intermediarios agrupados por el motor (sin concentración propia) llevan otro borde. «↔ n»
+//    indica en cuántas otras rutas aparece el metabolito (conexiones entre rutas).
+//  · Aristas: una por reacción o por paso enzimático. Grosor ∝ log|flujo|, color = ΔG, puntos que
+//    avanzan en el sentido del flujo neto. Junto a cada una: la enzima (con sus vitaminas) y los
+//    cosustratos → coproductos (ATP → ADP, NAD⁺ → NADH, CO₂…). Las proteínas de membrana se dibujan
+//    sobre la membrana y las bombas de protones con una flecha «n H⁺».
+//  · Escala: se ajusta al ancho; los botones o Ctrl + rueda acercan y arrastrar desplaza.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Cell.Engine;
 using Cell.Simulation;
 using UnityEngine;
@@ -17,304 +21,422 @@ namespace Cell.UI
 {
     public sealed class PathwayView : VisualElement
     {
-        public event Action<ReactionInfo> ReactionSelected;
-        public event Action<SpeciesInfo> SpeciesSelected;
+        public event Action<ReactionInfo, int> ReactionSelected;
+        public event Action<GraphNode> NodeSelected;
+
+        // geometría a escala 1 (luego se escala todo el lienzo)
+        const float NodeW = 156, NodeH = 136, UX = 250, UY = 205, PadX = 120, PadY = 70;
 
         ModelInfo model;
-        PathwayInfo pathway;
+        PathwayGraph graph;
         Snapshot snap;
-        readonly Dictionary<string, Label> nodeLabels = new Dictionary<string, Label>();
-        readonly Dictionary<string, Label> nodeValues = new Dictionary<string, Label>();
-        readonly Dictionary<string, VisualElement> nodes = new Dictionary<string, VisualElement>();
-        readonly List<(ReactionInfo r, List<string> subs, List<string> prods, Label label)> edges = new List<(ReactionInfo, List<string>, List<string>, Label)>();
-        readonly VisualElement layer;
-        Rect layoutBounds;
-        readonly List<Vector2> pts = new List<Vector2>();
-        float scaleX = 1, scaleY = 1, offX, offY, lastWidth = -1;
-        readonly bool structures;
-        readonly float nodeW, nodeH, padX, padY;
+        readonly VisualElement canvas;
+        readonly Dictionary<GraphNode, VisualElement> nodeEls = new Dictionary<GraphNode, VisualElement>();
+        readonly Dictionary<GraphNode, Label> nodeValues = new Dictionary<GraphNode, Label>();
+        readonly List<(GraphEdge e, VisualElement label, Label side, Label protons)> edgeEls = new List<(GraphEdge, VisualElement, Label, Label)>();
+        readonly List<(VisualElement el, BandInfo band)> bandLabels = new List<(VisualElement, BandInfo)>();
+        readonly List<Label> loopLabels = new List<Label>();
+        float minX, minY, contentW, contentH;
+        float scale = 1, zoom = 1, panX;
         float phase;
+        readonly float minFit;
         string selectedReaction;
+        int selectedStep = -1;
+        bool dragging;
+        Vector2 dragStart;
+        float dragPan0;
 
-        /// <param name="withStructures">Tarjetas con estructura química en lugar de píldoras con el nombre.</param>
-        /// <param name="large">Tarjetas grandes (vista de enfoque sobre la célula).</param>
-        public PathwayView(bool withStructures = true, bool large = false)
+        /// <param name="large">Vista de presentación (ancho mayor: admite más escala).</param>
+        public PathwayView(bool large = false)
         {
-            structures = withStructures;
-            nodeW = !structures ? 116 : large ? 156 : 118;
-            nodeH = !structures ? 34 : large ? 136 : 106;
-            padX = nodeW * 0.5f + 12;
-            padY = nodeH * 0.5f + 10;
+            minFit = large ? 0.42f : 0.5f;
             AddToClassList("pathway-view");
-            if (structures) AddToClassList("pathway-view-structures");
             if (large) AddToClassList("pathway-view-large");
-            style.flexGrow = 1;
-            layer = new VisualElement { pickingMode = PickingMode.Ignore };
-            layer.style.position = Position.Absolute;
-            layer.style.left = 0; layer.style.top = 0; layer.style.right = 0; layer.style.bottom = 0;
-            Add(layer);
-            generateVisualContent += Draw;
-            RegisterCallback<GeometryChangedEvent>(_ => PlaceElements());
+            style.overflow = Overflow.Hidden;
+            canvas = new VisualElement { pickingMode = PickingMode.Position };
+            canvas.AddToClassList("pw-canvas");
+            canvas.style.position = Position.Absolute;
+            canvas.style.left = 0; canvas.style.top = 0;
+            canvas.style.transformOrigin = new TransformOrigin(0, 0);
+            canvas.generateVisualContent += Draw;
+            Add(canvas);
+            RegisterCallback<GeometryChangedEvent>(_ => Rescale());
+            RegisterCallback<WheelEvent>(OnWheel, TrickleDown.TrickleDown);
+            canvas.RegisterCallback<PointerDownEvent>(OnPointerDown);
+            canvas.RegisterCallback<PointerMoveEvent>(OnPointerMove);
+            canvas.RegisterCallback<PointerUpEvent>(OnPointerUp);
         }
 
-        public PathwayInfo Pathway => pathway;
+        public PathwayInfo Pathway => graph?.Pathway;
+        public PathwayGraph Graph => graph;
+        public float Zoom => zoom;
 
+        // ------------------------------------------------------------------ construcción
         public void SetPathway(ModelInfo m, PathwayInfo p)
         {
             model = m;
-            pathway = p;
-            layer.Clear();
-            nodes.Clear(); nodeLabels.Clear(); nodeValues.Clear(); edges.Clear();
-            selectedReaction = null;
-            if (p == null) return;
+            canvas.Clear();
+            nodeEls.Clear(); nodeValues.Clear(); edgeEls.Clear(); bandLabels.Clear(); loopLabels.Clear();
+            selectedReaction = null; selectedStep = -1; panX = 0;
+            if (p == null) { graph = null; return; }
+            graph = PathwayGraph.Build(m, p);
 
-            float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
-            foreach (var kv in p.Layout)
+            var b = graph.Bounds;
+            minX = b.xMin; minY = b.yMin;
+            contentW = (b.width) * UX + 2 * PadX + NodeW;
+            contentH = (b.height) * UY + 2 * PadY + NodeH;
+            canvas.style.width = contentW;
+            canvas.style.height = contentH;
+
+            foreach (var band in graph.Bands)
             {
-                minX = Mathf.Min(minX, kv.Value.x); maxX = Mathf.Max(maxX, kv.Value.x);
-                minY = Mathf.Min(minY, kv.Value.y); maxY = Mathf.Max(maxY, kv.Value.y);
+                var l = new Label(band.Name.ToUpperInvariant()) { pickingMode = PickingMode.Ignore };
+                l.AddToClassList("pw-band-label");
+                l.AddToClassList("pw-band-" + band.Id);
+                canvas.Add(l);
+                bandLabels.Add((l, band));
             }
-            layoutBounds = Rect.MinMaxRect(minX, minY, Mathf.Max(maxX, minX + 1e-3f), Mathf.Max(maxY, minY + 1e-3f));
-            pts.Clear();
-            pts.AddRange(p.Layout.Values);
-            lastWidth = -1;
 
-            foreach (var kv in p.Layout)
+            foreach (var n in graph.Nodes.Values) canvas.Add(MakeNode(n));
+
+            foreach (var e in graph.Edges)
             {
-                int si = m.SpeciesIndex(kv.Key);
-                if (si < 0) continue;
-                var sp = m.Species[si];
-                var node = new VisualElement();
-                node.AddToClassList("pw-node");
-                node.AddToClassList("pw-comp-" + sp.Compartment);
-                node.style.width = nodeW;
-                node.style.height = nodeH;
-                string formula = StructureLibrary.Formula(sp.Id);
-                node.tooltip = $"{sp.Name}\n{(formula != "" ? formula : sp.Formula)}\nCompartimento: {CompName(sp.Compartment)}";
-                var tex = structures ? StructureLibrary.Get(sp.Id) : null;
-                if (structures)
+                var lab = MakeEnzymeLabel(e);
+                canvas.Add(lab);
+                Label side = null, prot = null;
+                string st = e.SideText();
+                if (st.Length > 0)
                 {
-                    node.AddToClassList("pw-card");
-                    var img = new Image { image = tex, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
-                    img.AddToClassList("pw-structure");
-                    if (tex == null)
-                    {
-                        // especie sin estructura (ΔΨ, señales, glucógeno como reserva…): símbolo grande
-                        var sym = new Label(string.IsNullOrEmpty(sp.Formula) ? "•" : sp.Formula) { pickingMode = PickingMode.Ignore };
-                        sym.AddToClassList("pw-symbol");
-                        img.Add(sym);
-                    }
-                    node.Add(img);
+                    side = new Label(Format.Ui(st)) { pickingMode = PickingMode.Ignore };
+                    side.AddToClassList("pw-side");
+                    canvas.Add(side);
                 }
-                var name = new Label(ShortName(sp)) { pickingMode = PickingMode.Ignore };
-                name.AddToClassList("pw-node-name");
-                var val = new Label("") { pickingMode = PickingMode.Ignore };
-                val.AddToClassList("pw-node-value");
-                node.Add(name); node.Add(val);
-                node.RegisterCallback<ClickEvent>(_ => SpeciesSelected?.Invoke(sp));
-                layer.Add(node);
-                nodes[kv.Key] = node; nodeLabels[kv.Key] = name; nodeValues[kv.Key] = val;
+                if (e.Protons != 0)
+                {
+                    prot = new Label($"{Math.Abs(e.Protons)} H⁺") { pickingMode = PickingMode.Ignore };
+                    prot.AddToClassList("pw-protons");
+                    canvas.Add(prot);
+                }
+                edgeEls.Add((e, lab, side, prot));
             }
 
-            foreach (var rid in p.Reactions)
+            foreach (var lp in graph.Loops)
             {
-                int ri = m.ReactionIndex(rid);
-                if (ri < 0) continue;
-                var r = m.Reactions[ri];
-                var subs = new List<string>(); var prods = new List<string>();
-                foreach (var t in r.Substrates) if (p.Layout.ContainsKey(t.Species)) subs.Add(t.Species);
-                foreach (var t in r.Products) if (p.Layout.ContainsKey(t.Species)) prods.Add(t.Species);
-                if (subs.Count == 0 && prods.Count == 0) continue;
-                var lab = new Label(r.Id) { tooltip = $"{r.Name}\n{r.Enzyme}\n{r.Equation}" };
-                lab.AddToClassList("pw-enzyme");
-                // al conocerse el ancho real de la etiqueta (o cambiar su texto), recolocar
-                lab.RegisterCallback<GeometryChangedEvent>(ev => { if (Mathf.Abs(ev.oldRect.width - ev.newRect.width) > 0.5f) PlaceEnzymeLabels(); });
-                lab.RegisterCallback<ClickEvent>(_ => { selectedReaction = r.Id; ReactionSelected?.Invoke(r); RefreshSelection(); });
-                layer.Add(lab);
-                edges.Add((r, subs, prods, lab));
+                var l = new Label(lp.loop.Label) { pickingMode = PickingMode.Ignore };
+                l.AddToClassList("pw-loop-label");
+                canvas.Add(l);
+                loopLabels.Add(l);
             }
-            PlaceElements();
-            MarkDirtyRepaint();
+
+            PlaceAll();
+            Rescale();
+            canvas.MarkDirtyRepaint();
         }
 
-        public void SelectReaction(string id) { selectedReaction = id; RefreshSelection(); }
+        VisualElement MakeNode(GraphNode n)
+        {
+            var node = new VisualElement();
+            node.AddToClassList("pw-node");
+            node.AddToClassList("pw-card");
+            node.AddToClassList("pw-comp-" + n.Compartment);
+            if (n.Virtual) node.AddToClassList("pw-node-virtual");
+            node.style.width = NodeW;
+            node.style.height = NodeH;
+            string formula = n.Species != null ? StructureLibrary.Formula(n.Species) : StructureLibrary.Formula(n.Id);
+            node.tooltip = $"{n.Name}\n{(formula != "" ? formula : n.Formula)}\n{CompName(n.Compartment)}" +
+                           (n.Virtual ? "\nIntermediario: el motor agrupa este paso (sin concentración propia)" : "") +
+                           (n.OtherPathways.Count > 0 ? "\nTambién en: " + string.Join(", ", n.OtherPathways.Select(PathwayName)) : "");
+            var tex = StructureLibrary.Get(n.Species ?? n.Id);
+            var img = new Image { image = tex, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+            img.AddToClassList("pw-structure");
+            if (tex == null)
+            {
+                var sym = new Label(string.IsNullOrEmpty(n.Formula) ? "•" : n.Formula) { pickingMode = PickingMode.Ignore };
+                sym.AddToClassList("pw-symbol");
+                img.Add(sym);
+            }
+            node.Add(img);
+            var name = new Label(ShortName(n)) { pickingMode = PickingMode.Ignore };
+            name.AddToClassList("pw-node-name");
+            var val = new Label(n.Virtual ? "intermediario" : "") { pickingMode = PickingMode.Ignore };
+            val.AddToClassList("pw-node-value");
+            node.Add(name); node.Add(val);
+            if (n.OtherPathways.Count > 0)
+            {
+                var badge = new Label("↔ " + n.OtherPathways.Count) { pickingMode = PickingMode.Ignore };
+                badge.AddToClassList("pw-link-badge");
+                node.Add(badge);
+            }
+            node.RegisterCallback<ClickEvent>(ev => { if (!dragMoved) NodeSelected?.Invoke(n); ev.StopPropagation(); });
+            nodeEls[n] = node;
+            if (!n.Virtual) nodeValues[n] = val;
+            return node;
+        }
+
+        VisualElement MakeEnzymeLabel(GraphEdge e)
+        {
+            var box = new VisualElement();
+            box.AddToClassList("pw-enzyme");
+            if (e.Membrane) box.AddToClassList("pw-enzyme-membrane");
+            var t = new Label(e.Label) { pickingMode = PickingMode.Ignore };
+            t.AddToClassList("pw-enzyme-name");
+            box.Add(t);
+            if (e.Vitamins.Count > 0)
+            {
+                var row = new VisualElement { pickingMode = PickingMode.Ignore };
+                row.AddToClassList("pw-vit-row");
+                foreach (var v in e.Vitamins)
+                {
+                    var c = new Label(VitShort(v)) { pickingMode = PickingMode.Ignore, tooltip = v };
+                    c.AddToClassList("pw-vit");
+                    row.Add(c);
+                }
+                box.Add(row);
+            }
+            box.tooltip = $"{e.Label}{(string.IsNullOrEmpty(e.Ec) ? "" : " · EC " + e.Ec)}\n{Format.Ui(e.Equation)}" +
+                          (e.Cofactors.Count > 0 ? "\nCofactores: " + string.Join(", ", e.Cofactors) : "") +
+                          (e.Vitamins.Count > 0 ? "\nVitaminas: " + string.Join(", ", e.Vitamins) : "") +
+                          "\nClic: ficha de la enzima (cinética, regulación, deficiencia)";
+            box.RegisterCallback<ClickEvent>(ev =>
+            {
+                if (dragMoved) return;
+                selectedReaction = e.Reaction.Id; selectedStep = e.Step;
+                ReactionSelected?.Invoke(e.Reaction, e.Step);
+                RefreshSelection();
+                ev.StopPropagation();
+            });
+            box.RegisterCallback<GeometryChangedEvent>(ev => { if (Mathf.Abs(ev.oldRect.width - ev.newRect.width) > 0.5f || Mathf.Abs(ev.oldRect.height - ev.newRect.height) > 0.5f) PlaceLabels(); });
+            return box;
+        }
+
+        /// <summary>«B7 (biotina)» → «B7»; «ácido lipoico» → «lipoato».</summary>
+        static string VitShort(string v)
+        {
+            if (v.StartsWith("B") || v.StartsWith("C"))
+            {
+                int k = v.IndexOf(' ');
+                return k > 0 ? v.Substring(0, k) : v;
+            }
+            return v.Contains("lipo") ? "lipoato" : v;
+        }
+
+        string PathwayName(string id) => model?.Pathway(id)?.Name ?? id;
+        string CompName(string c) => Engine.Didactic.BandNames.TryGetValue(c, out var n) ? n : model != null && model.CompartmentNames.TryGetValue(c, out var m) ? m : c;
+
+        static string ShortName(GraphNode n)
+        {
+            string s = n.Name;
+            int k = s.IndexOf(" (", StringComparison.Ordinal);
+            if (k > 0 && !n.Virtual) s = s.Substring(0, k);
+            return s;
+        }
+
+        public void SelectReaction(string id, int step = -1) { selectedReaction = id; selectedStep = step; RefreshSelection(); }
 
         void RefreshSelection()
         {
-            foreach (var e in edges) e.label.EnableInClassList("pw-enzyme-selected", e.r.Id == selectedReaction);
+            foreach (var x in edgeEls)
+                x.label.EnableInClassList("pw-enzyme-selected", x.e.Reaction.Id == selectedReaction && (selectedStep < 0 || x.e.Step == selectedStep || x.e.Step < 0));
         }
 
-        string CompName(string c) => model != null && model.CompartmentNames.TryGetValue(c, out var n) ? n : c;
+        // ------------------------------------------------------------------ geometría
+        public Vector2 ToCanvas(Vector2 grid) => new Vector2(PadX + NodeW * 0.5f + (grid.x - minX) * UX, PadY + NodeH * 0.5f + (grid.y - minY) * UY);
+        float RowY(float gridY) => PadY + NodeH * 0.5f + (gridY - minY) * UY;
+        Vector2 NodePos(GraphNode n) => ToCanvas(n.Pos);
+        Vector2 HubPos(GraphEdge e) => ToCanvas(graph.Hub(e));
 
-        static string ShortName(SpeciesInfo s)
+        float fitHeight;
+        /// <summary>Alto disponible (vista de presentación): con zoom 1 el diagrama entero cabe en pantalla.</summary>
+        public float FitHeight
         {
-            string n = s.Name;
-            int k = n.IndexOf(" (", StringComparison.Ordinal);
-            if (k > 0) n = n.Substring(0, k);
-            string suffix = s.Compartment == "m" ? " ᵐ" : s.Compartment == "b" ? " ˢ" : "";
-            return n + suffix;
+            get => fitHeight;
+            set { if (Mathf.Abs(fitHeight - value) < 1f) return; fitHeight = value; Rescale(); }
         }
 
-        Vector2 ToPanel(Vector2 p)
+        bool fitAll;
+        /// <summary>true: el diagrama entero cabe en el alto disponible; false: ocupa el ancho (legible, con desplazamiento).</summary>
+        public bool FitAll { get => fitAll; set { fitAll = value; Rescale(); } }
+
+        public void SetZoom(float z)
         {
-            return new Vector2(offX + (p.x - layoutBounds.xMin) * scaleX, offY + (p.y - layoutBounds.yMin) * scaleY);
+            zoom = Mathf.Clamp(z, 0.4f, 3f);
+            Rescale();
         }
 
-        /// <summary>Escalas horizontal y vertical independientes: el ancho lo fija el panel y la altura
-        /// crece lo necesario para que ningún par de tarjetas se superponga (el contenedor se desplaza).</summary>
-        void Relayout()
+        void Rescale()
         {
-            float width = contentRect.width;
-            if (float.IsNaN(width) || width < 50 || pts.Count == 0) return;
-            float w = width - 2 * padX;
-            float bw = Mathf.Max(layoutBounds.width, 1e-3f), bh = Mathf.Max(layoutBounds.height, 1e-3f);
-            float sxMax = w / bw;
-            float natural = Mathf.Min(sxMax, (520f - 2 * padY) / bh);     // altura «natural» ≈ 520 px
-            float sy = Mathf.Max(natural, NeedY(sxMax));
-            float sx = Mathf.Min(sxMax, Mathf.Max(sy, NeedX(sy)));
-            sy = Mathf.Max(natural, NeedY(sx));
-            scaleX = layoutBounds.width < 1e-3f ? 0 : sx;
-            scaleY = layoutBounds.height < 1e-3f ? 0 : sy;
-            offX = padX + (w - layoutBounds.width * scaleX) * 0.5f;
-            offY = padY;
-            float hNeeded = Mathf.Max(300f, layoutBounds.height * scaleY + 2 * padY);
-            if (Mathf.Abs(resolvedStyle.height - hNeeded) > 1f) style.height = hNeeded;
-            lastWidth = width;
+            if (graph == null) return;
+            float w = contentRect.width;
+            if (float.IsNaN(w) || w < 50) return;
+            float fit = Mathf.Clamp(w / contentW, minFit, 1.1f);
+            if (FitAll && fitHeight > 50) fit = Mathf.Clamp(Mathf.Min(w / contentW, (fitHeight - 4) / contentH), 0.2f, 1.6f);
+            scale = fit * zoom;
+            canvas.style.scale = new Scale(new Vector3(scale, scale, 1));
+            float h = contentH * scale;
+            if (Mathf.Abs(resolvedStyle.height - h) > 1f) style.height = h;
+            ClampPan();
         }
 
-        // escala vertical mínima dado sx: los pares que se solapan en x deben separarse en y
-        float NeedY(float sx)
+        void ClampPan()
         {
-            float need = 0;
-            for (int i = 0; i < pts.Count; i++)
-            for (int j = i + 1; j < pts.Count; j++)
-            {
-                float dx = Mathf.Abs(pts[i].x - pts[j].x) * sx, dy = Mathf.Abs(pts[i].y - pts[j].y);
-                if (dx >= nodeW + 8 || dy < 1e-4f) continue;
-                need = Mathf.Max(need, (nodeH + 10) / dy);
-            }
-            return need;
+            float w = contentRect.width;
+            float extra = contentW * scale - w;
+            panX = extra > 0 ? Mathf.Clamp(panX, -extra, 0) : (w - contentW * scale) * 0.5f;
+            canvas.style.left = panX;
         }
 
-        float NeedX(float sy)
+        void PlaceAll()
         {
-            float need = 0;
-            for (int i = 0; i < pts.Count; i++)
-            for (int j = i + 1; j < pts.Count; j++)
-            {
-                float dy = Mathf.Abs(pts[i].y - pts[j].y) * sy, dx = Mathf.Abs(pts[i].x - pts[j].x);
-                if (dy >= nodeH + 10 || dx < 1e-4f) continue;
-                need = Mathf.Max(need, (nodeW + 8) / dx);
-            }
-            return need;
-        }
-
-        Vector2 NodePos(string id) => pathway != null && pathway.Layout.TryGetValue(id, out var p) ? ToPanel(p) : Vector2.zero;
-
-        static Vector2 Centroid(List<string> ids, Func<string, Vector2> pos)
-        {
-            var c = Vector2.zero;
-            foreach (var i in ids) c += pos(i);
-            return ids.Count > 0 ? c / ids.Count : c;
-        }
-
-        Vector2 Hub(List<string> subs, List<string> prods)
-        {
-            if (subs.Count == 0) return Centroid(prods, NodePos) + new Vector2(-nodeW * 0.45f, -nodeH * 0.75f);
-            if (prods.Count == 0) return Centroid(subs, NodePos) + new Vector2(nodeW * 0.45f, nodeH * 0.75f);
-            return (Centroid(subs, NodePos) + Centroid(prods, NodePos)) * 0.5f;
-        }
-
-        void PlaceElements()
-        {
-            if (pathway == null) return;
-            if (Mathf.Abs(contentRect.width - lastWidth) > 0.5f) Relayout();
-            foreach (var kv in nodes)
+            foreach (var kv in nodeEls)
             {
                 var p = NodePos(kv.Key);
-                kv.Value.style.left = p.x - nodeW * 0.5f;
-                kv.Value.style.top = p.y - nodeH * 0.5f;
+                kv.Value.style.left = p.x - NodeW * 0.5f;
+                kv.Value.style.top = p.y - NodeH * 0.5f;
             }
-            PlaceEnzymeLabels();
-            MarkDirtyRepaint();
+            foreach (var (el, band) in bandLabels)
+            {
+                el.style.left = 10;
+                el.style.top = RowY(band.Y0) + 4;
+            }
+            PlaceLabels();
         }
 
         /// <summary>
-        /// Coloca cada etiqueta de enzima junto a su flecha sin tapar tarjetas ni otras etiquetas:
-        /// prueba el punto medio y luego posiciones desplazadas a lo largo de la flecha y a sus lados.
+        /// Coloca la etiqueta de cada enzima y la de sus cosustratos junto al centro de la arista, sin
+        /// tapar tarjetas ni otras etiquetas: prueba posiciones a ambos lados y a lo largo de la flecha.
         /// </summary>
-        void PlaceEnzymeLabels()
+        void PlaceLabels()
         {
+            if (graph == null) return;
             var blocked = new List<Rect>();
-            foreach (var kv in nodes)
+            foreach (var n in nodeEls.Keys)
             {
-                var c = NodePos(kv.Key);
-                blocked.Add(new Rect(c.x - nodeW * 0.5f - 2, c.y - nodeH * 0.5f - 2, nodeW + 4, nodeH + 4));
+                var c = NodePos(n);
+                blocked.Add(new Rect(c.x - NodeW * 0.5f - 3, c.y - NodeH * 0.5f - 3, NodeW + 6, NodeH + 6));
             }
-            float lh = structures && nodeW > 140 ? 17f : 15f;
-            foreach (var e in edges)
-            {
-                float lw = e.label.resolvedStyle.width;
-                if (float.IsNaN(lw) || lw < 4) lw = e.label.text.Length * (lh * 0.45f) + 8;
-                var hub = Hub(e.subs, e.prods);
-                Vector2 dir = Vector2.right;
-                float span = 0;
-                bool twoSided = e.subs.Count > 0 && e.prods.Count > 0;
-                Vector2 a = hub, b = hub;
-                if (twoSided)
+            foreach (var x in edgeEls)
+                if (x.e.Membrane && x.e.FixedHub.HasValue)
                 {
-                    a = Centroid(e.subs, NodePos);
-                    b = Centroid(e.prods, NodePos);
-                    span = (b - a).magnitude;
-                    if (span > 1) dir = (b - a) / span;
+                    var h = HubPos(x.e);
+                    blocked.Add(new Rect(h.x - 34, h.y - 50, 68, 100));
                 }
-                var normal = new Vector2(-dir.y, dir.x);
-                Vector2 best = hub + new Vector2(6, -lh * 0.5f);
-                bool found = false;
-                float[] along = { 0.5f, 0.4f, 0.6f, 0.3f, 0.7f, 0.2f, 0.8f };
-                float[] side = { 0f, 1f, -1f, 2f, -2f };
+
+            Vector2 Size(VisualElement el, float fallbackW, float fallbackH)
+            {
+                float w = el.resolvedStyle.width, h = el.resolvedStyle.height;
+                if (float.IsNaN(w) || w < 4) w = fallbackW;
+                if (float.IsNaN(h) || h < 4) h = fallbackH;
+                return new Vector2(w, h);
+            }
+
+            Vector2 Place(VisualElement el, Vector2 hub, Vector2 dir, Vector2 normal, float prefSide, Vector2 size)
+            {
+                float[] along = { 0f, -0.25f, 0.25f, -0.5f, 0.5f, -0.8f, 0.8f };
+                float[] side = { 1f, 1.6f, 2.4f, -1f, -1.6f, -2.4f, 3.4f, -3.4f };
                 foreach (var sd in side)
-                {
                     foreach (var t in along)
                     {
-                        var pt = twoSided ? Vector2.Lerp(a, b, t) : hub + dir * ((t - 0.5f) * 80f);
-                        pt += normal * sd * (lh + 4);
-                        // etiqueta a la derecha del punto, centrada verticalmente
-                        var r = new Rect(pt.x + 6, pt.y - lh * 0.5f, lw, lh);
+                        var c = hub + dir * (t * 70f) + normal * (sd * prefSide) * (Mathf.Abs(normal.x) > 0.7f ? size.x * 0.5f + 14 : size.y * 0.5f + 12);
+                        var r = new Rect(c.x - size.x * 0.5f, c.y - size.y * 0.5f, size.x, size.y);
                         bool clash = false;
                         foreach (var q in blocked) if (q.Overlaps(r)) { clash = true; break; }
                         if (clash) continue;
-                        best = r.position;
-                        found = true;
-                        break;
+                        blocked.Add(new Rect(r.x - 3, r.y - 2, r.width + 6, r.height + 4));
+                        return r.position;
                     }
-                    if (found) break;
-                }
-                e.label.style.left = best.x;
-                e.label.style.top = best.y;
-                blocked.Add(new Rect(best.x - 2, best.y - 1, lw + 4, lh + 2));
+                var f = hub + normal * prefSide * 30 - size * 0.5f;
+                blocked.Add(new Rect(f, size));
+                return f;
             }
+
+            foreach (var x in edgeEls)
+            {
+                var e = x.e;
+                var hub = HubPos(e);
+                Vector2 dir = Vector2.right;
+                if (e.From.Count > 0 && e.To.Count > 0)
+                {
+                    var a = Vector2.zero; foreach (var n in e.From) a += NodePos(n); a /= e.From.Count;
+                    var b = Vector2.zero; foreach (var n in e.To) b += NodePos(n); b /= e.To.Count;
+                    if ((b - a).sqrMagnitude > 1) dir = (b - a).normalized;
+                }
+                var normal = new Vector2(-dir.y, dir.x);
+                if (normal.x < 0 || Mathf.Abs(normal.x) < 0.2f && normal.y < 0) normal = -normal;   // la enzima, a la derecha o abajo
+                var size = Size(x.label, Mathf.Min(190, e.Label.Length * 7.2f + 14), 22);
+                var pos = Place(x.label, hub, dir, normal, 1f, size);
+                x.label.style.left = pos.x; x.label.style.top = pos.y;
+                if (x.side != null)
+                {
+                    var ss = Size(x.side, Mathf.Min(220, x.side.text.Length * 6.4f + 12), 18);
+                    var sp = Place(x.side, hub, dir, normal, -1f, ss);
+                    x.side.style.left = sp.x; x.side.style.top = sp.y;
+                }
+                if (x.protons != null)
+                {
+                    x.protons.style.left = hub.x + 46;
+                    x.protons.style.top = hub.y - (e.Protons > 0 ? 62 : -46);
+                }
+            }
+            for (int i = 0; i < graph.Loops.Count && i < loopLabels.Count; i++)
+            {
+                var (a, b, _, _) = graph.Loops[i];
+                var mid = (NodePos(a) + NodePos(b)) * 0.5f;
+                var outward = graph.Center.HasValue ? (mid - ToCanvas(graph.Center.Value)).normalized : Vector2.left;
+                var p = mid + outward * 90;
+                loopLabels[i].style.left = p.x - 80;
+                loopLabels[i].style.top = p.y - 14;
+            }
+            canvas.MarkDirtyRepaint();
         }
 
+        // ------------------------------------------------------------------ interacción
+        bool dragMoved;
+
+        void OnWheel(WheelEvent ev)
+        {
+            if (!ev.ctrlKey && !ev.commandKey) return;      // sin Ctrl: desplaza el panel
+            SetZoom(zoom * (ev.delta.y > 0 ? 0.9f : 1.1f));
+            ev.StopPropagation();
+        }
+
+        void OnPointerDown(PointerDownEvent ev)
+        {
+            if (ev.button != 0 || ev.target != canvas) return;   // se arrastra desde el fondo
+            dragging = true; dragMoved = false;
+            dragStart = ev.position; dragPan0 = panX;
+            canvas.CapturePointer(ev.pointerId);
+        }
+
+        void OnPointerMove(PointerMoveEvent ev)
+        {
+            if (!dragging) return;
+            var d = (Vector2)ev.position - dragStart;
+            if (d.magnitude > 4) dragMoved = true;
+            panX = dragPan0 + d.x;
+            ClampPan();
+        }
+
+        void OnPointerUp(PointerUpEvent ev)
+        {
+            dragging = false;
+            canvas.ReleasePointer(ev.pointerId);
+            canvas.schedule.Execute(() => dragMoved = false).ExecuteLater(30);
+        }
+
+        // ------------------------------------------------------------------ estado
         /// <summary>Actualiza valores y animación (llamar cada fotograma con la última instantánea).</summary>
         public void UpdateState(Snapshot s, float deltaTime)
         {
             snap = s;
             phase += deltaTime;
-            if (pathway == null || s == null) return;
-            foreach (var kv in nodeValues)
+            if (graph == null || s == null) return;
+            foreach (var kv in nodeValues) kv.Value.text = Format.Conc(s.Concentrations[kv.Key.SpeciesIndex]);
+            foreach (var x in edgeEls)
             {
-                int si = model.SpeciesIndex(kv.Key);
-                if (si >= 0) kv.Value.text = Format.Conc(s.Concentrations[si]);
+                double f = s.EnzymeFactors[x.e.Reaction.Index];
+                x.label.EnableInClassList("pw-enzyme-deficient", f < 0.5);
             }
-            foreach (var e in edges)
-            {
-                double v = s.Fluxes[e.r.Index];
-                double f = s.EnzymeFactors[e.r.Index];
-                e.label.text = f < 0.999 ? $"{e.r.Id} ×{f:0.##}" : e.r.Id;
-                e.label.EnableInClassList("pw-enzyme-deficient", f < 0.5);
-            }
-            MarkDirtyRepaint();
+            canvas.MarkDirtyRepaint();
         }
 
         // ------------------------------------------------------------------ dibujo
@@ -328,80 +450,255 @@ namespace Cell.UI
             return x < 0.4f ? Color.Lerp(nearEq, mid, x / 0.4f) : Color.Lerp(mid, far, (x - 0.4f) / 0.6f);
         }
 
+        static readonly Dictionary<string, Color> BandColors = new Dictionary<string, Color>
+        {
+            { "b", new Color(0.30f, 0.06f, 0.09f, 0.55f) },
+            { "c", new Color(0.07f, 0.09f, 0.16f, 0.55f) },
+            { "ims", new Color(0.17f, 0.08f, 0.22f, 0.6f) },
+            { "mem", new Color(0.24f, 0.21f, 0.10f, 0.75f) },
+            { "m", new Color(0.22f, 0.10f, 0.05f, 0.6f) },
+            { "er", new Color(0.05f, 0.16f, 0.15f, 0.55f) },
+        };
+
         void Draw(MeshGenerationContext ctx)
         {
-            if (pathway == null || snap == null) return;
+            if (graph == null) return;
             var p = ctx.painter2D;
-            foreach (var e in edges)
-            {
-                double v = snap.Fluxes[e.r.Index];
-                double dg = snap.DeltaG[e.r.Index];
-                double rate = Math.Abs(v) * 60.0;                      // µmol/g/min
-                float w = 1.2f + 2.2f * Mathf.Clamp((float)Math.Log10(1 + rate * 100), 0, 3);
-                var col = DeltaGColor(dg);
-                if (rate < 1e-6) col = new Color(0.45f, 0.45f, 0.5f, 0.6f);
-                if (e.r.Id == selectedReaction) { w += 2; col = Color.Lerp(col, Color.white, 0.4f); }
-                bool forward = v >= 0;
-                var hub = Hub(e.subs, e.prods);
-                var from = forward ? e.subs : e.prods;
-                var to = forward ? e.prods : e.subs;
-                float speed = 20f + 25f * Mathf.Clamp((float)Math.Log10(1 + rate * 100), 0, 3);
+            DrawBands(p);
+            if (snap == null) return;
 
-                foreach (var a in from) Segment(p, Shrink(NodePos(a), hub), hub, w, col, false, speed, rate);
-                foreach (var b in to) Segment(p, hub, Shrink(NodePos(b), hub), w, col, true, speed, rate);
-                if (from.Count == 0 || to.Count == 0)
+            foreach (var x in edgeEls) DrawEdge(p, x.e);
+            foreach (var (a, b, _, r) in graph.Loops) DrawLoop(p, NodePos(a), NodePos(b), r);
+        }
+
+        void DrawBands(Painter2D p)
+        {
+            for (int i = 0; i < graph.Bands.Count; i++)
+            {
+                var b = graph.Bands[i];
+                float y0 = RowY(b.Y0), y1 = RowY(b.Y1);
+                p.fillColor = BandColors.TryGetValue(b.Id, out var c) ? c : new Color(1, 1, 1, 0.03f);
+                p.BeginPath();
+                p.MoveTo(new Vector2(0, y0)); p.LineTo(new Vector2(contentW, y0)); p.LineTo(new Vector2(contentW, y1)); p.LineTo(new Vector2(0, y1));
+                p.ClosePath();
+                p.Fill();
+                if (b.Id == "mem")
                 {
-                    // reacción con un solo lado en el diagrama (intercambio con cofactores o la sangre)
-                    p.fillColor = col;
-                    Dot(p, hub, w + 1.5f);
+                    Bilayer(p, y0 + 7, new Color(0.95f, 0.85f, 0.45f, 0.8f));
+                    Bilayer(p, y1 - 7, new Color(0.95f, 0.85f, 0.45f, 0.8f));
+                }
+                if (i + 1 < graph.Bands.Count)
+                {
+                    var nb = graph.Bands[i + 1];
+                    if (Mathf.Abs(nb.Y0 - b.Y1) < 0.05f && b.Id != "mem" && nb.Id != "mem")
+                    {
+                        if (b.Id == "c" && nb.Id == "m" || b.Id == "m" && nb.Id == "c")
+                        {
+                            Bilayer(p, y1 - 9, new Color(0.95f, 0.7f, 0.45f, 0.8f));
+                            Bilayer(p, y1 + 9, new Color(0.95f, 0.85f, 0.45f, 0.8f));
+                        }
+                        else Bilayer(p, y1, b.Id == "b" || nb.Id == "b" ? new Color(1f, 0.6f, 0.6f, 0.85f) : new Color(0.95f, 0.75f, 0.5f, 0.8f));
+                    }
+                    else if (Mathf.Abs(nb.Y0 - b.Y1) < 0.05f && (b.Id == "c" && nb.Id == "mem" || b.Id == "c" && nb.Id == "ims"))
+                        Bilayer(p, y1, new Color(0.95f, 0.7f, 0.45f, 0.8f));   // membrana externa
                 }
             }
         }
 
+        /// <summary>Bicapa lipídica esquemática: dos filas de cabezas polares.</summary>
+        void Bilayer(Painter2D p, float y, Color c)
+        {
+            p.fillColor = c;
+            for (float x = 6; x < contentW; x += 11)
+            {
+                Dot(p, new Vector2(x, y - 4), 2.6f);
+                Dot(p, new Vector2(x + 5.5f, y + 4), 2.6f);
+            }
+            p.strokeColor = new Color(c.r, c.g, c.b, 0.35f);
+            p.lineWidth = 1.5f;
+            p.BeginPath(); p.MoveTo(new Vector2(0, y)); p.LineTo(new Vector2(contentW, y)); p.Stroke();
+        }
+
+        void DrawEdge(Painter2D p, GraphEdge e)
+        {
+            int k = e.Reaction.Index;
+            double v = snap.Fluxes[k];
+            double dg = snap.DeltaG[k];
+            double rate = Math.Abs(v) * 60.0;                      // µmol/g/min
+            float lw = 2.2f + 2.8f * Mathf.Clamp((float)Math.Log10(1 + rate * 100), 0, 3);
+            var col = DeltaGColor(dg);
+            if (rate < 1e-6) col = new Color(0.5f, 0.5f, 0.56f, 0.7f);
+            bool sel = e.Reaction.Id == selectedReaction && (selectedStep < 0 || e.Step < 0 || e.Step == selectedStep);
+            if (sel) { lw += 2.5f; col = Color.Lerp(col, Color.white, 0.35f); }
+            bool forward = v >= 0;
+            var hub = HubPos(e);
+            var from = forward ? e.From : e.To;
+            var to = forward ? e.To : e.From;
+            float speed = 30f + 30f * Mathf.Clamp((float)Math.Log10(1 + rate * 100), 0, 3);
+
+            foreach (var a in from) Segment(p, Shrink(NodePos(a), hub), hub, lw, col, false, speed, rate);
+            foreach (var b in to) Segment(p, hub, Shrink(NodePos(b), hub), lw, col, true, speed, rate);
+            if (from.Count == 0 || to.Count == 0)
+            {
+                p.fillColor = col;
+                Dot(p, hub, lw + 2f);
+            }
+
+            if (e.Membrane && e.FixedHub.HasValue)
+            {
+                // complejo o transportador dibujado sobre la membrana
+                var body = new Color(0.45f, 0.35f, 0.75f, 0.95f);
+                p.fillColor = body;
+                RoundRect(p, new Rect(hub.x - 30, hub.y - 46, 60, 92), 14);
+                p.strokeColor = new Color(0.8f, 0.75f, 1f, 0.9f);
+                p.lineWidth = 2;
+                p.BeginPath(); RoundRectPath(p, new Rect(hub.x - 30, hub.y - 46, 60, 92), 14); p.Stroke();
+            }
+            else if (e.Membrane)
+            {
+                p.fillColor = new Color(0.5f, 0.4f, 0.8f, 0.9f);
+                RoundRect(p, new Rect(hub.x - 11, hub.y - 18, 22, 36), 8);
+            }
+
+            if (e.Protons != 0)
+            {
+                // flecha de H⁺ a través de la membrana: positivo hacia el espacio intermembrana (arriba)
+                float up = e.Protons > 0 ? -1 : 1;
+                var a = hub + new Vector2(40, -up * 46);
+                var b = hub + new Vector2(40, up * 46);
+                var hc = new Color(1f, 0.35f, 0.4f, 0.95f);
+                double hRate = rate * Math.Abs(e.Protons);
+                Segment(p, a, b, 3.5f, hc, true, speed, hRate);
+            }
+
+            // conector discontinuo desde el centro hacia la etiqueta de cosustratos
+            var side = edgeEls.Find(x => x.e == e).side;
+            if (side != null && !float.IsNaN(side.resolvedStyle.width))
+            {
+                var c = new Vector2(side.resolvedStyle.left + side.resolvedStyle.width * 0.5f, side.resolvedStyle.top + side.resolvedStyle.height * 0.5f);
+                Dashed(p, hub, c, new Color(0.9f, 0.85f, 0.6f, 0.55f), 1.5f, 5, 4);
+            }
+        }
+
+        void DrawLoop(Painter2D p, Vector2 a, Vector2 b, ReactionInfo r)
+        {
+            var mid = (a + b) * 0.5f;
+            var outward = graph.Center.HasValue ? (mid - ToCanvas(graph.Center.Value)).normalized : Vector2.left;
+            var ctrl = mid + outward * 70;
+            var col = new Color(0.85f, 0.85f, 0.95f, 0.7f);
+            var pts = new List<Vector2>();
+            for (int i = 0; i <= 24; i++)
+            {
+                float t = i / 24f;
+                pts.Add((1 - t) * (1 - t) * a + 2 * (1 - t) * t * ctrl + t * t * b);
+            }
+            // recorta los extremos al borde de las tarjetas
+            int s0 = 0, s1 = pts.Count - 1;
+            while (s0 < s1 && InsideCard(pts[s0], a)) s0++;
+            while (s1 > s0 && InsideCard(pts[s1], b)) s1--;
+            for (int i = s0; i < s1; i += 2)
+            {
+                p.strokeColor = col; p.lineWidth = 2;
+                p.BeginPath(); p.MoveTo(pts[i]); p.LineTo(pts[Math.Min(i + 1, s1)]); p.Stroke();
+            }
+            if (s1 > s0) Arrow(p, pts[s1 - 1], pts[s1], col, 2);
+        }
+
+        static bool InsideCard(Vector2 q, Vector2 c) => Mathf.Abs(q.x - c.x) < NodeW * 0.5f + 3 && Mathf.Abs(q.y - c.y) < NodeH * 0.5f + 3;
+
         Vector2 Shrink(Vector2 node, Vector2 toward)
         {
-            // las flechas terminan en el borde del nodo (rectángulo nodeW × nodeH)
+            // las flechas terminan en el borde de la tarjeta
             var d = toward - node;
             if (d.sqrMagnitude < 1) return node;
             var n = d.normalized;
-            float hw = nodeW * 0.5f + 3, hh = nodeH * 0.5f + 3;
+            float hw = NodeW * 0.5f + 4, hh = NodeH * 0.5f + 4;
             float k = Mathf.Min(Mathf.Abs(n.x) > 1e-4f ? hw / Mathf.Abs(n.x) : float.MaxValue, Mathf.Abs(n.y) > 1e-4f ? hh / Mathf.Abs(n.y) : float.MaxValue);
-            return node + n * Mathf.Min(k, d.magnitude * 0.45f);
+            return node + n * Mathf.Min(k, d.magnitude * 0.9f);
+        }
+
+        /// <summary>Curvatura en los ciclos: los tramos se arquean hacia fuera del centro del ciclo.</summary>
+        Vector2 Control(Vector2 a, Vector2 b)
+        {
+            var mid = (a + b) * 0.5f;
+            if (!graph.Center.HasValue) return mid;
+            var c = ToCanvas(graph.Center.Value);
+            if ((a - c).magnitude < UX * 0.9f || (b - c).magnitude < UX * 0.9f) return mid;
+            var o = mid - c;
+            if (o.sqrMagnitude < 1) return mid;
+            return mid + o.normalized * (b - a).magnitude * 0.18f;
         }
 
         void Segment(Painter2D p, Vector2 a, Vector2 b, float w, Color col, bool arrow, float speed, double rate)
         {
+            var ctrl = Control(a, b);
+            bool curved = (ctrl - (a + b) * 0.5f).sqrMagnitude > 1;
             p.strokeColor = col;
             p.lineWidth = w;
             p.lineCap = LineCap.Round;
             p.BeginPath();
             p.MoveTo(a);
-            p.LineTo(b);
+            if (curved) p.QuadraticCurveTo(ctrl, b); else p.LineTo(b);
             p.Stroke();
-            var d = b - a;
-            float len = d.magnitude;
+            float len = (b - a).magnitude;
             if (len < 1) return;
-            var u = d / len;
-            var n = new Vector2(-u.y, u.x);
-            if (arrow)
-            {
-                float hs = 5f + w * 1.3f;
-                p.fillColor = col;
-                p.BeginPath();
-                p.MoveTo(b);
-                p.LineTo(b - u * hs + n * hs * 0.6f);
-                p.LineTo(b - u * hs - n * hs * 0.6f);
-                p.ClosePath();
-                p.Fill();
-            }
+            Vector2 Eval(float t) => curved ? (1 - t) * (1 - t) * a + 2 * (1 - t) * t * ctrl + t * t * b : Vector2.Lerp(a, b, t);
+            if (arrow) Arrow(p, Eval(0.92f), b, col, w);
             if (rate > 1e-6)
             {
-                // partículas que recorren la flecha en el sentido del flujo neto
-                p.fillColor = new Color(1, 1, 1, 0.85f);
-                const float spacing = 26f;
+                p.fillColor = new Color(1, 1, 1, 0.9f);
+                const float spacing = 30f;
                 float off = (phase * speed) % spacing;
-                for (float s = off; s < len - 4; s += spacing) Dot(p, a + u * s, Mathf.Max(1.6f, w * 0.45f));
+                for (float s = off; s < len - 8; s += spacing) Dot(p, Eval(s / len), Mathf.Max(2f, w * 0.42f));
             }
+        }
+
+        static void Arrow(Painter2D p, Vector2 from, Vector2 tip, Color col, float w)
+        {
+            var u = (tip - from).normalized;
+            if (u.sqrMagnitude < 0.5f) return;
+            var n = new Vector2(-u.y, u.x);
+            float hs = 8f + w * 1.4f;
+            p.fillColor = col;
+            p.BeginPath();
+            p.MoveTo(tip);
+            p.LineTo(tip - u * hs + n * hs * 0.6f);
+            p.LineTo(tip - u * hs - n * hs * 0.6f);
+            p.ClosePath();
+            p.Fill();
+        }
+
+        static void Dashed(Painter2D p, Vector2 a, Vector2 b, Color c, float w, float on, float off)
+        {
+            float len = (b - a).magnitude;
+            if (len < 1) return;
+            var u = (b - a) / len;
+            p.strokeColor = c; p.lineWidth = w;
+            for (float s = 0; s < len; s += on + off)
+            {
+                p.BeginPath(); p.MoveTo(a + u * s); p.LineTo(a + u * Mathf.Min(len, s + on)); p.Stroke();
+            }
+        }
+
+        static void RoundRectPath(Painter2D p, Rect r, float rad)
+        {
+            p.MoveTo(new Vector2(r.xMin + rad, r.yMin));
+            p.LineTo(new Vector2(r.xMax - rad, r.yMin));
+            p.ArcTo(new Vector2(r.xMax, r.yMin), new Vector2(r.xMax, r.yMin + rad), rad);
+            p.LineTo(new Vector2(r.xMax, r.yMax - rad));
+            p.ArcTo(new Vector2(r.xMax, r.yMax), new Vector2(r.xMax - rad, r.yMax), rad);
+            p.LineTo(new Vector2(r.xMin + rad, r.yMax));
+            p.ArcTo(new Vector2(r.xMin, r.yMax), new Vector2(r.xMin, r.yMax - rad), rad);
+            p.LineTo(new Vector2(r.xMin, r.yMin + rad));
+            p.ArcTo(new Vector2(r.xMin, r.yMin), new Vector2(r.xMin + rad, r.yMin), rad);
+            p.ClosePath();
+        }
+
+        static void RoundRect(Painter2D p, Rect r, float rad)
+        {
+            p.BeginPath();
+            RoundRectPath(p, r, rad);
+            p.Fill();
         }
 
         static void Dot(Painter2D p, Vector2 c, float r)
@@ -419,6 +716,9 @@ namespace Cell.UI
     /// <summary>Formato numérico en español para la interfaz.</summary>
     public static class Format
     {
+        /// <summary>Sustituye los símbolos que no tiene la fuente de la interfaz (Inter): ⇌ → ⟷, ⇄ → ↔.</summary>
+        public static string Ui(string s) => string.IsNullOrEmpty(s) ? s : s.Replace("⇌", "⟷").Replace("⇄", "↔").Replace("<=>", "⟷").Replace("->", "→");
+
         static readonly System.Globalization.CultureInfo Es = MakeCulture();
 
         static System.Globalization.CultureInfo MakeCulture()

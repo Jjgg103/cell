@@ -1,0 +1,3910 @@
+{
+ "_comment": "Capa didáctica del modelo (no la usa el motor). Para cada reacción: etiqueta de la enzima, ecuación química completa y balanceada (Lehninger, 8.ª ed.), cosustratos y coproductos (in/out), iones cotransportados (co), cofactores y grupos prostéticos (cof), vitaminas de las que derivan (vit), protones bombeados a través de la membrana interna (H, positivo: de la matriz al espacio intermembrana) y, para las reacciones agrupadas del motor, sus pasos enzimáticos (steps). Un elemento 'texto|especie' es una especie del modelo: si esa especie es un nodo del diagrama, se dibuja como flecha y no como etiqueta. Para cada ruta: ecuación global, compartimentos (bands, de arriba abajo: sangre, citosol, espacio intermembrana, membrana interna, matriz), posiciones de los nodos en una cuadrícula (layout; x = columna, y = fila), centros de reacción fijos (hubs), nodos repetidos (especie@n, con alias por reacción) y bucles (loops). Los nodos x:… son intermediarios que el motor agrupa (sin concentración propia).",
+ "bandNames": {
+  "b": "Sangre sinusoidal (espacio de Disse)",
+  "c": "Citosol",
+  "ims": "Espacio intermembrana",
+  "mem": "Membrana mitocondrial interna",
+  "m": "Matriz mitocondrial",
+  "er": "Retículo endoplásmico liso (cara citosólica)"
+ },
+ "species": {
+  "x:citc": {
+   "name": "Citocromo c",
+   "comp": "ims",
+   "symbol": "cit c"
+  },
+  "x:h2o": {
+   "name": "H₂O",
+   "comp": "m",
+   "structure": "agua"
+  },
+  "x:pglactona": {
+   "name": "6-Fosfoglucono-δ-lactona",
+   "comp": "c",
+   "structure": "fosfogluconolactona"
+  },
+  "x:s7p": {
+   "name": "Sedoheptulosa-7-fosfato",
+   "comp": "c",
+   "structure": "sedoheptulosa7p"
+  },
+  "x:e4p": {
+   "name": "Eritrosa-4-fosfato",
+   "comp": "c",
+   "structure": "eritrosa4p"
+  },
+  "x:prpp": {
+   "name": "PRPP (5-fosforribosil-1-pirofosfato)",
+   "comp": "c",
+   "structure": "prpp"
+  },
+  "x:acilcarn_c": {
+   "name": "Palmitoil-carnitina",
+   "comp": "c",
+   "structure": "palmitoilcarnitina"
+  },
+  "x:acilcarn_m": {
+   "name": "Palmitoil-carnitina (matriz)",
+   "comp": "m",
+   "structure": "palmitoilcarnitina"
+  },
+  "x:enoilcoa": {
+   "name": "trans-Δ²-Enoil-CoA",
+   "comp": "m",
+   "structure": "enoilcoa"
+  },
+  "x:hidroxiacilcoa": {
+   "name": "L-β-Hidroxiacil-CoA",
+   "comp": "m",
+   "structure": "hidroxiacilcoa"
+  },
+  "x:cetoacilcoa": {
+   "name": "β-Cetoacil-CoA",
+   "comp": "m",
+   "structure": "cetoacilcoa"
+  },
+  "x:miristoilcoa": {
+   "name": "Acil-CoA (n−2): miristoil-CoA",
+   "comp": "m",
+   "structure": "miristoilcoa"
+  },
+  "x:acetoacetilacp": {
+   "name": "Acetoacetil-ACP",
+   "comp": "c",
+   "structure": "acetoacetilacp"
+  },
+  "x:hidroxibutirilacp": {
+   "name": "D-β-Hidroxibutiril-ACP",
+   "comp": "c",
+   "structure": "hidroxibutirilacp"
+  },
+  "x:butenoilacp": {
+   "name": "trans-Δ²-Butenoil-ACP",
+   "comp": "c",
+   "structure": "butenoilacp"
+  },
+  "x:butirilacp": {
+   "name": "Butiril-ACP",
+   "comp": "c",
+   "structure": "butirilacp"
+  },
+  "x:lpa": {
+   "name": "Ácido lisofosfatídico",
+   "comp": "c",
+   "structure": "lisofosfatidico"
+  },
+  "x:pa": {
+   "name": "Ácido fosfatídico",
+   "comp": "c",
+   "structure": "fosfatidico"
+  },
+  "x:dag": {
+   "name": "1,2-Diacilglicerol",
+   "comp": "c",
+   "structure": "diacilglicerol"
+  },
+  "x:fosfomev": {
+   "name": "5-Fosfomevalonato",
+   "comp": "c",
+   "structure": "fosfomevalonato"
+  },
+  "x:pirofosfomev": {
+   "name": "5-Pirofosfomevalonato",
+   "comp": "c",
+   "structure": "pirofosfomevalonato"
+  },
+  "x:dmapp": {
+   "name": "Dimetilalil pirofosfato",
+   "comp": "c",
+   "structure": "dmapp"
+  },
+  "x:gpp": {
+   "name": "Geranil pirofosfato",
+   "comp": "c",
+   "structure": "gpp"
+  },
+  "x:fpp": {
+   "name": "Farnesil pirofosfato",
+   "comp": "c",
+   "structure": "fpp"
+  },
+  "x:escualeno": {
+   "name": "Escualeno",
+   "comp": "c",
+   "structure": "escualeno"
+  },
+  "x:lanosterol": {
+   "name": "Lanosterol",
+   "comp": "c",
+   "structure": "lanosterol"
+  },
+  "x:homogentisato": {
+   "name": "Homogentisato",
+   "comp": "c",
+   "structure": "homogentisato"
+  },
+  "x:maleilacetoacetato": {
+   "name": "4-Maleilacetoacetato",
+   "comp": "c",
+   "structure": "maleilacetoacetato"
+  },
+  "x:fumarilacetoacetato": {
+   "name": "4-Fumarilacetoacetato",
+   "comp": "c",
+   "structure": "fumarilacetoacetato"
+  },
+  "x:metilcrotonilcoa": {
+   "name": "β-Metilcrotonil-CoA",
+   "comp": "m",
+   "structure": "metilcrotonilcoa"
+  },
+  "x:metilglutaconilcoa": {
+   "name": "β-Metilglutaconil-CoA",
+   "comp": "m",
+   "structure": "metilglutaconilcoa"
+  }
+ },
+ "reactions": {
+  "GLUT2": {
+   "label": "GLUT2",
+   "eq": "Glucosa (sangre) ⇌ glucosa (citosol)",
+   "note": "Difusión facilitada de alta capacidad y baja afinidad (Km ≈ 17 mM): la glucosa intracelular sigue a la de la sangre.",
+   "mem": true
+  },
+  "MCT1": {
+   "label": "MCT1/MCT2",
+   "eq": "Lactato⁻ + H⁺ (sangre) ⇌ lactato⁻ + H⁺ (citosol)",
+   "co": [
+    "H⁺"
+   ],
+   "mem": true
+  },
+  "ALA_T": {
+   "label": "SNAT2/SNAT4",
+   "eq": "Alanina + Na⁺ (sangre) → alanina + Na⁺ (citosol)",
+   "co": [
+    "Na⁺"
+   ],
+   "mem": true
+  },
+  "FATP": {
+   "label": "FATP5/CD36",
+   "eq": "Palmitato (unido a albúmina, sangre) → palmitato (citosol)",
+   "note": "La proteína de unión a ácidos grasos (FABP1) lo transporta en el citosol.",
+   "mem": true
+  },
+  "GLYC_T": {
+   "label": "Acuagliceroporina 9",
+   "eq": "Glicerol (sangre) ⇌ glicerol (citosol)",
+   "mem": true
+  },
+  "NH4_T": {
+   "label": "Difusión de NH₃",
+   "eq": "NH₄⁺ (sangre) ⇌ NH₃ + H⁺ → NH₄⁺ (matriz)",
+   "note": "El NH₃ atraviesa las membranas; en la matriz lo toma la carbamoil fosfato sintetasa I.",
+   "mem": true
+  },
+  "ETOH_T": {
+   "label": "Difusión",
+   "eq": "Etanol (sangre) ⇌ etanol (citosol)",
+   "mem": true
+  },
+  "FRU_T": {
+   "label": "GLUT2/GLUT5",
+   "eq": "Fructosa (sangre) ⇌ fructosa (citosol)",
+   "mem": true
+  },
+  "ACAC_T": {
+   "label": "MCT1",
+   "eq": "Acetoacetato⁻ + H⁺ (matriz) → acetoacetato⁻ + H⁺ (sangre)",
+   "co": [
+    "H⁺"
+   ],
+   "note": "Atraviesa la membrana interna, el citosol y la membrana plasmática.",
+   "mem": true
+  },
+  "BHB_T": {
+   "label": "MCT1",
+   "eq": "D-β-Hidroxibutirato⁻ + H⁺ (matriz) → D-β-hidroxibutirato⁻ + H⁺ (sangre)",
+   "co": [
+    "H⁺"
+   ],
+   "mem": true
+  },
+  "UREA_T": {
+   "label": "UT-A / difusión",
+   "eq": "Urea (citosol) → urea (sangre) → riñón",
+   "mem": true
+  },
+  "ACET_T": {
+   "label": "MCT",
+   "eq": "Acetato⁻ + H⁺ (citosol) → acetato⁻ + H⁺ (sangre)",
+   "co": [
+    "H⁺"
+   ],
+   "mem": true
+  },
+  "PI_T": {
+   "label": "PiT-2",
+   "eq": "HPO₄²⁻ + 2 Na⁺ (sangre) → HPO₄²⁻ + 2 Na⁺ (citosol)",
+   "co": [
+    "2 Na⁺"
+   ],
+   "mem": true
+  },
+  "VLDL": {
+   "label": "MTP + apoB-100",
+   "eq": "Triacilgliceroles + ésteres de colesterol + fosfolípidos + apoB-100 → VLDL (secretada a la sangre)",
+   "out": [
+    "VLDL → sangre"
+   ],
+   "note": "La proteína de transferencia de triglicéridos microsómica (MTP) carga los lípidos en la apoB-100 en el RE; el Golgi secreta la VLDL."
+  },
+  "CHOL_OUT": {
+   "label": "CYP7A1 / ABCG5-ABCG8",
+   "eq": "Colesterol → ácidos biliares (CYP7A1, paso limitante) y colesterol biliar (ABCG5/G8) → canalículo biliar",
+   "in": [
+    "O₂",
+    "NADPH"
+   ],
+   "out": [
+    "ácidos biliares → bilis"
+   ],
+   "cof": [
+    "hemo (P-450)"
+   ]
+  },
+  "GK": {
+   "label": "Glucoquinasa (hexoquinasa IV)",
+   "eq": "Glucosa + ATP → glucosa-6-fosfato + ADP + H⁺",
+   "in": [
+    "ATP|atp_c"
+   ],
+   "out": [
+    "ADP|adp_c",
+    "H⁺"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "Km ≈ 10 mM, sin inhibición por la glucosa-6-P; la proteína reguladora (GKRP) la secuestra en el núcleo en el ayuno."
+  },
+  "G6PASE": {
+   "label": "Glucosa-6-fosfatasa",
+   "eq": "Glucosa-6-fosfato + H₂O → glucosa + Pᵢ",
+   "in": [
+    "H₂O"
+   ],
+   "out": [
+    "Pᵢ|pi_c"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "En la luz del RE: el transportador T1 (G6PT) introduce la glucosa-6-P. Su deficiencia es la enfermedad de von Gierke."
+  },
+  "PGI": {
+   "label": "Fosfohexosa isomerasa",
+   "eq": "Glucosa-6-fosfato ⇌ fructosa-6-fosfato",
+   "cof": [
+    "Mg²⁺"
+   ]
+  },
+  "PFK1": {
+   "label": "Fosfofructoquinasa-1",
+   "eq": "Fructosa-6-fosfato + ATP → fructosa-1,6-bisfosfato + ADP + H⁺",
+   "in": [
+    "ATP|atp_c"
+   ],
+   "out": [
+    "ADP|adp_c",
+    "H⁺"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "Paso comprometido de la glucólisis: activada por fructosa-2,6-bisP y AMP; inhibida por ATP y citrato."
+  },
+  "FBP1": {
+   "label": "Fructosa-1,6-bisfosfatasa-1",
+   "eq": "Fructosa-1,6-bisfosfato + H₂O → fructosa-6-fosfato + Pᵢ",
+   "in": [
+    "H₂O"
+   ],
+   "out": [
+    "Pᵢ|pi_c"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "Inhibida por fructosa-2,6-bisP y AMP."
+  },
+  "PFK2": {
+   "label": "PFK-2 (dominio quinasa)",
+   "eq": "Fructosa-6-fosfato + ATP → fructosa-2,6-bisfosfato + ADP + H⁺",
+   "in": [
+    "ATP|atp_c"
+   ],
+   "out": [
+    "ADP|adp_c"
+   ],
+   "note": "Enzima bifuncional: la PKA (glucagón) fosforila la Ser32 e inactiva la quinasa."
+  },
+  "FBPASE2": {
+   "label": "FBPasa-2 (dominio fosfatasa)",
+   "eq": "Fructosa-2,6-bisfosfato + H₂O → fructosa-6-fosfato + Pᵢ",
+   "in": [
+    "H₂O"
+   ],
+   "out": [
+    "Pᵢ|pi_c"
+   ],
+   "note": "Activa cuando la PKA fosforila la enzima bifuncional."
+  },
+  "ALDO": {
+   "label": "Aldolasa B",
+   "eq": "Fructosa-1,6-bisfosfato ⇌ dihidroxiacetona fosfato + gliceraldehído-3-fosfato",
+   "note": "Aldolasa de clase I: base de Schiff con una lisina."
+  },
+  "TPI": {
+   "label": "Triosa fosfato isomerasa",
+   "eq": "Dihidroxiacetona fosfato ⇌ gliceraldehído-3-fosfato"
+  },
+  "GAPDH": {
+   "label": "Gliceraldehído-3-P deshidrogenasa",
+   "eq": "Gliceraldehído-3-fosfato + NAD⁺ + Pᵢ ⇌ 1,3-bisfosfoglicerato + NADH + H⁺",
+   "in": [
+    "NAD⁺|nad_c",
+    "Pᵢ|pi_c"
+   ],
+   "out": [
+    "NADH + H⁺|nadh_c"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ],
+   "note": "Oxidación acoplada a la formación de un acil fosfato de alta energía (tioéster con Cys)."
+  },
+  "PGK": {
+   "label": "Fosfoglicerato quinasa",
+   "eq": "1,3-Bisfosfoglicerato + ADP ⇌ 3-fosfoglicerato + ATP",
+   "in": [
+    "ADP|adp_c"
+   ],
+   "out": [
+    "ATP|atp_c"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "Fosforilación a nivel de sustrato."
+  },
+  "PGAM": {
+   "label": "Fosfoglicerato mutasa",
+   "eq": "3-Fosfoglicerato ⇌ 2-fosfoglicerato",
+   "cof": [
+    "2,3-bisfosfoglicerato (cebador)"
+   ]
+  },
+  "ENO": {
+   "label": "Enolasa",
+   "eq": "2-Fosfoglicerato ⇌ fosfoenolpiruvato + H₂O",
+   "out": [
+    "H₂O"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ]
+  },
+  "PK": {
+   "label": "Piruvato quinasa L",
+   "eq": "Fosfoenolpiruvato + ADP + H⁺ → piruvato + ATP",
+   "in": [
+    "ADP|adp_c",
+    "H⁺"
+   ],
+   "out": [
+    "ATP|atp_c"
+   ],
+   "cof": [
+    "Mg²⁺",
+    "K⁺"
+   ],
+   "note": "Fosforilación a nivel de sustrato; la isoforma hepática se inactiva por PKA (glucagón) y la activa la fructosa-1,6-bisP."
+  },
+  "LDH": {
+   "label": "Lactato deshidrogenasa",
+   "eq": "Piruvato + NADH + H⁺ ⇌ L-lactato + NAD⁺",
+   "in": [
+    "NADH + H⁺|nadh_c"
+   ],
+   "out": [
+    "NAD⁺|nad_c"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ],
+   "note": "En el hepatocito funciona sobre todo de lactato a piruvato (ciclo de Cori)."
+  },
+  "MPC": {
+   "label": "Transportador de piruvato (MPC1/MPC2)",
+   "eq": "Piruvato⁻ + H⁺ (citosol) → piruvato⁻ + H⁺ (matriz)",
+   "co": [
+    "H⁺"
+   ],
+   "mem": true
+  },
+  "PC": {
+   "label": "Piruvato carboxilasa",
+   "eq": "Piruvato + HCO₃⁻ + ATP → oxalacetato + ADP + Pᵢ",
+   "in": [
+    "HCO₃⁻",
+    "ATP|atp_m"
+   ],
+   "out": [
+    "ADP|adp_m",
+    "Pᵢ|pi_m"
+   ],
+   "cof": [
+    "biotina",
+    "Mg²⁺"
+   ],
+   "vit": [
+    "B7 (biotina)"
+   ],
+   "note": "Reacción anaplerótica; el acetil-CoA es su activador alostérico obligado."
+  },
+  "PEPCK": {
+   "label": "PEP carboxiquinasa",
+   "eq": "Oxalacetato + GTP ⇌ fosfoenolpiruvato + CO₂ + GDP",
+   "in": [
+    "GTP (≈ ATP)|atp_c"
+   ],
+   "out": [
+    "GDP|adp_c",
+    "CO₂"
+   ],
+   "cof": [
+    "Mg²⁺",
+    "Mn²⁺"
+   ],
+   "note": "El motor usa ATP/ADP como equivalente del GTP/GDP (la nucleósido difosfato quinasa los interconvierte). Inducida transcripcionalmente por glucagón y cortisol (CREB, FOXO1)."
+  },
+  "PGM": {
+   "label": "Fosfoglucomutasa",
+   "eq": "Glucosa-1-fosfato ⇌ glucosa-6-fosfato",
+   "cof": [
+    "glucosa-1,6-bisfosfato",
+    "Mg²⁺"
+   ]
+  },
+  "UGP": {
+   "label": "UDP-glucosa pirofosforilasa",
+   "eq": "Glucosa-1-fosfato + UTP → UDP-glucosa + PPᵢ;  PPᵢ + H₂O → 2 Pᵢ",
+   "in": [
+    "UTP|utp_c",
+    "H₂O"
+   ],
+   "out": [
+    "2 Pᵢ|pi_c"
+   ],
+   "note": "La pirofosfatasa inorgánica hace irreversible la activación."
+  },
+  "GS": {
+   "label": "Glucógeno sintasa",
+   "eq": "UDP-glucosa + glucógeno(n) → glucógeno(n+1) + UDP",
+   "out": [
+    "UDP|udp_c"
+   ],
+   "note": "Enlaces α(1→4); la enzima ramificante (amilo-(1→4)→(1→6) transglucosilasa) crea las ramas α(1→6). La glucogenina ceba la síntesis. Activa desfosforilada (insulina, PP1); la GSK3 y la PKA la inactivan."
+  },
+  "NDK": {
+   "label": "Nucleósido difosfato quinasa",
+   "eq": "UDP + ATP ⇌ UTP + ADP",
+   "in": [
+    "ATP|atp_c"
+   ],
+   "out": [
+    "ADP|adp_c"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ]
+  },
+  "GP": {
+   "label": "Glucógeno fosforilasa",
+   "eq": "Glucógeno(n) + Pᵢ → glucógeno(n−1) + glucosa-1-fosfato",
+   "in": [
+    "Pᵢ|pi_c"
+   ],
+   "cof": [
+    "piridoxal fosfato"
+   ],
+   "vit": [
+    "B6 (piridoxina) → PLP"
+   ],
+   "note": "Fosforólisis de enlaces α(1→4); la enzima desramificante (transferasa + α-1,6-glucosidasa) libera las ramas como glucosa libre. Activada por fosforilación (fosforilasa quinasa, glucagón/adrenalina)."
+  },
+  "G6PDH": {
+   "label": "G6PD + lactonasa",
+   "eq": "Glucosa-6-fosfato + NADP⁺ → 6-fosfoglucono-δ-lactona + NADPH + H⁺;  lactona + H₂O → 6-fosfogluconato + H⁺",
+   "in": [
+    "NADP⁺"
+   ],
+   "out": [
+    "NADPH + H⁺"
+   ],
+   "vit": [
+    "B3 (niacina) → NADP⁺"
+   ],
+   "steps": [
+    {
+     "label": "Glucosa-6-P deshidrogenasa",
+     "ec": "1.1.1.49",
+     "from": [
+      "g6p"
+     ],
+     "to": [
+      "x:pglactona"
+     ],
+     "in": [
+      "NADP⁺"
+     ],
+     "out": [
+      "NADPH + H⁺"
+     ],
+     "vit": [
+      "B3"
+     ],
+     "eq": "Glucosa-6-P + NADP⁺ → 6-fosfoglucono-δ-lactona + NADPH + H⁺"
+    },
+    {
+     "label": "Lactonasa",
+     "ec": "3.1.1.31",
+     "from": [
+      "x:pglactona"
+     ],
+     "to": [
+      "pg6"
+     ],
+     "in": [
+      "H₂O"
+     ],
+     "out": [
+      "H⁺"
+     ],
+     "eq": "6-Fosfoglucono-δ-lactona + H₂O → 6-fosfogluconato + H⁺"
+    }
+   ]
+  },
+  "PGD": {
+   "label": "6-Fosfogluconato deshidrogenasa",
+   "eq": "6-Fosfogluconato + NADP⁺ → ribulosa-5-fosfato + CO₂ + NADPH + H⁺",
+   "in": [
+    "NADP⁺"
+   ],
+   "out": [
+    "NADPH + H⁺",
+    "CO₂"
+   ],
+   "vit": [
+    "B3 (niacina) → NADP⁺"
+   ],
+   "note": "Descarboxilación oxidativa."
+  },
+  "RPI": {
+   "label": "Ribosa-5-P isomerasa",
+   "eq": "Ribulosa-5-fosfato ⇌ ribosa-5-fosfato"
+  },
+  "RPE": {
+   "label": "Ribulosa-5-P 3-epimerasa",
+   "eq": "Ribulosa-5-fosfato ⇌ xilulosa-5-fosfato"
+  },
+  "TKTA": {
+   "label": "Transcetolasa + transaldolasa",
+   "eq": "2 Xilulosa-5-P + ribosa-5-P ⇌ 2 fructosa-6-P + gliceraldehído-3-P",
+   "cof": [
+    "TPP (transcetolasa)",
+    "Mg²⁺"
+   ],
+   "vit": [
+    "B1 (tiamina) → TPP"
+   ],
+   "steps": [
+    {
+     "label": "Transcetolasa",
+     "ec": "2.2.1.1",
+     "from": [
+      "x5p",
+      "r5p"
+     ],
+     "to": [
+      "x:s7p",
+      "gap"
+     ],
+     "vit": [
+      "B1 (TPP)"
+     ],
+     "eq": "Xilulosa-5-P + ribosa-5-P ⇌ sedoheptulosa-7-P + gliceraldehído-3-P (transfiere 2 C)"
+    },
+    {
+     "label": "Transaldolasa",
+     "ec": "2.2.1.2",
+     "from": [
+      "x:s7p",
+      "gap"
+     ],
+     "to": [
+      "x:e4p",
+      "f6p"
+     ],
+     "eq": "Sedoheptulosa-7-P + gliceraldehído-3-P ⇌ eritrosa-4-P + fructosa-6-P (transfiere 3 C)"
+    },
+    {
+     "label": "Transcetolasa",
+     "ec": "2.2.1.1",
+     "from": [
+      "x5p@2",
+      "x:e4p"
+     ],
+     "to": [
+      "gap@2",
+      "f6p@2"
+     ],
+     "vit": [
+      "B1 (TPP)"
+     ],
+     "eq": "Xilulosa-5-P + eritrosa-4-P ⇌ gliceraldehído-3-P + fructosa-6-P"
+    }
+   ]
+  },
+  "NUCL": {
+   "label": "PRPP sintetasa",
+   "eq": "Ribosa-5-fosfato + ATP → PRPP + AMP",
+   "in": [
+    "ATP|atp_c"
+   ],
+   "out": [
+    "AMP|amp_c"
+   ],
+   "note": "El PRPP es el precursor de los nucleótidos (Lehninger cap. 22).",
+   "steps": [
+    {
+     "label": "PRPP sintetasa",
+     "ec": "2.7.6.1",
+     "from": [
+      "r5p"
+     ],
+     "to": [
+      "x:prpp"
+     ],
+     "in": [
+      "ATP|atp_c"
+     ],
+     "out": [
+      "AMP|amp_c"
+     ],
+     "eq": "Ribosa-5-P + ATP → PRPP + AMP"
+    }
+   ]
+  },
+  "NADPH_OX": {
+   "label": "Consumo de NADPH",
+   "eq": "NADPH + H⁺ + GSSG → NADP⁺ + 2 GSH (glutatión reductasa) y biosíntesis reductoras",
+   "in": [
+    "NADPH + H⁺|nadph_c"
+   ],
+   "out": [
+    "NADP⁺|nadp_c"
+   ],
+   "cof": [
+    "FAD (glutatión reductasa)"
+   ],
+   "vit": [
+    "B2 (riboflavina) → FAD"
+   ]
+  },
+  "KHK": {
+   "label": "Fructoquinasa (KHK)",
+   "eq": "Fructosa + ATP → fructosa-1-fosfato + ADP + H⁺",
+   "in": [
+    "ATP|atp_c"
+   ],
+   "out": [
+    "ADP|adp_c",
+    "H⁺"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "Sin regulación: la fructosa evita el control de la PFK-1."
+  },
+  "ALDOB_F1P": {
+   "label": "Aldolasa B",
+   "eq": "Fructosa-1-fosfato ⇌ dihidroxiacetona fosfato + gliceraldehído",
+   "note": "Su deficiencia (intolerancia hereditaria a la fructosa) acumula fructosa-1-P y agota el Pᵢ y el ATP."
+  },
+  "TKFC": {
+   "label": "Triosa quinasa",
+   "eq": "Gliceraldehído + ATP → gliceraldehído-3-fosfato + ADP + H⁺",
+   "in": [
+    "ATP|atp_c"
+   ],
+   "out": [
+    "ADP|adp_c",
+    "H⁺"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ]
+  },
+  "GYK": {
+   "label": "Glicerol quinasa",
+   "eq": "Glicerol + ATP → L-glicerol-3-fosfato + ADP + H⁺",
+   "in": [
+    "ATP|atp_c"
+   ],
+   "out": [
+    "ADP|adp_c",
+    "H⁺"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "Exclusiva del hígado (y del riñón): el adipocito no puede reutilizar el glicerol."
+  },
+  "GPD1": {
+   "label": "Glicerol-3-P DH citosólica",
+   "eq": "Dihidroxiacetona fosfato + NADH + H⁺ ⇌ L-glicerol-3-fosfato + NAD⁺",
+   "in": [
+    "NADH + H⁺|nadh_c"
+   ],
+   "out": [
+    "NAD⁺|nad_c"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ],
+   "note": "El motor la escribe en sentido glicerol-3-P → DHAP; en la lanzadera funciona en el sentido indicado aquí."
+  },
+  "GPD2": {
+   "label": "Glicerol-3-P DH mitocondrial (FAD)",
+   "eq": "L-Glicerol-3-fosfato + Q → dihidroxiacetona fosfato + QH₂ (vía E-FAD → E-FADH₂)",
+   "in": [
+    "Q|q"
+   ],
+   "out": [
+    "QH₂ → complejo III|qh2"
+   ],
+   "cof": [
+    "FAD"
+   ],
+   "vit": [
+    "B2 (riboflavina) → FAD"
+   ],
+   "note": "En la cara externa de la membrana interna: los electrones entran a la ubiquinona sin pasar por el complejo I (P/O ≈ 1,5).",
+   "mem": true
+  },
+  "PDH": {
+   "label": "Complejo piruvato deshidrogenasa",
+   "eq": "Piruvato + CoA-SH + NAD⁺ → acetil-CoA + CO₂ + NADH + H⁺",
+   "in": [
+    "CoA-SH|coa_m",
+    "NAD⁺|nad_m"
+   ],
+   "out": [
+    "CO₂",
+    "NADH + H⁺|nadh_m"
+   ],
+   "cof": [
+    "TPP (E1)",
+    "lipoato (E2)",
+    "CoA (E2)",
+    "FAD (E3)",
+    "NAD⁺ (E3)"
+   ],
+   "vit": [
+    "B1 (tiamina) → TPP",
+    "B5 (pantotenato) → CoA",
+    "B2 (riboflavina) → FAD",
+    "B3 (niacina) → NAD⁺",
+    "ácido lipoico"
+   ],
+   "parts": [
+    "E1 piruvato deshidrogenasa (TPP): descarboxila el piruvato (sale CO₂)",
+    "E2 dihidrolipoil transacetilasa (lipoil-lisina): transfiere el acetilo a la CoA",
+    "E3 dihidrolipoil deshidrogenasa (FAD): reoxida el lipoato y reduce el NAD⁺"
+   ],
+   "note": "Irreversible: compromete el piruvato a la oxidación o a la lipogénesis. Inhibida por acetil-CoA, NADH y por fosforilación (PDK); la PDP la reactiva."
+  },
+  "CS": {
+   "label": "Citrato sintasa",
+   "eq": "Acetil-CoA + oxalacetato + H₂O → citrato + CoA-SH + H⁺",
+   "in": [
+    "H₂O"
+   ],
+   "out": [
+    "CoA-SH|coa_m"
+   ],
+   "note": "Condensación aldólica con hidrólisis del tioéster (ΔG°' = −32,2 kJ/mol)."
+  },
+  "ACO": {
+   "label": "Aconitasa",
+   "eq": "Citrato ⇌ cis-aconitato + H₂O ⇌ isocitrato",
+   "cof": [
+    "centro [4Fe-4S]"
+   ]
+  },
+  "IDH3": {
+   "label": "Isocitrato deshidrogenasa (NAD⁺)",
+   "eq": "Isocitrato + NAD⁺ → α-cetoglutarato + CO₂ + NADH + H⁺",
+   "in": [
+    "NAD⁺|nad_m"
+   ],
+   "out": [
+    "CO₂",
+    "NADH + H⁺|nadh_m"
+   ],
+   "cof": [
+    "Mn²⁺ o Mg²⁺"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ],
+   "note": "Activada por ADP y Ca²⁺; inhibida por ATP y NADH. Primer CO₂ del ciclo."
+  },
+  "OGDH": {
+   "label": "Complejo α-cetoglutarato deshidrogenasa",
+   "eq": "α-Cetoglutarato + CoA-SH + NAD⁺ → succinil-CoA + CO₂ + NADH + H⁺",
+   "in": [
+    "CoA-SH|coa_m",
+    "NAD⁺|nad_m"
+   ],
+   "out": [
+    "CO₂",
+    "NADH + H⁺|nadh_m"
+   ],
+   "cof": [
+    "TPP",
+    "lipoato",
+    "CoA",
+    "FAD",
+    "NAD⁺"
+   ],
+   "vit": [
+    "B1 (tiamina) → TPP",
+    "B5 (pantotenato) → CoA",
+    "B2 (riboflavina) → FAD",
+    "B3 (niacina) → NAD⁺",
+    "ácido lipoico"
+   ],
+   "note": "Homólogo del complejo PDH. Segundo CO₂ del ciclo."
+  },
+  "SCS": {
+   "label": "Succinil-CoA sintetasa",
+   "eq": "Succinil-CoA + GDP (o ADP) + Pᵢ ⇌ succinato + CoA-SH + GTP (o ATP)",
+   "in": [
+    "GDP/ADP|adp_m",
+    "Pᵢ|pi_m"
+   ],
+   "out": [
+    "GTP/ATP|atp_m",
+    "CoA-SH|coa_m"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "Única fosforilación a nivel de sustrato del ciclo; el hígado expresa las isoformas de GTP y de ATP."
+  },
+  "SDH": {
+   "label": "Succinato deshidrogenasa (complejo II)",
+   "eq": "Succinato + Q ⇌ fumarato + QH₂ (E-FAD → Fe-S → Q)",
+   "in": [
+    "Q|q"
+   ],
+   "out": [
+    "QH₂|qh2"
+   ],
+   "cof": [
+    "FAD unido covalentemente",
+    "centros Fe-S",
+    "hemo b"
+   ],
+   "vit": [
+    "B2 (riboflavina) → FAD"
+   ],
+   "note": "Única enzima del ciclo unida a la membrana interna; no bombea protones.",
+   "mem": true
+  },
+  "FUM": {
+   "label": "Fumarasa",
+   "eq": "Fumarato + H₂O ⇌ L-malato",
+   "in": [
+    "H₂O"
+   ],
+   "note": "Hidratación estereoespecífica (trans)."
+  },
+  "MDH2": {
+   "label": "Malato deshidrogenasa mitocondrial",
+   "eq": "L-Malato + NAD⁺ ⇌ oxalacetato + NADH + H⁺",
+   "in": [
+    "NAD⁺|nad_m"
+   ],
+   "out": [
+    "NADH + H⁺|nadh_m"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ],
+   "note": "ΔG°' = +29,7 kJ/mol: la citrato sintasa mantiene el oxalacetato muy bajo y tira de la reacción."
+  },
+  "CI": {
+   "label": "Complejo I (NADH:ubiquinona oxidorreductasa)",
+   "eq": "NADH + 5 H⁺(matriz) + Q → NAD⁺ + QH₂ + 4 H⁺(espacio intermembrana)",
+   "in": [
+    "NADH + H⁺|nadh_m",
+    "Q|q"
+   ],
+   "out": [
+    "NAD⁺|nad_m",
+    "QH₂|qh2"
+   ],
+   "cof": [
+    "FMN",
+    "8–9 centros Fe-S"
+   ],
+   "vit": [
+    "B2 (riboflavina) → FMN"
+   ],
+   "H": 4,
+   "mem": true,
+   "note": "Los electrones van del NADH al FMN, a los centros Fe-S y a la ubiquinona; la reducción de Q impulsa el bombeo de 4 H⁺. Inhibido por rotenona y amital."
+  },
+  "CIII_IV": {
+   "label": "Complejos III y IV",
+   "eq": "QH₂ + ½ O₂ + 6 H⁺(matriz) → Q + H₂O + 6 H⁺(espacio intermembrana)",
+   "in": [
+    "QH₂|qh2",
+    "½ O₂|o2"
+   ],
+   "out": [
+    "Q|q",
+    "H₂O"
+   ],
+   "cof": [
+    "hemos b, c₁ (III)",
+    "centro Rieske 2Fe-2S (III)",
+    "hemos a, a₃ (IV)",
+    "CuA, CuB (IV)"
+   ],
+   "H": 6,
+   "mem": true,
+   "note": "Ciclo Q del complejo III: 4 H⁺ al espacio intermembrana por cada QH₂. Complejo IV: 2 H⁺ bombeados y 2 consumidos para formar agua por cada ½ O₂. Inhibidos por antimicina A (III) y por cianuro, CO y azida (IV).",
+   "steps": [
+    {
+     "label": "Complejo III (citocromo bc₁)",
+     "ec": "7.1.1.8",
+     "from": [
+      "qh2"
+     ],
+     "to": [
+      "q",
+      "x:citc"
+     ],
+     "in": [
+      "2 H⁺ (matriz)"
+     ],
+     "out": [
+      "4 H⁺ (esp. intermembrana)"
+     ],
+     "cof": [
+      "hemos b_L, b_H, c₁",
+      "Fe-S de Rieske"
+     ],
+     "H": 4,
+     "mem": true,
+     "eq": "QH₂ + 2 cit c(oxidado) + 2 H⁺(matriz) → Q + 2 cit c(reducido) + 4 H⁺(esp. intermembrana)"
+    },
+    {
+     "label": "Complejo IV (citocromo c oxidasa)",
+     "ec": "7.1.1.9",
+     "from": [
+      "x:citc",
+      "o2"
+     ],
+     "to": [
+      "x:h2o"
+     ],
+     "in": [
+      "4 H⁺ (matriz, sustrato)"
+     ],
+     "out": [
+      "2 H⁺ bombeados"
+     ],
+     "cof": [
+      "hemos a, a₃",
+      "CuA, CuB"
+     ],
+     "H": 2,
+     "mem": true,
+     "eq": "2 cit c(reducido) + 4 H⁺(matriz) + ½ O₂ → 2 cit c(oxidado) + H₂O + 2 H⁺(esp. intermembrana)"
+    }
+   ]
+  },
+  "ATPS": {
+   "label": "ATP sintasa (F₀F₁)",
+   "eq": "ADP + Pᵢ + 3 H⁺(espacio intermembrana) → ATP + H₂O + 3 H⁺(matriz)",
+   "in": [
+    "ADP|adp_m",
+    "Pᵢ|pi_m"
+   ],
+   "out": [
+    "ATP|atp_m",
+    "H₂O"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "H": -3,
+   "mem": true,
+   "note": "Catálisis rotacional (mecanismo de cambio de unión de Boyer): el paso de H⁺ por F₀ hace girar el eje γ, que cambia la conformación de las subunidades β. Inhibida por oligomicina."
+  },
+  "ANT": {
+   "label": "Translocasa de nucleótidos de adenina (ANT)",
+   "eq": "ATP⁴⁻(matriz) + ADP³⁻(citosol) → ATP⁴⁻(citosol) + ADP³⁻(matriz)",
+   "note": "Antiportador electrogénico impulsado por ΔΨ (sale una carga negativa). Inhibido por atractilósido.",
+   "mem": true
+  },
+  "PIC": {
+   "label": "Transportador de fosfato (PiC)",
+   "eq": "H₂PO₄⁻ + H⁺ (citosol) → H₂PO₄⁻ + H⁺ (matriz)",
+   "co": [
+    "H⁺"
+   ],
+   "note": "Simporte con H⁺ (equivale a antiporte con OH⁻): consume el ΔpH. Con la ANT, cada ATP exportado cuesta 1 H⁺ más (4 H⁺ por ATP).",
+   "mem": true
+  },
+  "LEAK": {
+   "label": "Fuga de H⁺ (UCP, desacoplantes)",
+   "eq": "H⁺(espacio intermembrana) → H⁺(matriz) (energía disipada como calor)",
+   "H": -1,
+   "mem": true,
+   "note": "Desacoplantes como el 2,4-dinitrofenol o la termogenina (UCP1) disipan el gradiente sin sintetizar ATP."
+  },
+  "ATP_DEMAND": {
+   "label": "Trabajo celular (ATPasas)",
+   "eq": "ATP + H₂O → ADP + Pᵢ + H⁺",
+   "in": [
+    "H₂O"
+   ],
+   "out": [
+    "H⁺"
+   ],
+   "note": "Bombas iónicas (Na⁺/K⁺-ATPasa), síntesis de proteínas y otros procesos que consumen ATP."
+  },
+  "AK": {
+   "label": "Adenilato quinasa",
+   "eq": "2 ADP ⇌ ATP + AMP",
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "El AMP amplifica las caídas de ATP y activa la AMPK."
+  },
+  "OGC": {
+   "label": "Transportador α-cetoglutarato/malato",
+   "eq": "Malato (citosol) + α-cetoglutarato (matriz) ⇌ malato (matriz) + α-cetoglutarato (citosol)",
+   "mem": true
+  },
+  "DIC": {
+   "label": "Transportador de dicarboxilatos",
+   "eq": "Malato (matriz) + Pᵢ (citosol) ⇌ malato (citosol) + Pᵢ (matriz)",
+   "mem": true
+  },
+  "AGC": {
+   "label": "Citrina (glutamato/aspartato, AGC2)",
+   "eq": "Aspartato (matriz) + glutamato + H⁺ (citosol) → aspartato (citosol) + glutamato + H⁺ (matriz)",
+   "co": [
+    "H⁺"
+   ],
+   "note": "Electrogénico: el ΔΨ hace irreversible la lanzadera malato-aspartato. Su deficiencia causa la citrulinemia de tipo II.",
+   "mem": true
+  },
+  "GC": {
+   "label": "Transportador de glutamato (GC1)",
+   "eq": "Glutamato + H⁺ (citosol) → glutamato + H⁺ (matriz)",
+   "co": [
+    "H⁺"
+   ],
+   "mem": true
+  },
+  "MDH1": {
+   "label": "Malato deshidrogenasa citosólica",
+   "eq": "Oxalacetato + NADH + H⁺ ⇌ L-malato + NAD⁺",
+   "in": [
+    "NADH + H⁺ (glucólisis)|nadh_c"
+   ],
+   "out": [
+    "NAD⁺|nad_c"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ],
+   "note": "En la lanzadera acepta el NADH de la glucólisis; en la gluconeogénesis desde piruvato funciona al revés y exporta poder reductor."
+  },
+  "GOT1": {
+   "label": "Aspartato aminotransferasa citosólica (AST)",
+   "eq": "Aspartato + α-cetoglutarato ⇌ oxalacetato + glutamato",
+   "in": [
+    "α-cetoglutarato|akg_c"
+   ],
+   "out": [
+    "glutamato|glu_c"
+   ],
+   "cof": [
+    "piridoxal fosfato"
+   ],
+   "vit": [
+    "B6 (piridoxina) → PLP"
+   ],
+   "note": "Mecanismo de ping-pong con PLP/PMP."
+  },
+  "GOT2": {
+   "label": "Aspartato aminotransferasa mitocondrial (AST)",
+   "eq": "Oxalacetato + glutamato ⇌ aspartato + α-cetoglutarato",
+   "in": [
+    "glutamato|glu_m"
+   ],
+   "out": [
+    "α-cetoglutarato|akg_m"
+   ],
+   "cof": [
+    "piridoxal fosfato"
+   ],
+   "vit": [
+    "B6 (piridoxina) → PLP"
+   ],
+   "note": "El motor la escribe en sentido aspartato → oxalacetato; en la lanzadera forma aspartato, que sale por la citrina."
+  },
+  "ALT": {
+   "label": "Alanina aminotransferasa (ALT)",
+   "eq": "Alanina + α-cetoglutarato ⇌ piruvato + glutamato",
+   "in": [
+    "α-cetoglutarato|akg_c"
+   ],
+   "out": [
+    "glutamato|glu_c"
+   ],
+   "cof": [
+    "piridoxal fosfato"
+   ],
+   "vit": [
+    "B6 (piridoxina) → PLP"
+   ],
+   "note": "Ciclo glucosa-alanina: el músculo exporta nitrógeno como alanina y el hígado la convierte en glucosa y urea."
+  },
+  "CIC": {
+   "label": "Transportador de citrato (CIC)",
+   "eq": "Citrato (matriz) + malato (citosol) ⇌ citrato (citosol) + malato (matriz)",
+   "mem": true
+  },
+  "ACLY": {
+   "label": "ATP-citrato liasa",
+   "eq": "Citrato + ATP + CoA-SH + H₂O → acetil-CoA + oxalacetato + ADP + Pᵢ",
+   "in": [
+    "ATP|atp_c",
+    "CoA-SH|coa_c",
+    "H₂O"
+   ],
+   "out": [
+    "ADP|adp_c",
+    "Pᵢ|pi_c"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ]
+  },
+  "ME1": {
+   "label": "Enzima málica (NADP⁺)",
+   "eq": "L-Malato + NADP⁺ → piruvato + CO₂ + NADPH + H⁺",
+   "in": [
+    "NADP⁺|nadp_c"
+   ],
+   "out": [
+    "CO₂",
+    "NADPH + H⁺|nadph_c"
+   ],
+   "cof": [
+    "Mn²⁺ o Mg²⁺"
+   ],
+   "vit": [
+    "B3 (niacina) → NADP⁺"
+   ],
+   "note": "Con la vía de las pentosas, aporta el NADPH de la síntesis de ácidos grasos."
+  },
+  "ACC1": {
+   "label": "Acetil-CoA carboxilasa",
+   "eq": "Acetil-CoA + HCO₃⁻ + ATP → malonil-CoA + ADP + Pᵢ + H⁺",
+   "in": [
+    "HCO₃⁻",
+    "ATP|atp_c"
+   ],
+   "out": [
+    "ADP|adp_c",
+    "Pᵢ|pi_c"
+   ],
+   "cof": [
+    "biotina",
+    "Mg²⁺"
+   ],
+   "vit": [
+    "B7 (biotina)"
+   ],
+   "note": "Paso limitante de la síntesis de ácidos grasos: citrato la activa (polimeriza); palmitoil-CoA, AMPK y PKA la inhiben. El malonil-CoA inhibe la CPT1."
+  },
+  "MCD": {
+   "label": "Malonil-CoA descarboxilasa",
+   "eq": "Malonil-CoA + H⁺ → acetil-CoA + CO₂",
+   "out": [
+    "CO₂"
+   ]
+  },
+  "FASN": {
+   "label": "Ácido graso sintasa (FAS)",
+   "eq": "Acetil-CoA + 7 malonil-CoA + 14 NADPH + 14 H⁺ → palmitato + 7 CO₂ + 8 CoA-SH + 14 NADP⁺ + 6 H₂O",
+   "in": [
+    "14 NADPH + 14 H⁺|nadph_c"
+   ],
+   "out": [
+    "7 CO₂",
+    "8 CoA-SH|coa_c",
+    "14 NADP⁺|nadp_c",
+    "6 H₂O"
+   ],
+   "cof": [
+    "4′-fosfopanteteína (ACP)"
+   ],
+   "vit": [
+    "B5 (pantotenato) → ACP",
+    "B3 (niacina) → NADPH"
+   ],
+   "steps": [
+    {
+     "label": "MAT/AT + β-cetoacil-ACP sintasa (KS)",
+     "ec": "2.3.1.41",
+     "from": [
+      "accoa_c",
+      "malcoa"
+     ],
+     "to": [
+      "x:acetoacetilacp"
+     ],
+     "out": [
+      "CO₂",
+      "CoA-SH"
+     ],
+     "eq": "Acetil-ACP + malonil-ACP → acetoacetil-ACP + CO₂ + ACP (la descarboxilación impulsa la condensación)"
+    },
+    {
+     "label": "β-Cetoacil-ACP reductasa (KR)",
+     "ec": "1.1.1.100",
+     "from": [
+      "x:acetoacetilacp"
+     ],
+     "to": [
+      "x:hidroxibutirilacp"
+     ],
+     "in": [
+      "NADPH + H⁺"
+     ],
+     "out": [
+      "NADP⁺"
+     ],
+     "eq": "Acetoacetil-ACP + NADPH + H⁺ → D-β-hidroxibutiril-ACP + NADP⁺"
+    },
+    {
+     "label": "β-Hidroxiacil-ACP deshidratasa (DH)",
+     "ec": "4.2.1.59",
+     "from": [
+      "x:hidroxibutirilacp"
+     ],
+     "to": [
+      "x:butenoilacp"
+     ],
+     "out": [
+      "H₂O"
+     ],
+     "eq": "D-β-Hidroxibutiril-ACP → trans-Δ²-butenoil-ACP + H₂O"
+    },
+    {
+     "label": "Enoil-ACP reductasa (ER)",
+     "ec": "1.3.1.39",
+     "from": [
+      "x:butenoilacp"
+     ],
+     "to": [
+      "x:butirilacp"
+     ],
+     "in": [
+      "NADPH + H⁺"
+     ],
+     "out": [
+      "NADP⁺"
+     ],
+     "eq": "trans-Δ²-Butenoil-ACP + NADPH + H⁺ → butiril-ACP + NADP⁺"
+    },
+    {
+     "label": "6 ciclos más + tioesterasa (TE)",
+     "ec": "3.1.2.14",
+     "from": [
+      "x:butirilacp"
+     ],
+     "to": [
+      "palm_c"
+     ],
+     "in": [
+      "6 malonil-CoA",
+      "12 NADPH"
+     ],
+     "out": [
+      "6 CO₂",
+      "H₂O"
+     ],
+     "eq": "Tras 7 ciclos (cada uno añade 2 C del malonil-CoA), la tioesterasa libera palmitato (16:0) del ACP"
+    }
+   ]
+  },
+  "ACSL": {
+   "label": "Acil-CoA sintetasa",
+   "eq": "Palmitato + CoA-SH + ATP → palmitoil-CoA + AMP + PPᵢ;  PPᵢ + H₂O → 2 Pᵢ",
+   "in": [
+    "CoA-SH|coa_c",
+    "ATP|atp_c"
+   ],
+   "out": [
+    "AMP|amp_c",
+    "2 Pᵢ|pi_c"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "Activación por un intermediario acil-adenilato; gasta el equivalente de 2 ATP. En la membrana mitocondrial externa y el RE."
+  },
+  "GPAT": {
+   "label": "GPAT, AGPAT, lipina y DGAT",
+   "eq": "Glicerol-3-P + 3 acil-CoA + H₂O → triacilglicerol + 3 CoA-SH + Pᵢ",
+   "out": [
+    "3 CoA-SH|coa_c",
+    "Pᵢ|pi_c"
+   ],
+   "steps": [
+    {
+     "label": "Glicerol-3-P aciltransferasa (GPAT)",
+     "ec": "2.3.1.15",
+     "from": [
+      "g3p_c",
+      "palmcoa_c"
+     ],
+     "to": [
+      "x:lpa"
+     ],
+     "out": [
+      "CoA-SH"
+     ],
+     "eq": "Glicerol-3-P + acil-CoA → ácido lisofosfatídico + CoA-SH"
+    },
+    {
+     "label": "Acilglicerol-3-P aciltransferasa (AGPAT)",
+     "ec": "2.3.1.51",
+     "from": [
+      "x:lpa",
+      "palmcoa_c@2"
+     ],
+     "to": [
+      "x:pa"
+     ],
+     "out": [
+      "CoA-SH"
+     ],
+     "eq": "Ácido lisofosfatídico + acil-CoA → ácido fosfatídico + CoA-SH"
+    },
+    {
+     "label": "Fosfatidato fosfatasa (lipina)",
+     "ec": "3.1.3.4",
+     "from": [
+      "x:pa"
+     ],
+     "to": [
+      "x:dag"
+     ],
+     "in": [
+      "H₂O"
+     ],
+     "out": [
+      "Pᵢ"
+     ],
+     "eq": "Ácido fosfatídico + H₂O → 1,2-diacilglicerol + Pᵢ"
+    },
+    {
+     "label": "Diacilglicerol aciltransferasa (DGAT)",
+     "ec": "2.3.1.20",
+     "from": [
+      "x:dag",
+      "palmcoa_c@3"
+     ],
+     "to": [
+      "tag"
+     ],
+     "out": [
+      "CoA-SH"
+     ],
+     "eq": "1,2-Diacilglicerol + acil-CoA → triacilglicerol + CoA-SH"
+    }
+   ]
+  },
+  "ATGL": {
+   "label": "ATGL, HSL y MGL (lipólisis)",
+   "eq": "Triacilglicerol + 3 H₂O → glicerol + 3 ácidos grasos",
+   "in": [
+    "3 H₂O"
+   ],
+   "note": "En el hepatocito también por lipofagia (lipasa ácida lisosómica)."
+  },
+  "CPT1": {
+   "label": "Lanzadera de carnitina (CPT1 → CACT → CPT2)",
+   "eq": "Palmitoil-CoA (citosol) + carnitina → palmitoil-carnitina → (matriz) palmitoil-carnitina + CoA-SH → palmitoil-CoA (matriz) + carnitina",
+   "in": [
+    "CoA-SH (matriz)|coa_m"
+   ],
+   "out": [
+    "CoA-SH (citosol)|coa_c"
+   ],
+   "note": "La CPT1 (membrana externa) es el paso limitante de la β-oxidación y la inhibe el malonil-CoA: así no se oxidan los ácidos grasos mientras se sintetizan.",
+   "mem": true,
+   "steps": [
+    {
+     "label": "Carnitina palmitoiltransferasa 1 (CPT1)",
+     "ec": "2.3.1.21",
+     "from": [
+      "palmcoa_c"
+     ],
+     "to": [
+      "x:acilcarn_c"
+     ],
+     "in": [
+      "carnitina"
+     ],
+     "out": [
+      "CoA-SH (citosol)"
+     ],
+     "eq": "Palmitoil-CoA + carnitina → palmitoil-carnitina + CoA-SH (membrana externa; inhibida por malonil-CoA)"
+    },
+    {
+     "label": "Translocasa acil-carnitina/carnitina (CACT)",
+     "from": [
+      "x:acilcarn_c"
+     ],
+     "to": [
+      "x:acilcarn_m"
+     ],
+     "out": [
+      "carnitina → citosol"
+     ],
+     "mem": true,
+     "eq": "Palmitoil-carnitina (esp. intermembrana) + carnitina (matriz) → palmitoil-carnitina (matriz) + carnitina (esp. intermembrana)"
+    },
+    {
+     "label": "Carnitina palmitoiltransferasa 2 (CPT2)",
+     "ec": "2.3.1.21",
+     "from": [
+      "x:acilcarn_m"
+     ],
+     "to": [
+      "palmcoa_m"
+     ],
+     "in": [
+      "CoA-SH (matriz)"
+     ],
+     "out": [
+      "carnitina"
+     ],
+     "eq": "Palmitoil-carnitina + CoA-SH → palmitoil-CoA + carnitina (cara interna de la membrana interna)"
+    }
+   ]
+  },
+  "BOX": {
+   "label": "β-oxidación (4 enzimas, 7 vueltas)",
+   "eq": "Palmitoil-CoA + 7 CoA-SH + 7 FAD + 7 NAD⁺ + 7 H₂O → 8 acetil-CoA + 7 FADH₂ + 7 NADH + 7 H⁺",
+   "in": [
+    "7 CoA-SH|coa_m",
+    "7 NAD⁺|nad_m",
+    "7 H₂O"
+   ],
+   "out": [
+    "7 NADH + 7 H⁺ → complejo I|nadh_m",
+    "7 FADH₂ → ETF → Q|qh2"
+   ],
+   "cof": [
+    "FAD",
+    "NAD⁺",
+    "CoA"
+   ],
+   "vit": [
+    "B2 (riboflavina) → FAD",
+    "B3 (niacina) → NAD⁺",
+    "B5 (pantotenato) → CoA"
+   ],
+   "steps": [
+    {
+     "label": "Acil-CoA deshidrogenasa (ACADL/ACADM)",
+     "ec": "1.3.8.7",
+     "from": [
+      "palmcoa_m"
+     ],
+     "to": [
+      "x:enoilcoa"
+     ],
+     "in": [
+      "FAD"
+     ],
+     "out": [
+      "FADH₂ → ETF → Q"
+     ],
+     "vit": [
+      "B2"
+     ],
+     "eq": "Acil-CoA + E-FAD → trans-Δ²-enoil-CoA + E-FADH₂"
+    },
+    {
+     "label": "Enoil-CoA hidratasa (ECHS1)",
+     "ec": "4.2.1.17",
+     "from": [
+      "x:enoilcoa"
+     ],
+     "to": [
+      "x:hidroxiacilcoa"
+     ],
+     "in": [
+      "H₂O"
+     ],
+     "eq": "trans-Δ²-Enoil-CoA + H₂O → L-β-hidroxiacil-CoA"
+    },
+    {
+     "label": "β-Hidroxiacil-CoA deshidrogenasa (HADH)",
+     "ec": "1.1.1.35",
+     "from": [
+      "x:hidroxiacilcoa"
+     ],
+     "to": [
+      "x:cetoacilcoa"
+     ],
+     "in": [
+      "NAD⁺"
+     ],
+     "out": [
+      "NADH + H⁺ → complejo I"
+     ],
+     "vit": [
+      "B3"
+     ],
+     "eq": "L-β-Hidroxiacil-CoA + NAD⁺ → β-cetoacil-CoA + NADH + H⁺"
+    },
+    {
+     "label": "Acil-CoA acetiltransferasa (tiolasa, ACAA2)",
+     "ec": "2.3.1.16",
+     "from": [
+      "x:cetoacilcoa"
+     ],
+     "to": [
+      "x:miristoilcoa",
+      "accoa_m"
+     ],
+     "in": [
+      "CoA-SH"
+     ],
+     "vit": [
+      "B5"
+     ],
+     "eq": "β-Cetoacil-CoA + CoA-SH → acil-CoA (2 C menos) + acetil-CoA"
+    }
+   ]
+  },
+  "ACAT1": {
+   "label": "Tiolasa (acetoacetil-CoA tiolasa)",
+   "eq": "2 Acetil-CoA ⇌ acetoacetil-CoA + CoA-SH",
+   "out": [
+    "CoA-SH|coa_m"
+   ],
+   "vit": [
+    "B5 (pantotenato) → CoA"
+   ]
+  },
+  "HMGCS2": {
+   "label": "HMG-CoA sintasa mitocondrial",
+   "eq": "Acetoacetil-CoA + acetil-CoA + H₂O → HMG-CoA + CoA-SH",
+   "in": [
+    "H₂O"
+   ],
+   "out": [
+    "CoA-SH|coa_m"
+   ],
+   "note": "Enzima comprometida de la cetogénesis; inducida en el ayuno (PPARα)."
+  },
+  "HMGCL": {
+   "label": "HMG-CoA liasa",
+   "eq": "HMG-CoA → acetoacetato + acetil-CoA",
+   "note": "El acetoacetato se descarboxila espontáneamente en parte a acetona + CO₂."
+  },
+  "BDH1": {
+   "label": "D-β-Hidroxibutirato deshidrogenasa",
+   "eq": "Acetoacetato + NADH + H⁺ ⇌ D-β-hidroxibutirato + NAD⁺",
+   "in": [
+    "NADH + H⁺|nadh_m"
+   ],
+   "out": [
+    "NAD⁺|nad_m"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ],
+   "note": "El cociente β-hidroxibutirato/acetoacetato refleja el NADH/NAD⁺ mitocondrial."
+  },
+  "ACAT2": {
+   "label": "Tiolasa citosólica",
+   "eq": "2 Acetil-CoA ⇌ acetoacetil-CoA + CoA-SH",
+   "out": [
+    "CoA-SH|coa_c"
+   ],
+   "vit": [
+    "B5 (pantotenato) → CoA"
+   ]
+  },
+  "HMGCS1": {
+   "label": "HMG-CoA sintasa citosólica",
+   "eq": "Acetoacetil-CoA + acetil-CoA + H₂O → HMG-CoA + CoA-SH",
+   "in": [
+    "H₂O"
+   ],
+   "out": [
+    "CoA-SH|coa_c"
+   ]
+  },
+  "HMGCR": {
+   "label": "HMG-CoA reductasa",
+   "eq": "HMG-CoA + 2 NADPH + 2 H⁺ → mevalonato + 2 NADP⁺ + CoA-SH",
+   "in": [
+    "2 NADPH + 2 H⁺|nadph_c"
+   ],
+   "out": [
+    "2 NADP⁺|nadp_c",
+    "CoA-SH|coa_c"
+   ],
+   "vit": [
+    "B3 (niacina) → NADPH"
+   ],
+   "note": "Paso limitante de la síntesis de colesterol, en la membrana del RE. Diana de las estatinas; la regulan SREBP-2, su degradación (INSIG), la AMPK y la insulina/glucagón."
+  },
+  "MVK": {
+   "label": "Mevalonato quinasas y descarboxilasa",
+   "eq": "Mevalonato + 3 ATP → Δ³-isopentenil pirofosfato + 3 ADP + Pᵢ + CO₂",
+   "in": [
+    "3 ATP|atp_c"
+   ],
+   "out": [
+    "3 ADP|adp_c",
+    "Pᵢ|pi_c",
+    "CO₂"
+   ],
+   "steps": [
+    {
+     "label": "Mevalonato quinasa",
+     "ec": "2.7.1.36",
+     "from": [
+      "mev"
+     ],
+     "to": [
+      "x:fosfomev"
+     ],
+     "in": [
+      "ATP"
+     ],
+     "out": [
+      "ADP"
+     ],
+     "eq": "Mevalonato + ATP → 5-fosfomevalonato + ADP"
+    },
+    {
+     "label": "Fosfomevalonato quinasa",
+     "ec": "2.7.4.2",
+     "from": [
+      "x:fosfomev"
+     ],
+     "to": [
+      "x:pirofosfomev"
+     ],
+     "in": [
+      "ATP"
+     ],
+     "out": [
+      "ADP"
+     ],
+     "eq": "5-Fosfomevalonato + ATP → 5-pirofosfomevalonato + ADP"
+    },
+    {
+     "label": "Pirofosfomevalonato descarboxilasa",
+     "ec": "4.1.1.33",
+     "from": [
+      "x:pirofosfomev"
+     ],
+     "to": [
+      "ipp"
+     ],
+     "in": [
+      "ATP"
+     ],
+     "out": [
+      "ADP",
+      "Pᵢ",
+      "CO₂"
+     ],
+     "eq": "5-Pirofosfomevalonato + ATP → Δ³-isopentenil pirofosfato + ADP + Pᵢ + CO₂"
+    }
+   ]
+  },
+  "SQS": {
+   "label": "Isoprenos → escualeno → colesterol",
+   "eq": "6 IPP → escualeno → lanosterol → colesterol (con NADPH y O₂; se pierden 3 C)",
+   "in": [
+    "NADPH|nadph_c",
+    "O₂"
+   ],
+   "out": [
+    "NADP⁺|nadp_c",
+    "PPᵢ",
+    "CO₂"
+   ],
+   "steps": [
+    {
+     "label": "IPP isomerasa",
+     "ec": "5.3.3.2",
+     "from": [
+      "ipp"
+     ],
+     "to": [
+      "x:dmapp"
+     ],
+     "eq": "Δ³-Isopentenil pirofosfato ⇌ dimetilalil pirofosfato"
+    },
+    {
+     "label": "Prenil transferasa (FPP sintasa)",
+     "ec": "2.5.1.1",
+     "from": [
+      "x:dmapp",
+      "ipp@2"
+     ],
+     "to": [
+      "x:gpp"
+     ],
+     "out": [
+      "PPᵢ"
+     ],
+     "eq": "Dimetilalil-PP + IPP → geranil pirofosfato (C10) + PPᵢ (condensación cabeza-cola)"
+    },
+    {
+     "label": "Prenil transferasa (FPP sintasa)",
+     "ec": "2.5.1.10",
+     "from": [
+      "x:gpp",
+      "ipp@3"
+     ],
+     "to": [
+      "x:fpp"
+     ],
+     "out": [
+      "PPᵢ"
+     ],
+     "eq": "Geranil-PP + IPP → farnesil pirofosfato (C15) + PPᵢ"
+    },
+    {
+     "label": "Escualeno sintasa",
+     "ec": "2.5.1.21",
+     "from": [
+      "x:fpp"
+     ],
+     "to": [
+      "x:escualeno"
+     ],
+     "in": [
+      "2 FPP",
+      "NADPH"
+     ],
+     "out": [
+      "2 PPᵢ",
+      "NADP⁺"
+     ],
+     "eq": "2 Farnesil-PP + NADPH + H⁺ → escualeno (C30) + 2 PPᵢ + NADP⁺ (cola-cola)"
+    },
+    {
+     "label": "Escualeno monooxigenasa + lanosterol sintasa",
+     "ec": "1.14.14.17",
+     "from": [
+      "x:escualeno"
+     ],
+     "to": [
+      "x:lanosterol"
+     ],
+     "in": [
+      "O₂",
+      "NADPH"
+     ],
+     "out": [
+      "H₂O"
+     ],
+     "cof": [
+      "FAD"
+     ],
+     "eq": "Escualeno + O₂ + NADPH + H⁺ → 2,3-epoxiescualeno + H₂O + NADP⁺ → (ciclación) lanosterol"
+    },
+    {
+     "label": "≈ 19 pasos (CYP51 y otros)",
+     "from": [
+      "x:lanosterol"
+     ],
+     "to": [
+      "chol"
+     ],
+     "in": [
+      "O₂",
+      "NADPH"
+     ],
+     "out": [
+      "3 C (CO₂ y formiato)"
+     ],
+     "eq": "Lanosterol → colesterol: eliminación de 3 metilos, desplazamiento y reducción de dobles enlaces"
+    }
+   ]
+  },
+  "GLN_T": {
+   "label": "SNAT3 + transportador mitocondrial",
+   "eq": "Glutamina (sangre) → glutamina (matriz)",
+   "co": [
+    "Na⁺"
+   ],
+   "mem": true
+  },
+  "GLS2": {
+   "label": "Glutaminasa hepática",
+   "eq": "Glutamina + H₂O → glutamato + NH₄⁺",
+   "in": [
+    "H₂O"
+   ],
+   "note": "Libera el NH₄⁺ directamente en la matriz, donde está la CPS I."
+  },
+  "GLUD1": {
+   "label": "Glutamato deshidrogenasa",
+   "eq": "L-Glutamato + NAD(P)⁺ + H₂O ⇌ α-cetoglutarato + NH₄⁺ + NAD(P)H + H⁺",
+   "in": [
+    "NAD⁺|nad_m",
+    "H₂O"
+   ],
+   "out": [
+    "NADH + H⁺|nadh_m",
+    "α-cetoglutarato → Krebs|akg_m"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ],
+   "note": "Desaminación oxidativa: la transdesaminación (transaminasa + GDH) libera el nitrógeno de casi todos los aminoácidos. ADP la activa; GTP la inhibe."
+  },
+  "CPS1": {
+   "label": "Carbamoil fosfato sintetasa I",
+   "eq": "NH₄⁺ + HCO₃⁻ + 2 ATP → carbamoil fosfato + 2 ADP + Pᵢ",
+   "in": [
+    "HCO₃⁻",
+    "2 ATP|atp_m"
+   ],
+   "out": [
+    "2 ADP|adp_m",
+    "Pᵢ|pi_m"
+   ],
+   "cof": [
+    "N-acetilglutamato (activador obligado)",
+    "Mg²⁺"
+   ],
+   "note": "Paso limitante del ciclo de la urea. La N-acetilglutamato sintasa (acetil-CoA + glutamato) responde a la arginina."
+  },
+  "OTC": {
+   "label": "Ornitina transcarbamilasa",
+   "eq": "Carbamoil fosfato + ornitina → citrulina + Pᵢ",
+   "out": [
+    "Pᵢ|pi_m"
+   ]
+  },
+  "ORNT1": {
+   "label": "Antiportador ornitina/citrulina (ORNT1)",
+   "eq": "Ornitina (citosol) + citrulina (matriz) ⇌ ornitina (matriz) + citrulina (citosol)",
+   "mem": true
+  },
+  "ASS1": {
+   "label": "Argininosuccinato sintetasa",
+   "eq": "Citrulina + aspartato + ATP → argininosuccinato + AMP + PPᵢ;  PPᵢ + H₂O → 2 Pᵢ",
+   "in": [
+    "ATP|atp_c"
+   ],
+   "out": [
+    "AMP|amp_c",
+    "2 Pᵢ|pi_c"
+   ],
+   "cof": [
+    "Mg²⁺"
+   ],
+   "note": "Vía un intermediario citrulil-AMP; entra el segundo nitrógeno (del aspartato)."
+  },
+  "ASL": {
+   "label": "Argininosuccinato liasa",
+   "eq": "Argininosuccinato ⇌ arginina + fumarato",
+   "out": [
+    "fumarato → Krebs|fum_c"
+   ]
+  },
+  "ARG1": {
+   "label": "Arginasa 1",
+   "eq": "Arginina + H₂O → urea + ornitina",
+   "in": [
+    "H₂O"
+   ],
+   "cof": [
+    "Mn²⁺ (binuclear)"
+   ]
+  },
+  "FH1": {
+   "label": "Fumarasa citosólica",
+   "eq": "Fumarato + H₂O ⇌ L-malato",
+   "in": [
+    "H₂O"
+   ]
+  },
+  "ADH1": {
+   "label": "Alcohol deshidrogenasa",
+   "eq": "Etanol + NAD⁺ ⇌ acetaldehído + NADH + H⁺",
+   "in": [
+    "NAD⁺|nad_c"
+   ],
+   "out": [
+    "NADH + H⁺|nadh_c"
+   ],
+   "cof": [
+    "Zn²⁺"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ]
+  },
+  "ALDH2": {
+   "label": "Aldehído deshidrogenasa 2 (mitocondria)",
+   "eq": "Acetaldehído + NAD⁺ + H₂O → acetato + NADH + 2 H⁺",
+   "in": [
+    "NAD⁺|nad_m",
+    "H₂O"
+   ],
+   "out": [
+    "NADH + H⁺|nadh_m"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ]
+  },
+  "CYP2E1": {
+   "label": "CYP2E1 (sistema microsomal, MEOS)",
+   "eq": "Etanol + NADPH + H⁺ + O₂ → acetaldehído + NADP⁺ + 2 H₂O",
+   "in": [
+    "NADPH + H⁺|nadph_c",
+    "O₂|o2"
+   ],
+   "out": [
+    "NADP⁺|nadp_c",
+    "2 H₂O"
+   ],
+   "cof": [
+    "hemo (citocromo P-450)",
+    "FAD y FMN (reductasa)"
+   ],
+   "vit": [
+    "B2 (riboflavina) → FAD, FMN"
+   ],
+   "note": "Oxidasa de función mixta del RE liso; inducible por el consumo crónico de alcohol; genera especies reactivas de oxígeno."
+  },
+  "PROTEOL": {
+   "label": "Proteasoma 26S y autofagia lisosómica",
+   "eq": "Proteína + (n−1) H₂O → n aminoácidos (proteasoma: + ATP para ubiquitinar y desplegar)",
+   "in": [
+    "H₂O",
+    "ATP (ubiquitina, proteasoma)"
+   ],
+   "note": "Las proteínas marcadas con poliubiquitina se degradan en el proteasoma; los orgánulos y proteínas de vida larga, en los lisosomas (catepsinas) por autofagia, que aumenta en el ayuno (glucagón) y la inhibe la insulina (mTORC1).",
+   "steps": [
+    {
+     "label": "Proteasoma / catepsinas lisosómicas",
+     "from": [
+      "prot"
+     ],
+     "to": [
+      "ala_c",
+      "ser_c",
+      "asp_c",
+      "glu_c",
+      "phe_c",
+      "tyr_c",
+      "leu_c"
+     ],
+     "in": [
+      "H₂O",
+      "ATP"
+     ],
+     "eq": "Proteína → aminoácidos libres (mezcla representativa)"
+    }
+   ]
+  },
+  "SER_T": {
+   "label": "ASCT1/SNAT2",
+   "eq": "Serina + Na⁺ (sangre) ⇌ serina + Na⁺ (citosol)",
+   "co": [
+    "Na⁺"
+   ],
+   "mem": true
+  },
+  "PHE_T": {
+   "label": "LAT1 (sistema L)",
+   "eq": "Fenilalanina (sangre) ⇌ fenilalanina (citosol)",
+   "mem": true
+  },
+  "LEU_T": {
+   "label": "LAT1 (sistema L)",
+   "eq": "Leucina (sangre) ⇌ leucina (citosol)",
+   "mem": true
+  },
+  "SDS": {
+   "label": "Serina deshidratasa",
+   "eq": "Serina → piruvato + NH₄⁺ (vía aminoacrilato; desaminación no oxidativa)",
+   "out": [
+    "NH₄⁺ → ciclo de la urea|nh4_m"
+   ],
+   "cof": [
+    "piridoxal fosfato"
+   ],
+   "vit": [
+    "B6 (piridoxina) → PLP"
+   ],
+   "note": "Serina → aminoacrilato (deshidratación) → iminopiruvato → piruvato + NH₄⁺ (hidrólisis). Aminoácido glucogénico."
+  },
+  "PAH": {
+   "label": "Fenilalanina hidroxilasa",
+   "eq": "Fenilalanina + tetrahidrobiopterina + O₂ → tirosina + dihidrobiopterina + H₂O",
+   "in": [
+    "BH₄|bh4",
+    "O₂|o2"
+   ],
+   "out": [
+    "BH₂|bh2",
+    "H₂O"
+   ],
+   "cof": [
+    "tetrahidrobiopterina (BH₄)",
+    "Fe²⁺"
+   ],
+   "note": "Oxidasa de función mixta: un átomo de O₂ va a la tirosina y otro al agua. Su deficiencia causa la fenilcetonuria (PKU); la deficiencia de la síntesis o regeneración de BH₄, una hiperfenilalaninemia «maligna»."
+  },
+  "QDPR": {
+   "label": "Dihidrobiopterina reductasa",
+   "eq": "Dihidrobiopterina + NADH + H⁺ → tetrahidrobiopterina + NAD⁺",
+   "in": [
+    "NADH + H⁺|nadh_c"
+   ],
+   "out": [
+    "NAD⁺|nad_c"
+   ],
+   "vit": [
+    "B3 (niacina) → NAD⁺"
+   ]
+  },
+  "TAT": {
+   "label": "Tirosina aminotransferasa",
+   "eq": "Tirosina + α-cetoglutarato ⇌ p-hidroxifenilpiruvato + glutamato",
+   "in": [
+    "α-cetoglutarato|akg_c"
+   ],
+   "out": [
+    "glutamato|glu_c"
+   ],
+   "cof": [
+    "piridoxal fosfato"
+   ],
+   "vit": [
+    "B6 (piridoxina) → PLP"
+   ]
+  },
+  "HPD_FAH": {
+   "label": "p-Hidroxifenilpiruvato → fumarato + acetoacetato",
+   "eq": "p-Hidroxifenilpiruvato + 2 O₂ + H₂O → fumarato + acetoacetato + CO₂",
+   "in": [
+    "2 O₂|o2",
+    "H₂O"
+   ],
+   "out": [
+    "CO₂"
+   ],
+   "cof": [
+    "Fe²⁺",
+    "ascorbato",
+    "glutatión"
+   ],
+   "vit": [
+    "C (ascorbato)"
+   ],
+   "steps": [
+    {
+     "label": "p-Hidroxifenilpiruvato dioxigenasa",
+     "ec": "1.13.11.27",
+     "from": [
+      "hpp"
+     ],
+     "to": [
+      "x:homogentisato"
+     ],
+     "in": [
+      "O₂"
+     ],
+     "out": [
+      "CO₂"
+     ],
+     "cof": [
+      "Fe²⁺",
+      "ascorbato"
+     ],
+     "vit": [
+      "C"
+     ],
+     "eq": "p-Hidroxifenilpiruvato + O₂ → homogentisato + CO₂"
+    },
+    {
+     "label": "Homogentisato 1,2-dioxigenasa",
+     "ec": "1.13.11.5",
+     "from": [
+      "x:homogentisato"
+     ],
+     "to": [
+      "x:maleilacetoacetato"
+     ],
+     "in": [
+      "O₂"
+     ],
+     "cof": [
+      "Fe²⁺"
+     ],
+     "eq": "Homogentisato + O₂ → 4-maleilacetoacetato (su deficiencia: alcaptonuria)"
+    },
+    {
+     "label": "Maleilacetoacetato isomerasa",
+     "ec": "5.2.1.2",
+     "from": [
+      "x:maleilacetoacetato"
+     ],
+     "to": [
+      "x:fumarilacetoacetato"
+     ],
+     "cof": [
+      "glutatión"
+     ],
+     "eq": "4-Maleilacetoacetato → 4-fumarilacetoacetato (isomerización cis → trans)"
+    },
+    {
+     "label": "Fumarilacetoacetasa",
+     "ec": "3.7.1.2",
+     "from": [
+      "x:fumarilacetoacetato"
+     ],
+     "to": [
+      "fum_c",
+      "acac_c"
+     ],
+     "in": [
+      "H₂O"
+     ],
+     "eq": "4-Fumarilacetoacetato + H₂O → fumarato + acetoacetato (su deficiencia: tirosinemia de tipo I)"
+    }
+   ]
+  },
+  "ACAC_C_T": {
+   "label": "MCT1",
+   "eq": "Acetoacetato⁻ + H⁺ (citosol) → acetoacetato⁻ + H⁺ (sangre)",
+   "co": [
+    "H⁺"
+   ],
+   "mem": true
+  },
+  "LEU_MT": {
+   "label": "Transportador mitocondrial de BCAA",
+   "eq": "Leucina (citosol) ⇌ leucina (matriz)",
+   "mem": true
+  },
+  "BCAT2": {
+   "label": "Aminotransferasa de aminoácidos ramificados (BCAT)",
+   "eq": "Leucina + α-cetoglutarato ⇌ α-cetoisocaproato + glutamato",
+   "in": [
+    "α-cetoglutarato|akg_m"
+   ],
+   "out": [
+    "glutamato|glu_m"
+   ],
+   "cof": [
+    "piridoxal fosfato"
+   ],
+   "vit": [
+    "B6 (piridoxina) → PLP"
+   ],
+   "note": "Baja en el hepatocito: el músculo transamina la mayor parte de los aminoácidos ramificados."
+  },
+  "BCKDH": {
+   "label": "α-Cetoácido deshidrogenasa de cadena ramificada (BCKDH)",
+   "eq": "α-Cetoisocaproato + CoA-SH + NAD⁺ → isovaleril-CoA + CO₂ + NADH + H⁺",
+   "in": [
+    "CoA-SH|coa_m",
+    "NAD⁺|nad_m"
+   ],
+   "out": [
+    "CO₂",
+    "NADH + H⁺|nadh_m"
+   ],
+   "cof": [
+    "TPP (E1)",
+    "lipoato (E2)",
+    "CoA",
+    "FAD (E3)",
+    "NAD⁺"
+   ],
+   "vit": [
+    "B1 (tiamina) → TPP",
+    "B5 (pantotenato) → CoA",
+    "B2 (riboflavina) → FAD",
+    "B3 (niacina) → NAD⁺",
+    "ácido lipoico"
+   ],
+   "note": "Complejo homólogo de la PDH y la α-KGDH (comparte E3). Su deficiencia es la enfermedad de la orina con olor a jarabe de arce."
+  },
+  "LEU_HMG": {
+   "label": "IVD, MCC y metilglutaconil-CoA hidratasa",
+   "eq": "Isovaleril-CoA + FAD + HCO₃⁻ + ATP + H₂O → HMG-CoA + FADH₂ + ADP + Pᵢ",
+   "in": [
+    "ATP|atp_m",
+    "HCO₃⁻",
+    "H₂O"
+   ],
+   "out": [
+    "ADP|adp_m",
+    "Pᵢ|pi_m",
+    "FADH₂ → ETF → Q|qh2"
+   ],
+   "cof": [
+    "FAD",
+    "biotina"
+   ],
+   "vit": [
+    "B2 (riboflavina) → FAD",
+    "B7 (biotina)"
+   ],
+   "steps": [
+    {
+     "label": "Isovaleril-CoA deshidrogenasa (IVD)",
+     "ec": "1.3.8.4",
+     "from": [
+      "ivcoa"
+     ],
+     "to": [
+      "x:metilcrotonilcoa"
+     ],
+     "in": [
+      "FAD"
+     ],
+     "out": [
+      "FADH₂ → ETF → Q"
+     ],
+     "vit": [
+      "B2"
+     ],
+     "eq": "Isovaleril-CoA + E-FAD → β-metilcrotonil-CoA + E-FADH₂"
+    },
+    {
+     "label": "β-Metilcrotonil-CoA carboxilasa (MCC)",
+     "ec": "6.4.1.4",
+     "from": [
+      "x:metilcrotonilcoa"
+     ],
+     "to": [
+      "x:metilglutaconilcoa"
+     ],
+     "in": [
+      "HCO₃⁻",
+      "ATP"
+     ],
+     "out": [
+      "ADP",
+      "Pᵢ"
+     ],
+     "cof": [
+      "biotina"
+     ],
+     "vit": [
+      "B7 (biotina)"
+     ],
+     "eq": "β-Metilcrotonil-CoA + HCO₃⁻ + ATP → β-metilglutaconil-CoA + ADP + Pᵢ"
+    },
+    {
+     "label": "Metilglutaconil-CoA hidratasa",
+     "ec": "4.2.1.18",
+     "from": [
+      "x:metilglutaconilcoa"
+     ],
+     "to": [
+      "hmgcoa_m"
+     ],
+     "in": [
+      "H₂O"
+     ],
+     "eq": "β-Metilglutaconil-CoA + H₂O → β-hidroxi-β-metilglutaril-CoA (HMG-CoA)"
+    }
+   ]
+  }
+ },
+ "pathways": {
+  "glucolisis": {
+   "summary": "Glucosa + 2 NAD⁺ + 2 ADP + 2 Pᵢ → 2 piruvato + 2 NADH + 2 H⁺ + 2 ATP + 2 H₂O",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 10.6
+    }
+   ],
+   "layout": {
+    "lac_b": [
+     0,
+     0
+    ],
+    "glc_b": [
+     1,
+     0
+    ],
+    "glc_c": [
+     1,
+     1
+    ],
+    "g6p": [
+     1,
+     2
+    ],
+    "f6p": [
+     1,
+     3
+    ],
+    "f26bp": [
+     2.3,
+     3
+    ],
+    "f16bp": [
+     1,
+     4
+    ],
+    "gap": [
+     1,
+     5
+    ],
+    "dhap": [
+     2.2,
+     5
+    ],
+    "bpg": [
+     1,
+     6
+    ],
+    "pg3": [
+     1,
+     7
+    ],
+    "pg2": [
+     1,
+     8
+    ],
+    "pep": [
+     1,
+     9
+    ],
+    "pyr_c": [
+     1,
+     10
+    ],
+    "lac_c": [
+     0,
+     10
+    ]
+   }
+  },
+  "gluconeogenesis": {
+   "summary": "2 Piruvato + 4 ATP + 2 GTP + 2 NADH + 2 H⁺ + 4 H₂O → glucosa + 4 ADP + 2 GDP + 6 Pᵢ + 2 NAD⁺",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 10.7
+    },
+    {
+     "id": "m",
+     "y0": 10.7,
+     "y1": 13.2
+    }
+   ],
+   "layout": {
+    "ala_b": [
+     -1,
+     0
+    ],
+    "lac_b": [
+     0,
+     0
+    ],
+    "glc_b": [
+     2,
+     0
+    ],
+    "glyc_b": [
+     3.2,
+     0
+    ],
+    "glc_c": [
+     2,
+     1
+    ],
+    "glyc_c": [
+     3.2,
+     1
+    ],
+    "g6p": [
+     2,
+     2
+    ],
+    "f6p": [
+     2,
+     3
+    ],
+    "f26bp": [
+     0.8,
+     3.5
+    ],
+    "g3p_c": [
+     3.2,
+     3
+    ],
+    "f16bp": [
+     2,
+     4
+    ],
+    "gap": [
+     2,
+     5
+    ],
+    "dhap": [
+     3.2,
+     5
+    ],
+    "bpg": [
+     2,
+     6
+    ],
+    "pg3": [
+     2,
+     7
+    ],
+    "lac_c": [
+     0,
+     7
+    ],
+    "pg2": [
+     2,
+     8
+    ],
+    "ala_c": [
+     -1,
+     8.5
+    ],
+    "pyr_c": [
+     0,
+     8.5
+    ],
+    "pep": [
+     2,
+     9
+    ],
+    "oaa_c": [
+     1,
+     9
+    ],
+    "mal_c": [
+     1,
+     10.1
+    ],
+    "pyr_m": [
+     0,
+     11.6
+    ],
+    "mal_m": [
+     1,
+     11.6
+    ],
+    "oaa_m": [
+     0.5,
+     12.7
+    ]
+   }
+  },
+  "glucogeno": {
+   "summary": "Síntesis: glucosa-1-P + UTP + glucógeno(n) → glucógeno(n+1) + UDP + 2 Pᵢ.  Degradación: glucógeno(n) + Pᵢ → glucógeno(n−1) + glucosa-1-P",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 4.9
+    }
+   ],
+   "layout": {
+    "glc_b": [
+     0,
+     0
+    ],
+    "glc_c": [
+     0,
+     1
+    ],
+    "g6p": [
+     0,
+     2
+    ],
+    "g1p": [
+     0,
+     3.1
+    ],
+    "udpg": [
+     -0.9,
+     4.3
+    ],
+    "glycogen": [
+     0.9,
+     4.3
+    ]
+   }
+  },
+  "pentosas": {
+   "summary": "Fase oxidativa: glucosa-6-P + 2 NADP⁺ + H₂O → ribosa-5-P + CO₂ + 2 NADPH + 2 H⁺.  Fase no oxidativa: 3 pentosas-5-P ⇌ 2 fructosa-6-P + gliceraldehído-3-P",
+   "bands": [
+    {
+     "id": "c",
+     "y0": -0.6,
+     "y1": 8.6
+    }
+   ],
+   "layout": {
+    "g6p": [
+     0,
+     0
+    ],
+    "x:pglactona": [
+     0,
+     1.1
+    ],
+    "pg6": [
+     0,
+     2.2
+    ],
+    "ru5p": [
+     0,
+     3.3
+    ],
+    "x:prpp": [
+     -2.3,
+     4.4
+    ],
+    "r5p": [
+     -1.1,
+     4.4
+    ],
+    "x5p": [
+     1.1,
+     4.4
+    ],
+    "x:s7p": [
+     -1.1,
+     5.6
+    ],
+    "gap": [
+     1.1,
+     5.6
+    ],
+    "x:e4p": [
+     -1.1,
+     6.8
+    ],
+    "f6p": [
+     1.1,
+     6.8
+    ],
+    "x5p@2": [
+     -2.3,
+     6.8
+    ],
+    "gap@2": [
+     -2.3,
+     8.0
+    ],
+    "f6p@2": [
+     -1.1,
+     8.0
+    ]
+   }
+  },
+  "fructosa": {
+   "summary": "Fructosa + 2 ATP → dihidroxiacetona fosfato + gliceraldehído-3-P + 2 ADP (entra en la glucólisis después de la PFK-1)",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 4.9
+    }
+   ],
+   "layout": {
+    "fru_b": [
+     0,
+     0
+    ],
+    "fru_c": [
+     0,
+     1
+    ],
+    "f1p": [
+     0,
+     2.1
+    ],
+    "dhap": [
+     -0.8,
+     3.3
+    ],
+    "glyald": [
+     0.8,
+     3.3
+    ],
+    "gap": [
+     0.8,
+     4.4
+    ]
+   }
+  },
+  "pdh_tca": {
+   "summary": "Acetil-CoA + 3 NAD⁺ + FAD (Q) + GDP + Pᵢ + 2 H₂O → 2 CO₂ + 3 NADH + 3 H⁺ + FADH₂ (QH₂) + GTP + CoA-SH",
+   "bands": [
+    {
+     "id": "c",
+     "y0": -0.7,
+     "y1": 0.5
+    },
+    {
+     "id": "m",
+     "y0": 0.5,
+     "y1": 7.5
+    }
+   ],
+   "layout": {
+    "pyr_c": [
+     -0.9,
+     -0.1
+    ],
+    "pyr_m": [
+     -0.9,
+     1.0
+    ],
+    "accoa_m": [
+     0.4,
+     1.9
+    ],
+    "oaa_m": [
+     -0.65,
+     3.15
+    ],
+    "cit_m": [
+     0.65,
+     3.15
+    ],
+    "icit": [
+     1.6,
+     4.23
+    ],
+    "akg_m": [
+     1.6,
+     5.77
+    ],
+    "succoa": [
+     0.65,
+     6.85
+    ],
+    "succ": [
+     -0.65,
+     6.85
+    ],
+    "fum_m": [
+     -1.6,
+     5.77
+    ],
+    "mal_m": [
+     -1.6,
+     4.23
+    ]
+   },
+   "center": [
+    0,
+    5.0
+   ]
+  },
+  "fosforilacion_oxidativa": {
+   "summary": "NADH + 11 H⁺(matriz) + ½ O₂ → NAD⁺ + 10 H⁺(esp. intermembrana) + H₂O;  ADP + Pᵢ + 4 H⁺(esp. intermembrana) → ATP + H₂O + 4 H⁺(matriz)  →  P/O ≈ 2,5 (NADH) y 1,5 (succinato)",
+   "bands": [
+    {
+     "id": "c",
+     "y0": -0.6,
+     "y1": 0.55
+    },
+    {
+     "id": "ims",
+     "y0": 0.55,
+     "y1": 1.35
+    },
+    {
+     "id": "mem",
+     "y0": 1.35,
+     "y1": 2.95
+    },
+    {
+     "id": "m",
+     "y0": 2.95,
+     "y1": 4.9
+    }
+   ],
+   "layout": {
+    "nadh_m": [
+     -0.55,
+     3.6
+    ],
+    "nad_m": [
+     0.55,
+     3.6
+    ],
+    "succ": [
+     1.4,
+     3.6
+    ],
+    "fum_m": [
+     2.4,
+     3.6
+    ],
+    "q": [
+     3.3,
+     1.75
+    ],
+    "qh2": [
+     3.3,
+     2.55
+    ],
+    "dpsi": [
+     2.0,
+     0.95
+    ],
+    "x:citc": [
+     5.4,
+     0.95
+    ],
+    "o2": [
+     5.7,
+     3.6
+    ],
+    "x:h2o": [
+     6.7,
+     3.6
+    ],
+    "adp_m": [
+     7.7,
+     3.6
+    ],
+    "pi_m": [
+     8.4,
+     4.4
+    ],
+    "atp_m": [
+     9.1,
+     3.6
+    ],
+    "amp_c": [
+     7.6,
+     0
+    ],
+    "adp_c": [
+     8.6,
+     0
+    ],
+    "atp_c": [
+     9.8,
+     0
+    ],
+    "pi_c": [
+     11.0,
+     0
+    ]
+   },
+   "hubs": {
+    "CI": [
+     0,
+     2.15
+    ],
+    "SDH": [
+     1.9,
+     2.15
+    ],
+    "GPD2": [
+     3.3,
+     1.0
+    ],
+    "CIII_IV#0": [
+     4.6,
+     2.15
+    ],
+    "CIII_IV#1": [
+     6.2,
+     2.15
+    ],
+    "ATPS": [
+     8.3,
+     2.15
+    ],
+    "ANT": [
+     9.6,
+     2.15
+    ],
+    "PIC": [
+     11.0,
+     2.15
+    ],
+    "LEAK": [
+     12.0,
+     2.15
+    ],
+    "ATP_DEMAND": [
+     9.2,
+     -0.75
+    ],
+    "AK": [
+     8.1,
+     -0.75
+    ]
+   }
+  },
+  "lanzaderas": {
+   "summary": "Malato-aspartato: NADH + H⁺ (citosol) + NAD⁺ (matriz) → NAD⁺ (citosol) + NADH + H⁺ (matriz) (2,5 ATP/NADH).  Glicerol-3-P: NADH + H⁺ (citosol) + Q → NAD⁺ + QH₂ (1,5 ATP/NADH)",
+   "bands": [
+    {
+     "id": "c",
+     "y0": -0.6,
+     "y1": 2.9
+    },
+    {
+     "id": "mem",
+     "y0": 2.9,
+     "y1": 4.5
+    },
+    {
+     "id": "m",
+     "y0": 4.5,
+     "y1": 7.0
+    }
+   ],
+   "layout": {
+    "oaa_c": [
+     0,
+     0.9
+    ],
+    "mal_c": [
+     0,
+     2.2
+    ],
+    "asp_c": [
+     1.4,
+     0.9
+    ],
+    "akg_c": [
+     2.8,
+     2.2
+    ],
+    "glu_c": [
+     4.0,
+     0.9
+    ],
+    "mal_m": [
+     0,
+     5.0
+    ],
+    "oaa_m": [
+     0,
+     6.3
+    ],
+    "asp_m": [
+     1.4,
+     6.3
+    ],
+    "akg_m": [
+     2.8,
+     5.0
+    ],
+    "glu_m": [
+     4.0,
+     6.3
+    ],
+    "dhap": [
+     5.6,
+     0.9
+    ],
+    "g3p_c": [
+     5.6,
+     2.2
+    ],
+    "q": [
+     6.9,
+     3.3
+    ],
+    "qh2": [
+     6.9,
+     4.3
+    ]
+   },
+   "hubs": {
+    "OGC": [
+     1.4,
+     3.7
+    ],
+    "AGC": [
+     2.7,
+     3.7
+    ],
+    "GC": [
+     4.2,
+     3.7
+    ],
+    "DIC": [
+     -0.9,
+     3.7
+    ],
+    "GPD2": [
+     6.0,
+     3.8
+    ],
+    "GPD1": [
+     5.6,
+     1.55
+    ]
+   }
+  },
+  "beta_oxidacion": {
+   "summary": "Palmitoil-CoA + 7 CoA-SH + 7 FAD + 7 NAD⁺ + 7 H₂O → 8 acetil-CoA + 7 FADH₂ + 7 NADH + 7 H⁺  (≈ 106 ATP netos por palmitato tras el ciclo de Krebs y la fosforilación oxidativa)",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 4.4
+    },
+    {
+     "id": "mem",
+     "y0": 4.4,
+     "y1": 5.3
+    },
+    {
+     "id": "m",
+     "y0": 5.3,
+     "y1": 12.9
+    }
+   ],
+   "layout": {
+    "ffa_b": [
+     0,
+     0
+    ],
+    "palm_c": [
+     0,
+     1.2
+    ],
+    "tag": [
+     1.5,
+     1.2
+    ],
+    "palmcoa_c": [
+     0,
+     2.4
+    ],
+    "malcoa": [
+     1.5,
+     3.6
+    ],
+    "x:acilcarn_c": [
+     0,
+     3.6
+    ],
+    "x:acilcarn_m": [
+     0,
+     6.0
+    ],
+    "palmcoa_m": [
+     0,
+     7.3
+    ],
+    "x:enoilcoa": [
+     1.5,
+     8.4
+    ],
+    "x:hidroxiacilcoa": [
+     1.5,
+     10.2
+    ],
+    "x:cetoacilcoa": [
+     0,
+     11.3
+    ],
+    "x:miristoilcoa": [
+     -1.5,
+     9.3
+    ],
+    "accoa_m": [
+     -1.5,
+     12.3
+    ]
+   },
+   "center": [
+    0,
+    9.4
+   ],
+   "loops": [
+    {
+     "from": "x:miristoilcoa",
+     "to": "palmcoa_m",
+     "reaction": "BOX",
+     "label": "×7 vueltas: el acil-CoA (2 C menos) vuelve a entrar"
+    }
+   ]
+  },
+  "cetogenesis": {
+   "summary": "2 Acetil-CoA + H₂O → acetoacetato + 2 CoA-SH + H⁺;  acetoacetato + NADH + H⁺ ⇌ D-β-hidroxibutirato + NAD⁺",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 1.2
+    },
+    {
+     "id": "m",
+     "y0": 1.2,
+     "y1": 6.6
+    }
+   ],
+   "layout": {
+    "acac_b": [
+     0,
+     0
+    ],
+    "bhb_b": [
+     1.4,
+     0
+    ],
+    "acac_m": [
+     0,
+     2.0
+    ],
+    "bhb_m": [
+     1.4,
+     2.0
+    ],
+    "hmgcoa_m": [
+     0,
+     3.3
+    ],
+    "acacoa_m": [
+     0,
+     4.6
+    ],
+    "accoa_m": [
+     1.6,
+     4.6
+    ],
+    "palmcoa_m": [
+     1.6,
+     5.9
+    ]
+   }
+  },
+  "sintesis_ag": {
+   "summary": "8 Acetil-CoA + 7 ATP + 14 NADPH + 14 H⁺ → palmitato + 8 CoA-SH + 7 ADP + 7 Pᵢ + 14 NADP⁺ + 6 H₂O;  glicerol-3-P + 3 acil-CoA → triacilglicerol → VLDL",
+   "bands": [
+    {
+     "id": "c",
+     "y0": -1.4,
+     "y1": 8.1
+    },
+    {
+     "id": "m",
+     "y0": 8.1,
+     "y1": 9.2
+    }
+   ],
+   "layout": {
+    "glyc_c": [
+     -2.9,
+     -0.8
+    ],
+    "tag": [
+     -1.6,
+     -0.8
+    ],
+    "x:dag": [
+     -1.6,
+     0.4
+    ],
+    "palmcoa_c@3": [
+     -0.3,
+     0.4
+    ],
+    "x:pa": [
+     -1.6,
+     1.6
+    ],
+    "palmcoa_c@2": [
+     -0.3,
+     1.6
+    ],
+    "x:lpa": [
+     -1.6,
+     2.8
+    ],
+    "palmcoa_c": [
+     -0.3,
+     2.8
+    ],
+    "palm_c": [
+     1.0,
+     2.8
+    ],
+    "dhap": [
+     -2.9,
+     4.0
+    ],
+    "g3p_c": [
+     -1.6,
+     4.0
+    ],
+    "x:butenoilacp": [
+     3.2,
+     2.8
+    ],
+    "x:butirilacp": [
+     2.0,
+     3.9
+    ],
+    "x:hidroxibutirilacp": [
+     4.4,
+     3.9
+    ],
+    "x:acetoacetilacp": [
+     3.2,
+     5.0
+    ],
+    "accoa_c": [
+     0.6,
+     6.0
+    ],
+    "malcoa": [
+     1.8,
+     6.0
+    ],
+    "oaa_c": [
+     -0.6,
+     6.6
+    ],
+    "cit_c": [
+     0.6,
+     7.2
+    ],
+    "mal_c": [
+     -0.6,
+     7.8
+    ],
+    "pyr_c": [
+     -1.8,
+     7.8
+    ],
+    "cit_m": [
+     0.6,
+     8.65
+    ]
+   },
+   "center": [
+    3.2,
+    3.9
+   ]
+  },
+  "colesterol": {
+   "summary": "18 Acetil-CoA + 18 ATP + ≈ 16 NADPH + O₂ → colesterol + …  (acetil-CoA → mevalonato → isoprenos activados → escualeno → lanosterol → colesterol)",
+   "bands": [
+    {
+     "id": "er",
+     "y0": -0.6,
+     "y1": 7.8
+    }
+   ],
+   "layout": {
+    "accoa_c": [
+     -1.3,
+     0.4
+    ],
+    "acacoa_c": [
+     0,
+     0.4
+    ],
+    "hmgcoa_c": [
+     0,
+     1.6
+    ],
+    "mev": [
+     0,
+     2.8
+    ],
+    "x:fosfomev": [
+     0,
+     4.0
+    ],
+    "x:pirofosfomev": [
+     0,
+     5.2
+    ],
+    "ipp": [
+     0,
+     6.4
+    ],
+    "x:dmapp": [
+     1.6,
+     7.2
+    ],
+    "ipp@2": [
+     2.8,
+     7.2
+    ],
+    "x:gpp": [
+     1.6,
+     6.0
+    ],
+    "ipp@3": [
+     2.8,
+     6.0
+    ],
+    "x:fpp": [
+     1.6,
+     4.8
+    ],
+    "x:escualeno": [
+     1.6,
+     3.6
+    ],
+    "x:lanosterol": [
+     1.6,
+     2.4
+    ],
+    "chol": [
+     1.6,
+     1.2
+    ]
+   }
+  },
+  "urea": {
+   "summary": "NH₄⁺ + HCO₃⁻ + aspartato + 3 ATP + H₂O → urea + fumarato + 2 ADP + AMP + 4 Pᵢ  (el fumarato vuelve a aspartato por malato y oxalacetato: «bicicleta de Krebs»)",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 5.4
+    },
+    {
+     "id": "m",
+     "y0": 5.4,
+     "y1": 8.9
+    }
+   ],
+   "layout": {
+    "nh4_b": [
+     -3.2,
+     0
+    ],
+    "gln_b": [
+     -2.2,
+     0
+    ],
+    "ala_b": [
+     -1.0,
+     0
+    ],
+    "urea_b": [
+     2.4,
+     0
+    ],
+    "ala_c": [
+     -1.0,
+     1.6
+    ],
+    "pyr_c": [
+     -1.0,
+     3.0
+    ],
+    "glu_c": [
+     0.2,
+     4.6
+    ],
+    "orn_c": [
+     1.2,
+     1.8
+    ],
+    "urea_c": [
+     2.4,
+     1.0
+    ],
+    "arg_c": [
+     3.6,
+     1.8
+    ],
+    "argsuc": [
+     3.6,
+     4.2
+    ],
+    "citr_c": [
+     2.4,
+     4.2
+    ],
+    "fum_c": [
+     4.8,
+     3.0
+    ],
+    "mal_c": [
+     6.0,
+     3.0
+    ],
+    "oaa_c": [
+     6.0,
+     4.2
+    ],
+    "asp_c": [
+     4.8,
+     4.2
+    ],
+    "glu_c@2": [
+     5.4,
+     5.0
+    ],
+    "gln_m": [
+     -2.2,
+     6.4
+    ],
+    "glu_m": [
+     0.2,
+     6.2
+    ],
+    "nh4_m": [
+     -1.0,
+     8.2
+    ],
+    "carbp": [
+     0.3,
+     8.2
+    ],
+    "orn_m": [
+     1.5,
+     8.2
+    ],
+    "citr_m": [
+     2.4,
+     6.8
+    ]
+   },
+   "alias": {
+    "GOT1": {
+     "glu_c": "glu_c@2"
+    }
+   }
+  },
+  "catabolismo_aa": {
+   "summary": "Aminoácido + α-cetoglutarato ⇌ α-cetoácido + glutamato (transaminasas, PLP);  glutamato + NAD⁺ + H₂O → α-cetoglutarato + NH₄⁺ + NADH + H⁺ (GDH)  →  NH₄⁺ al ciclo de la urea y esqueletos de carbono a piruvato, oxalacetato, α-cetoglutarato, fumarato, acetil-CoA y acetoacetato",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 8.9
+    },
+    {
+     "id": "m",
+     "y0": 8.9,
+     "y1": 12.6
+    }
+   ],
+   "layout": {
+    "ala_b": [
+     0,
+     0
+    ],
+    "ser_b": [
+     1.2,
+     0
+    ],
+    "phe_b": [
+     4.8,
+     0
+    ],
+    "acac_b": [
+     7.3,
+     0
+    ],
+    "leu_b": [
+     8.6,
+     0
+    ],
+    "prot": [
+     3.0,
+     1.15
+    ],
+    "ala_c": [
+     0,
+     2.6
+    ],
+    "ser_c": [
+     1.2,
+     2.6
+    ],
+    "asp_c": [
+     2.4,
+     2.6
+    ],
+    "glu_c": [
+     3.0,
+     5.4
+    ],
+    "phe_c": [
+     4.8,
+     2.6
+    ],
+    "tyr_c": [
+     6.0,
+     2.6
+    ],
+    "leu_c": [
+     8.6,
+     2.6
+    ],
+    "pyr_c": [
+     0,
+     4.2
+    ],
+    "oaa_c": [
+     1.7,
+     4.2
+    ],
+    "hpp": [
+     6.0,
+     3.8
+    ],
+    "x:homogentisato": [
+     6.0,
+     5.0
+    ],
+    "x:maleilacetoacetato": [
+     6.0,
+     6.2
+    ],
+    "x:fumarilacetoacetato": [
+     6.0,
+     7.4
+    ],
+    "fum_c": [
+     5.3,
+     8.4
+    ],
+    "acac_c": [
+     7.0,
+     8.4
+    ],
+    "nh4_m": [
+     1.2,
+     9.6
+    ],
+    "glu_m": [
+     3.0,
+     9.6
+    ],
+    "leu_m": [
+     8.6,
+     9.6
+    ],
+    "kic": [
+     8.6,
+     10.9
+    ],
+    "ivcoa": [
+     7.4,
+     10.9
+    ],
+    "x:metilcrotonilcoa": [
+     6.2,
+     10.9
+    ],
+    "x:metilglutaconilcoa": [
+     5.0,
+     10.9
+    ],
+    "hmgcoa_m": [
+     3.8,
+     10.9
+    ],
+    "acac_m": [
+     3.2,
+     12.0
+    ],
+    "accoa_m": [
+     4.4,
+     12.0
+    ]
+   },
+   "hubs": {
+    "PROTEOL#0": [
+     3.0,
+     1.6
+    ]
+   }
+  },
+  "etanol": {
+   "summary": "Etanol + 2 NAD⁺ + H₂O → acetato + 2 NADH + 3 H⁺  (ADH + ALDH2);  etanol + NADPH + H⁺ + O₂ → acetaldehído + NADP⁺ + 2 H₂O (CYP2E1)",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 4.3
+    }
+   ],
+   "layout": {
+    "etoh_b": [
+     0,
+     0
+    ],
+    "acetate_b": [
+     1.4,
+     0
+    ],
+    "etoh_c": [
+     0,
+     1.2
+    ],
+    "acald": [
+     0,
+     2.4
+    ],
+    "acetate_c": [
+     1.4,
+     3.6
+    ],
+    "pyr_c": [
+     -1.4,
+     2.4
+    ],
+    "lac_c": [
+     -1.4,
+     3.6
+    ]
+   }
+  },
+  "intercambio": {
+   "summary": "El hígado capta lactato, alanina, glicerol, ácidos grasos, aminoácidos, etanol y fructosa, y exporta glucosa, cuerpos cetónicos, urea, acetato y VLDL (amortiguador metabólico del organismo).",
+   "bands": [
+    {
+     "id": "b",
+     "y0": -0.6,
+     "y1": 0.6
+    },
+    {
+     "id": "c",
+     "y0": 0.6,
+     "y1": 2.0
+    },
+    {
+     "id": "b",
+     "y0": 2.7,
+     "y1": 3.9
+    },
+    {
+     "id": "c",
+     "y0": 3.9,
+     "y1": 5.3
+    },
+    {
+     "id": "m",
+     "y0": 5.3,
+     "y1": 6.7
+    }
+   ],
+   "layout": {
+    "glc_b": [
+     0,
+     0
+    ],
+    "glc_c": [
+     0,
+     1.4
+    ],
+    "lac_b": [
+     1.2,
+     0
+    ],
+    "lac_c": [
+     1.2,
+     1.4
+    ],
+    "ala_b": [
+     2.4,
+     0
+    ],
+    "ala_c": [
+     2.4,
+     1.4
+    ],
+    "ser_b": [
+     3.6,
+     0
+    ],
+    "ser_c": [
+     3.6,
+     1.4
+    ],
+    "phe_b": [
+     4.8,
+     0
+    ],
+    "phe_c": [
+     4.8,
+     1.4
+    ],
+    "leu_b": [
+     6.0,
+     0
+    ],
+    "leu_c": [
+     6.0,
+     1.4
+    ],
+    "ffa_b": [
+     7.2,
+     0
+    ],
+    "palm_c": [
+     7.2,
+     1.4
+    ],
+    "glyc_b": [
+     8.4,
+     0
+    ],
+    "glyc_c": [
+     8.4,
+     1.4
+    ],
+    "fru_b": [
+     9.6,
+     0
+    ],
+    "fru_c": [
+     9.6,
+     1.4
+    ],
+    "etoh_b": [
+     10.8,
+     0
+    ],
+    "etoh_c": [
+     10.8,
+     1.4
+    ],
+    "urea_b": [
+     0,
+     3.3
+    ],
+    "urea_c": [
+     0,
+     4.6
+    ],
+    "acetate_b": [
+     1.2,
+     3.3
+    ],
+    "acetate_c": [
+     1.2,
+     4.6
+    ],
+    "acac_b": [
+     2.4,
+     3.3
+    ],
+    "acac_c": [
+     2.4,
+     4.6
+    ],
+    "tag": [
+     3.6,
+     4.6
+    ],
+    "nh4_b": [
+     4.8,
+     3.3
+    ],
+    "nh4_m": [
+     4.8,
+     6.0
+    ],
+    "gln_b": [
+     6.0,
+     3.3
+    ],
+    "gln_m": [
+     6.0,
+     6.0
+    ],
+    "acac_b@2": [
+     7.2,
+     3.3
+    ],
+    "acac_m": [
+     7.2,
+     6.0
+    ],
+    "bhb_b": [
+     8.4,
+     3.3
+    ],
+    "bhb_m": [
+     8.4,
+     6.0
+    ]
+   },
+   "alias": {
+    "ACAC_T": {
+     "acac_b": "acac_b@2"
+    }
+   }
+  },
+  "senalizacion": {
+   "summary": "Glucagón → Gs → adenilato ciclasa → AMPc → PKA → fosforilación (PFK-2/FBPasa-2, PK-L, glucógeno sintasa y fosforilasa).  AMP ↑ → AMPK → inhibe ACC y HMGCR",
+   "bands": [
+    {
+     "id": "c",
+     "y0": -0.6,
+     "y1": 5.0
+    }
+   ],
+   "layout": {
+    "f6p": [
+     0,
+     0
+    ],
+    "f26bp": [
+     1.8,
+     0
+    ],
+    "camp": [
+     0,
+     1.6
+    ],
+    "phospho": [
+     1.8,
+     1.6
+    ],
+    "amp_c": [
+     0,
+     3.2
+    ],
+    "atp_c": [
+     1.8,
+     3.2
+    ],
+    "adp_c": [
+     0.9,
+     4.4
+    ],
+    "malcoa": [
+     3.6,
+     0
+    ],
+    "gng_gene": [
+     3.6,
+     1.6
+    ],
+    "lipo_gene": [
+     3.6,
+     3.2
+    ]
+   }
+  }
+ }
+}

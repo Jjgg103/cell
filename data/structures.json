@@ -1,105 +1,669 @@
 {
-  "_comment": "Estructuras químicas de los metabolitos (SMILES, forma iónica predominante a pH 7, como en las figuras del Lehninger). Un asterisco (*) es un grupo abreviado; su etiqueta va en 'labels' (en orden de aparición). Los azúcares en su forma cíclica predominante (β-D-glucopiranosa, β-D-fructofuranosa). scripts/structures.py las dibuja como PNG para Unity.",
-  "molecules": {
-    "glucosa": { "smiles": "OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O", "formula": "C₆H₁₂O₆" },
-    "glucosa6p": { "smiles": "[O-]P([O-])(=O)OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O", "formula": "C₆H₁₁O₉P²⁻" },
-    "glucosa1p": { "smiles": "OC[C@H]1O[C@H](OP([O-])([O-])=O)[C@H](O)[C@@H](O)[C@@H]1O", "formula": "C₆H₁₁O₉P²⁻" },
-    "fructosa": { "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(CO)O)O)O)O", "formula": "C₆H₁₂O₆" },
-    "fructosa6p": { "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(CO)O)O)O)OP(=O)([O-])[O-]", "formula": "C₆H₁₁O₉P²⁻" },
-    "fructosa1p": { "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(COP(=O)([O-])[O-])O)O)O)O", "formula": "C₆H₁₁O₉P²⁻" },
-    "fructosa16bp": { "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(COP(=O)([O-])[O-])O)O)O)OP(=O)([O-])[O-]", "formula": "C₆H₁₀O₁₂P₂⁴⁻" },
-    "fructosa26bp": { "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(CO)OP(=O)([O-])[O-])O)O)OP(=O)([O-])[O-]", "formula": "C₆H₁₀O₁₂P₂⁴⁻" },
-    "dhap": { "smiles": "OCC(=O)COP([O-])([O-])=O", "formula": "C₃H₅O₆P²⁻" },
-    "gap": { "smiles": "O=C[C@H](O)COP([O-])([O-])=O", "formula": "C₃H₅O₆P²⁻" },
-    "bpg": { "smiles": "[O-]P([O-])(=O)OC(=O)[C@H](O)COP([O-])([O-])=O", "formula": "C₃H₄O₁₀P₂⁴⁻" },
-    "pg3": { "smiles": "[O-]C(=O)[C@H](O)COP([O-])([O-])=O", "formula": "C₃H₄O₇P³⁻" },
-    "pg2": { "smiles": "[O-]C(=O)[C@H](OP([O-])([O-])=O)CO", "formula": "C₃H₄O₇P³⁻" },
-    "pep": { "smiles": "[O-]C(=O)C(=C)OP([O-])([O-])=O", "formula": "C₃H₂O₆P³⁻" },
-    "piruvato": { "smiles": "CC(=O)C(=O)[O-]", "formula": "C₃H₃O₃⁻" },
-    "lactato": { "smiles": "C[C@H](O)C(=O)[O-]", "formula": "C₃H₅O₃⁻" },
-    "udpglucosa": { "smiles": "OC[C@H]1O[C@H](OP([O-])(=O)OP([O-])(=O)OC[C@H]2O[C@@H](N3C=CC(=O)NC3=O)[C@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O", "formula": "C₁₅H₂₂N₂O₁₇P₂²⁻" },
-    "glucogeno": { "smiles": "*O[C@H]1O[C@H](CO)[C@@H](O*)[C@H](O)[C@H]1O", "labels": ["(Glc)ₙ", "(Glc)ₘ"], "formula": "(C₆H₁₀O₅)ₙ" },
-    "utp": { "smiles": "[O-]P([O-])(=O)OP([O-])(=O)OP([O-])(=O)OC[C@H]1O[C@@H](N2C=CC(=O)NC2=O)[C@H](O)[C@@H]1O", "formula": "C₉H₁₁N₂O₁₅P₃⁴⁻" },
-    "udp": { "smiles": "[O-]P([O-])(=O)OP([O-])(=O)OC[C@H]1O[C@@H](N2C=CC(=O)NC2=O)[C@H](O)[C@@H]1O", "formula": "C₉H₁₁N₂O₁₂P₂³⁻" },
-    "fosfogluconato": { "smiles": "[O-]C(=O)[C@H](O)[C@@H](O)[C@H](O)[C@H](O)COP([O-])([O-])=O", "formula": "C₆H₁₀O₁₀P³⁻" },
-    "ribulosa5p": { "smiles": "OCC(=O)[C@H](O)[C@H](O)COP([O-])([O-])=O", "formula": "C₅H₉O₈P²⁻" },
-    "ribosa5p": { "smiles": "O=C[C@H](O)[C@H](O)[C@H](O)COP([O-])([O-])=O", "formula": "C₅H₉O₈P²⁻" },
-    "xilulosa5p": { "smiles": "OCC(=O)[C@@H](O)[C@H](O)COP([O-])([O-])=O", "formula": "C₅H₉O₈P²⁻" },
-    "gliceraldehido": { "smiles": "O=C[C@H](O)CO", "formula": "C₃H₆O₃" },
-    "glicerol": { "smiles": "OCC(O)CO", "formula": "C₃H₈O₃" },
-    "glicerol3p": { "smiles": "OC[C@@H](O)COP([O-])([O-])=O", "formula": "C₃H₇O₆P²⁻" },
-    "etanol": { "smiles": "CCO", "formula": "C₂H₆O" },
-    "acetaldehido": { "smiles": "CC=O", "formula": "C₂H₄O" },
-    "acetato": { "smiles": "CC(=O)[O-]", "formula": "C₂H₃O₂⁻" },
-    "alanina": { "smiles": "C[C@H]([NH3+])C(=O)[O-]", "formula": "C₃H₇NO₂" },
-    "glutamato": { "smiles": "[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]", "formula": "C₅H₈NO₄⁻" },
-    "glutamina": { "smiles": "NC(=O)CC[C@H]([NH3+])C(=O)[O-]", "formula": "C₅H₁₀N₂O₃" },
-    "akg": { "smiles": "[O-]C(=O)CCC(=O)C(=O)[O-]", "formula": "C₅H₄O₅²⁻" },
-    "aspartato": { "smiles": "[NH3+][C@@H](CC(=O)[O-])C(=O)[O-]", "formula": "C₄H₆NO₄⁻" },
-    "oxalacetato": { "smiles": "[O-]C(=O)CC(=O)C(=O)[O-]", "formula": "C₄H₂O₅²⁻" },
-    "malato": { "smiles": "O[C@@H](CC(=O)[O-])C(=O)[O-]", "formula": "C₄H₄O₅²⁻" },
-    "fumarato": { "smiles": "[O-]C(=O)/C=C/C(=O)[O-]", "formula": "C₄H₂O₄²⁻" },
-    "citrato": { "smiles": "[O-]C(=O)CC(O)(CC(=O)[O-])C(=O)[O-]", "formula": "C₆H₅O₇³⁻" },
-    "isocitrato": { "smiles": "[O-]C(=O)C[C@H](C(=O)[O-])[C@@H](O)C(=O)[O-]", "formula": "C₆H₅O₇³⁻" },
-    "succinato": { "smiles": "[O-]C(=O)CCC(=O)[O-]", "formula": "C₄H₄O₄²⁻" },
-    "succinilcoa": { "smiles": "[O-]C(=O)CCC(=O)S*", "labels": ["CoA"], "formula": "C₂₅H₃₅N₇O₁₉P₃S⁵⁻" },
-    "acetilcoa": { "smiles": "CC(=O)S*", "labels": ["CoA"], "formula": "C₂₃H₃₄N₇O₁₇P₃S⁴⁻" },
-    "malonilcoa": { "smiles": "[O-]C(=O)CC(=O)S*", "labels": ["CoA"], "formula": "C₂₄H₃₃N₇O₁₉P₃S⁵⁻" },
-    "coa": { "smiles": "[SH]*", "labels": ["CoA"], "formula": "C₂₁H₃₂N₇O₁₆P₃S⁴⁻" },
-    "palmitato": { "smiles": "CCCCCCCCCCCCCCCC(=O)[O-]", "formula": "C₁₆H₃₁O₂⁻" },
-    "palmitoilcoa": { "smiles": "CCCCCCCCCCCCCCCC(=O)S*", "labels": ["CoA"], "formula": "C₃₇H₆₂N₇O₁₇P₃S⁴⁻" },
-    "triacilglicerol": { "smiles": "*C(=O)OCC(OC(*)=O)COC(*)=O", "labels": ["R₁", "R₂", "R₃"], "formula": "C₃H₅(OCOR)₃" },
-    "acetoacetilcoa": { "smiles": "CC(=O)CC(=O)S*", "labels": ["CoA"], "formula": "C₂₅H₃₆N₇O₁₈P₃S⁴⁻" },
-    "hmgcoa": { "smiles": "C[C@](O)(CC(=O)[O-])CC(=O)S*", "labels": ["CoA"], "formula": "C₂₇H₃₉N₇O₂₀P₃S⁵⁻" },
-    "mevalonato": { "smiles": "C[C@@](O)(CCO)CC(=O)[O-]", "formula": "C₆H₁₁O₄⁻" },
-    "ipp": { "smiles": "CC(=C)CCOP([O-])(=O)OP([O-])([O-])=O", "formula": "C₅H₉O₇P₂³⁻" },
-    "colesterol": { "smiles": "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C", "formula": "C₂₇H₄₆O" },
-    "citrulina": { "smiles": "NC(=O)NCCC[C@H]([NH3+])C(=O)[O-]", "formula": "C₆H₁₃N₃O₃" },
-    "argininosuccinato": { "smiles": "[O-]C(=O)C[C@H](NC(=[NH2+])NCCC[C@H]([NH3+])C(=O)[O-])C(=O)[O-]", "formula": "C₁₀H₁₇N₄O₆⁻" },
-    "arginina": { "smiles": "NC(=[NH2+])NCCC[C@H]([NH3+])C(=O)[O-]", "formula": "C₆H₁₅N₄O₂⁺" },
-    "ornitina": { "smiles": "[NH3+]CCC[C@H]([NH3+])C(=O)[O-]", "formula": "C₅H₁₃N₂O₂⁺" },
-    "urea": { "smiles": "NC(N)=O", "formula": "CH₄N₂O" },
-    "atp": { "smiles": "Nc1ncnc2n(cnc12)[C@@H]1O[C@H](COP([O-])(=O)OP([O-])(=O)OP([O-])([O-])=O)[C@@H](O)[C@H]1O", "formula": "C₁₀H₁₂N₅O₁₃P₃⁴⁻" },
-    "adp": { "smiles": "Nc1ncnc2n(cnc12)[C@@H]1O[C@H](COP([O-])(=O)OP([O-])([O-])=O)[C@@H](O)[C@H]1O", "formula": "C₁₀H₁₂N₅O₁₀P₂³⁻" },
-    "amp": { "smiles": "Nc1ncnc2n(cnc12)[C@@H]1O[C@H](COP([O-])([O-])=O)[C@@H](O)[C@H]1O", "formula": "C₁₀H₁₂N₅O₇P²⁻" },
-    "ampc": { "smiles": "Nc1ncnc2n(cnc12)[C@@H]1O[C@@H]2COP([O-])(=O)O[C@H]2[C@H]1O", "formula": "C₁₀H₁₁N₅O₆P⁻" },
-    "fosfato": { "smiles": "OP([O-])([O-])=O", "formula": "HPO₄²⁻" },
-    "nad": { "smiles": "NC(=O)c1ccc[n+](*)c1", "labels": ["ADP-ribosa"], "formula": "C₂₁H₂₇N₇O₁₄P₂" },
-    "nadh": { "smiles": "NC(=O)C1=CN(*)C=CC1", "labels": ["ADP-ribosa"], "formula": "C₂₁H₂₇N₇O₁₄P₂²⁻" },
-    "nadp": { "smiles": "NC(=O)c1ccc[n+](*)c1", "labels": ["ADP-ribosa-2'-P"], "formula": "C₂₁H₂₅N₇O₁₇P₃³⁻" },
-    "nadph": { "smiles": "NC(=O)C1=CN(*)C=CC1", "labels": ["ADP-ribosa-2'-P"], "formula": "C₂₁H₂₆N₇O₁₇P₃⁴⁻" },
-    "ubiquinona": { "smiles": "COC1=C(OC)C(=O)C(*)=C(C)C1=O", "labels": ["(isopreno)₁₀"], "formula": "C₅₉H₉₀O₄" },
-    "ubiquinol": { "smiles": "COc1c(OC)c(O)c(*)c(C)c1O", "labels": ["(isopreno)₁₀"], "formula": "C₅₉H₉₂O₄" },
-    "acetoacetato": { "smiles": "CC(=O)CC(=O)[O-]", "formula": "C₄H₅O₃⁻" },
-    "hidroxibutirato": { "smiles": "C[C@@H](O)CC(=O)[O-]", "formula": "C₄H₇O₃⁻" },
-    "amonio": { "smiles": "[NH4+]", "formula": "NH₄⁺" },
-    "carbamoilfosfato": { "smiles": "NC(=O)OP([O-])([O-])=O", "formula": "CH₂NO₅P²⁻" },
-    "oxigeno": { "smiles": "O=O", "formula": "O₂" }
+ "_comment": "Estructuras químicas de los metabolitos (SMILES, forma iónica predominante a pH 7, como en las figuras del Lehninger). Un asterisco (*) es un grupo abreviado; su etiqueta va en 'labels' (en orden de aparición). Los azúcares en su forma cíclica predominante (β-D-glucopiranosa, β-D-fructofuranosa). scripts/structures.py las dibuja como PNG para Unity.",
+ "molecules": {
+  "glucosa": {
+   "smiles": "OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+   "formula": "C₆H₁₂O₆"
   },
-  "species": {
-    "glc_b": "glucosa", "glc_c": "glucosa", "g6p": "glucosa6p", "g1p": "glucosa1p",
-    "fru_b": "fructosa", "fru_c": "fructosa", "f6p": "fructosa6p", "f1p": "fructosa1p", "f16bp": "fructosa16bp", "f26bp": "fructosa26bp",
-    "dhap": "dhap", "gap": "gap", "bpg": "bpg", "pg3": "pg3", "pg2": "pg2", "pep": "pep",
-    "pyr_c": "piruvato", "pyr_m": "piruvato", "lac_b": "lactato", "lac_c": "lactato",
-    "udpg": "udpglucosa", "glycogen": "glucogeno", "utp_c": "utp", "udp_c": "udp",
-    "pg6": "fosfogluconato", "ru5p": "ribulosa5p", "r5p": "ribosa5p", "x5p": "xilulosa5p",
-    "glyald": "gliceraldehido", "glyc_b": "glicerol", "glyc_c": "glicerol", "g3p_c": "glicerol3p",
-    "etoh_b": "etanol", "etoh_c": "etanol", "acald": "acetaldehido", "acetate_b": "acetato", "acetate_c": "acetato",
-    "ala_b": "alanina", "ala_c": "alanina", "glu_c": "glutamato", "glu_m": "glutamato", "gln_b": "glutamina", "gln_m": "glutamina",
-    "akg_c": "akg", "akg_m": "akg", "asp_c": "aspartato", "asp_m": "aspartato", "oaa_c": "oxalacetato", "oaa_m": "oxalacetato",
-    "mal_c": "malato", "mal_m": "malato", "fum_c": "fumarato", "fum_m": "fumarato", "cit_c": "citrato", "cit_m": "citrato",
-    "icit": "isocitrato", "succ": "succinato", "succoa": "succinilcoa",
-    "accoa_c": "acetilcoa", "accoa_m": "acetilcoa", "malcoa": "malonilcoa", "coa_c": "coa", "coa_m": "coa",
-    "ffa_b": "palmitato", "palm_c": "palmitato", "palmcoa_c": "palmitoilcoa", "palmcoa_m": "palmitoilcoa", "tag": "triacilglicerol",
-    "acacoa_c": "acetoacetilcoa", "acacoa_m": "acetoacetilcoa", "hmgcoa_c": "hmgcoa", "hmgcoa_m": "hmgcoa",
-    "mev": "mevalonato", "ipp": "ipp", "chol": "colesterol",
-    "citr_c": "citrulina", "citr_m": "citrulina", "argsuc": "argininosuccinato", "arg_c": "arginina",
-    "orn_c": "ornitina", "orn_m": "ornitina", "urea_b": "urea", "urea_c": "urea",
-    "atp_c": "atp", "atp_m": "atp", "adp_c": "adp", "adp_m": "adp", "amp_c": "amp", "camp": "ampc",
-    "pi_b": "fosfato", "pi_c": "fosfato", "pi_m": "fosfato",
-    "nad_c": "nad", "nad_m": "nad", "nadh_c": "nadh", "nadh_m": "nadh", "nadp_c": "nadp", "nadph_c": "nadph",
-    "q": "ubiquinona", "qh2": "ubiquinol",
-    "acac_b": "acetoacetato", "acac_m": "acetoacetato", "bhb_b": "hidroxibutirato", "bhb_m": "hidroxibutirato",
-    "nh4_b": "amonio", "nh4_m": "amonio", "carbp": "carbamoilfosfato", "o2": "oxigeno"
+  "glucosa6p": {
+   "smiles": "[O-]P([O-])(=O)OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+   "formula": "C₆H₁₁O₉P²⁻"
+  },
+  "glucosa1p": {
+   "smiles": "OC[C@H]1O[C@H](OP([O-])([O-])=O)[C@H](O)[C@@H](O)[C@@H]1O",
+   "formula": "C₆H₁₁O₉P²⁻"
+  },
+  "fructosa": {
+   "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(CO)O)O)O)O",
+   "formula": "C₆H₁₂O₆"
+  },
+  "fructosa6p": {
+   "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(CO)O)O)O)OP(=O)([O-])[O-]",
+   "formula": "C₆H₁₁O₉P²⁻"
+  },
+  "fructosa1p": {
+   "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(COP(=O)([O-])[O-])O)O)O)O",
+   "formula": "C₆H₁₁O₉P²⁻"
+  },
+  "fructosa16bp": {
+   "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(COP(=O)([O-])[O-])O)O)O)OP(=O)([O-])[O-]",
+   "formula": "C₆H₁₀O₁₂P₂⁴⁻"
+  },
+  "fructosa26bp": {
+   "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(CO)OP(=O)([O-])[O-])O)O)OP(=O)([O-])[O-]",
+   "formula": "C₆H₁₀O₁₂P₂⁴⁻"
+  },
+  "dhap": {
+   "smiles": "OCC(=O)COP([O-])([O-])=O",
+   "formula": "C₃H₅O₆P²⁻"
+  },
+  "gap": {
+   "smiles": "O=C[C@H](O)COP([O-])([O-])=O",
+   "formula": "C₃H₅O₆P²⁻"
+  },
+  "bpg": {
+   "smiles": "[O-]P([O-])(=O)OC(=O)[C@H](O)COP([O-])([O-])=O",
+   "formula": "C₃H₄O₁₀P₂⁴⁻"
+  },
+  "pg3": {
+   "smiles": "[O-]C(=O)[C@H](O)COP([O-])([O-])=O",
+   "formula": "C₃H₄O₇P³⁻"
+  },
+  "pg2": {
+   "smiles": "[O-]C(=O)[C@H](OP([O-])([O-])=O)CO",
+   "formula": "C₃H₄O₇P³⁻"
+  },
+  "pep": {
+   "smiles": "[O-]C(=O)C(=C)OP([O-])([O-])=O",
+   "formula": "C₃H₂O₆P³⁻"
+  },
+  "piruvato": {
+   "smiles": "CC(=O)C(=O)[O-]",
+   "formula": "C₃H₃O₃⁻"
+  },
+  "lactato": {
+   "smiles": "C[C@H](O)C(=O)[O-]",
+   "formula": "C₃H₅O₃⁻"
+  },
+  "udpglucosa": {
+   "smiles": "OC[C@H]1O[C@H](OP([O-])(=O)OP([O-])(=O)OC[C@H]2O[C@@H](N3C=CC(=O)NC3=O)[C@H](O)[C@@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+   "formula": "C₁₅H₂₂N₂O₁₇P₂²⁻"
+  },
+  "glucogeno": {
+   "smiles": "*O[C@H]1O[C@H](CO)[C@@H](O*)[C@H](O)[C@H]1O",
+   "labels": [
+    "(Glc)ₙ",
+    "(Glc)ₘ"
+   ],
+   "formula": "(C₆H₁₀O₅)ₙ"
+  },
+  "utp": {
+   "smiles": "[O-]P([O-])(=O)OP([O-])(=O)OP([O-])(=O)OC[C@H]1O[C@@H](N2C=CC(=O)NC2=O)[C@H](O)[C@@H]1O",
+   "formula": "C₉H₁₁N₂O₁₅P₃⁴⁻"
+  },
+  "udp": {
+   "smiles": "[O-]P([O-])(=O)OP([O-])(=O)OC[C@H]1O[C@@H](N2C=CC(=O)NC2=O)[C@H](O)[C@@H]1O",
+   "formula": "C₉H₁₁N₂O₁₂P₂³⁻"
+  },
+  "fosfogluconato": {
+   "smiles": "[O-]C(=O)[C@H](O)[C@@H](O)[C@H](O)[C@H](O)COP([O-])([O-])=O",
+   "formula": "C₆H₁₀O₁₀P³⁻"
+  },
+  "ribulosa5p": {
+   "smiles": "OCC(=O)[C@H](O)[C@H](O)COP([O-])([O-])=O",
+   "formula": "C₅H₉O₈P²⁻"
+  },
+  "ribosa5p": {
+   "smiles": "O=C[C@H](O)[C@H](O)[C@H](O)COP([O-])([O-])=O",
+   "formula": "C₅H₉O₈P²⁻"
+  },
+  "xilulosa5p": {
+   "smiles": "OCC(=O)[C@@H](O)[C@H](O)COP([O-])([O-])=O",
+   "formula": "C₅H₉O₈P²⁻"
+  },
+  "gliceraldehido": {
+   "smiles": "O=C[C@H](O)CO",
+   "formula": "C₃H₆O₃"
+  },
+  "glicerol": {
+   "smiles": "OCC(O)CO",
+   "formula": "C₃H₈O₃"
+  },
+  "glicerol3p": {
+   "smiles": "OC[C@@H](O)COP([O-])([O-])=O",
+   "formula": "C₃H₇O₆P²⁻"
+  },
+  "etanol": {
+   "smiles": "CCO",
+   "formula": "C₂H₆O"
+  },
+  "acetaldehido": {
+   "smiles": "CC=O",
+   "formula": "C₂H₄O"
+  },
+  "acetato": {
+   "smiles": "CC(=O)[O-]",
+   "formula": "C₂H₃O₂⁻"
+  },
+  "alanina": {
+   "smiles": "C[C@H]([NH3+])C(=O)[O-]",
+   "formula": "C₃H₇NO₂"
+  },
+  "glutamato": {
+   "smiles": "[NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]",
+   "formula": "C₅H₈NO₄⁻"
+  },
+  "glutamina": {
+   "smiles": "NC(=O)CC[C@H]([NH3+])C(=O)[O-]",
+   "formula": "C₅H₁₀N₂O₃"
+  },
+  "akg": {
+   "smiles": "[O-]C(=O)CCC(=O)C(=O)[O-]",
+   "formula": "C₅H₄O₅²⁻"
+  },
+  "aspartato": {
+   "smiles": "[NH3+][C@@H](CC(=O)[O-])C(=O)[O-]",
+   "formula": "C₄H₆NO₄⁻"
+  },
+  "oxalacetato": {
+   "smiles": "[O-]C(=O)CC(=O)C(=O)[O-]",
+   "formula": "C₄H₂O₅²⁻"
+  },
+  "malato": {
+   "smiles": "O[C@@H](CC(=O)[O-])C(=O)[O-]",
+   "formula": "C₄H₄O₅²⁻"
+  },
+  "fumarato": {
+   "smiles": "[O-]C(=O)/C=C/C(=O)[O-]",
+   "formula": "C₄H₂O₄²⁻"
+  },
+  "citrato": {
+   "smiles": "[O-]C(=O)CC(O)(CC(=O)[O-])C(=O)[O-]",
+   "formula": "C₆H₅O₇³⁻"
+  },
+  "isocitrato": {
+   "smiles": "[O-]C(=O)C[C@H](C(=O)[O-])[C@@H](O)C(=O)[O-]",
+   "formula": "C₆H₅O₇³⁻"
+  },
+  "succinato": {
+   "smiles": "[O-]C(=O)CCC(=O)[O-]",
+   "formula": "C₄H₄O₄²⁻"
+  },
+  "succinilcoa": {
+   "smiles": "[O-]C(=O)CCC(=O)S*",
+   "labels": [
+    "CoA"
+   ],
+   "formula": "C₂₅H₃₅N₇O₁₉P₃S⁵⁻"
+  },
+  "acetilcoa": {
+   "smiles": "CC(=O)S*",
+   "labels": [
+    "CoA"
+   ],
+   "formula": "C₂₃H₃₄N₇O₁₇P₃S⁴⁻"
+  },
+  "malonilcoa": {
+   "smiles": "[O-]C(=O)CC(=O)S*",
+   "labels": [
+    "CoA"
+   ],
+   "formula": "C₂₄H₃₃N₇O₁₉P₃S⁵⁻"
+  },
+  "coa": {
+   "smiles": "[SH]*",
+   "labels": [
+    "CoA"
+   ],
+   "formula": "C₂₁H₃₂N₇O₁₆P₃S⁴⁻"
+  },
+  "palmitato": {
+   "smiles": "CCCCCCCCCCCCCCCC(=O)[O-]",
+   "formula": "C₁₆H₃₁O₂⁻"
+  },
+  "palmitoilcoa": {
+   "smiles": "CCCCCCCCCCCCCCCC(=O)S*",
+   "labels": [
+    "CoA"
+   ],
+   "formula": "C₃₇H₆₂N₇O₁₇P₃S⁴⁻"
+  },
+  "triacilglicerol": {
+   "smiles": "*C(=O)OCC(OC(*)=O)COC(*)=O",
+   "labels": [
+    "R₁",
+    "R₂",
+    "R₃"
+   ],
+   "formula": "C₃H₅(OCOR)₃"
+  },
+  "acetoacetilcoa": {
+   "smiles": "CC(=O)CC(=O)S*",
+   "labels": [
+    "CoA"
+   ],
+   "formula": "C₂₅H₃₆N₇O₁₈P₃S⁴⁻"
+  },
+  "hmgcoa": {
+   "smiles": "C[C@](O)(CC(=O)[O-])CC(=O)S*",
+   "labels": [
+    "CoA"
+   ],
+   "formula": "C₂₇H₃₉N₇O₂₀P₃S⁵⁻"
+  },
+  "mevalonato": {
+   "smiles": "C[C@@](O)(CCO)CC(=O)[O-]",
+   "formula": "C₆H₁₁O₄⁻"
+  },
+  "ipp": {
+   "smiles": "CC(=C)CCOP([O-])(=O)OP([O-])([O-])=O",
+   "formula": "C₅H₉O₇P₂³⁻"
+  },
+  "colesterol": {
+   "smiles": "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
+   "formula": "C₂₇H₄₆O"
+  },
+  "citrulina": {
+   "smiles": "NC(=O)NCCC[C@H]([NH3+])C(=O)[O-]",
+   "formula": "C₆H₁₃N₃O₃"
+  },
+  "argininosuccinato": {
+   "smiles": "[O-]C(=O)C[C@H](NC(=[NH2+])NCCC[C@H]([NH3+])C(=O)[O-])C(=O)[O-]",
+   "formula": "C₁₀H₁₇N₄O₆⁻"
+  },
+  "arginina": {
+   "smiles": "NC(=[NH2+])NCCC[C@H]([NH3+])C(=O)[O-]",
+   "formula": "C₆H₁₅N₄O₂⁺"
+  },
+  "ornitina": {
+   "smiles": "[NH3+]CCC[C@H]([NH3+])C(=O)[O-]",
+   "formula": "C₅H₁₃N₂O₂⁺"
+  },
+  "urea": {
+   "smiles": "NC(N)=O",
+   "formula": "CH₄N₂O"
+  },
+  "atp": {
+   "smiles": "Nc1ncnc2n(cnc12)[C@@H]1O[C@H](COP([O-])(=O)OP([O-])(=O)OP([O-])([O-])=O)[C@@H](O)[C@H]1O",
+   "formula": "C₁₀H₁₂N₅O₁₃P₃⁴⁻"
+  },
+  "adp": {
+   "smiles": "Nc1ncnc2n(cnc12)[C@@H]1O[C@H](COP([O-])(=O)OP([O-])([O-])=O)[C@@H](O)[C@H]1O",
+   "formula": "C₁₀H₁₂N₅O₁₀P₂³⁻"
+  },
+  "amp": {
+   "smiles": "Nc1ncnc2n(cnc12)[C@@H]1O[C@H](COP([O-])([O-])=O)[C@@H](O)[C@H]1O",
+   "formula": "C₁₀H₁₂N₅O₇P²⁻"
+  },
+  "ampc": {
+   "smiles": "Nc1ncnc2n(cnc12)[C@@H]1O[C@@H]2COP([O-])(=O)O[C@H]2[C@H]1O",
+   "formula": "C₁₀H₁₁N₅O₆P⁻"
+  },
+  "fosfato": {
+   "smiles": "OP([O-])([O-])=O",
+   "formula": "HPO₄²⁻"
+  },
+  "nad": {
+   "smiles": "NC(=O)c1ccc[n+](*)c1",
+   "labels": [
+    "ADP-ribosa"
+   ],
+   "formula": "C₂₁H₂₇N₇O₁₄P₂"
+  },
+  "nadh": {
+   "smiles": "NC(=O)C1=CN(*)C=CC1",
+   "labels": [
+    "ADP-ribosa"
+   ],
+   "formula": "C₂₁H₂₇N₇O₁₄P₂²⁻"
+  },
+  "nadp": {
+   "smiles": "NC(=O)c1ccc[n+](*)c1",
+   "labels": [
+    "ADP-ribosa-2'-P"
+   ],
+   "formula": "C₂₁H₂₅N₇O₁₇P₃³⁻"
+  },
+  "nadph": {
+   "smiles": "NC(=O)C1=CN(*)C=CC1",
+   "labels": [
+    "ADP-ribosa-2'-P"
+   ],
+   "formula": "C₂₁H₂₆N₇O₁₇P₃⁴⁻"
+  },
+  "ubiquinona": {
+   "smiles": "COC1=C(OC)C(=O)C(*)=C(C)C1=O",
+   "labels": [
+    "(isopreno)₁₀"
+   ],
+   "formula": "C₅₉H₉₀O₄"
+  },
+  "ubiquinol": {
+   "smiles": "COc1c(OC)c(O)c(*)c(C)c1O",
+   "labels": [
+    "(isopreno)₁₀"
+   ],
+   "formula": "C₅₉H₉₂O₄"
+  },
+  "acetoacetato": {
+   "smiles": "CC(=O)CC(=O)[O-]",
+   "formula": "C₄H₅O₃⁻"
+  },
+  "hidroxibutirato": {
+   "smiles": "C[C@@H](O)CC(=O)[O-]",
+   "formula": "C₄H₇O₃⁻"
+  },
+  "amonio": {
+   "smiles": "[NH4+]",
+   "formula": "NH₄⁺"
+  },
+  "carbamoilfosfato": {
+   "smiles": "NC(=O)OP([O-])([O-])=O",
+   "formula": "CH₂NO₅P²⁻"
+  },
+  "oxigeno": {
+   "smiles": "O=O",
+   "formula": "O₂"
+  },
+  "serina": {
+   "smiles": "[NH3+][C@@H](CO)C(=O)[O-]",
+   "formula": "C₃H₇NO₃"
+  },
+  "fenilalanina": {
+   "smiles": "[NH3+][C@@H](Cc1ccccc1)C(=O)[O-]",
+   "formula": "C₉H₁₁NO₂"
+  },
+  "tirosina": {
+   "smiles": "[NH3+][C@@H](Cc1ccc(O)cc1)C(=O)[O-]",
+   "formula": "C₉H₁₁NO₃"
+  },
+  "hpp": {
+   "smiles": "[O-]C(=O)C(=O)Cc1ccc(O)cc1",
+   "formula": "C₉H₇O₄⁻"
+  },
+  "bh4": {
+   "smiles": "C[C@H](O)[C@H](O)[C@H]1CNc2nc(N)[nH]c(=O)c2N1",
+   "formula": "C₉H₁₅N₅O₃"
+  },
+  "bh2": {
+   "smiles": "C[C@H](O)[C@H](O)[C@H]1CN=C2N=C(N)NC(=O)C2=N1",
+   "formula": "C₉H₁₃N₅O₃"
+  },
+  "leucina": {
+   "smiles": "CC(C)C[C@H]([NH3+])C(=O)[O-]",
+   "formula": "C₆H₁₃NO₂"
+  },
+  "kic": {
+   "smiles": "CC(C)CC(=O)C(=O)[O-]",
+   "formula": "C₆H₉O₃⁻"
+  },
+  "isovalerilcoa": {
+   "smiles": "CC(C)CC(=O)S*",
+   "formula": "C₂₆H₄₄N₇O₁₇P₃S",
+   "labels": [
+    "CoA"
+   ]
+  },
+  "metilcrotonilcoa": {
+   "smiles": "CC(C)=CC(=O)S*",
+   "formula": "",
+   "labels": [
+    "CoA"
+   ]
+  },
+  "metilglutaconilcoa": {
+   "smiles": "[O-]C(=O)C/C(C)=C/C(=O)S*",
+   "formula": "",
+   "labels": [
+    "CoA"
+   ]
+  },
+  "homogentisato": {
+   "smiles": "[O-]C(=O)Cc1cc(O)ccc1O",
+   "formula": "C₈H₇O₄⁻"
+  },
+  "maleilacetoacetato": {
+   "smiles": "[O-]C(=O)/C=C\\C(=O)CC(=O)CC(=O)[O-]",
+   "formula": "C₈H₆O₆²⁻"
+  },
+  "fumarilacetoacetato": {
+   "smiles": "[O-]C(=O)/C=C/C(=O)CC(=O)CC(=O)[O-]",
+   "formula": "C₈H₆O₆²⁻"
+  },
+  "prpp": {
+   "smiles": "[O-]P([O-])(=O)OC[C@H]1O[C@H](OP([O-])(=O)OP([O-])([O-])=O)[C@H](O)[C@@H]1O",
+   "formula": "C₅H₈O₁₄P₃⁵⁻"
+  },
+  "fosfogluconolactona": {
+   "smiles": "[O-]P([O-])(=O)OC[C@H]1OC(=O)[C@H](O)[C@@H](O)[C@@H]1O",
+   "formula": "C₆H₉O₉P²⁻"
+  },
+  "sedoheptulosa7p": {
+   "smiles": "OCC(=O)[C@@H](O)[C@H](O)[C@H](O)[C@H](O)COP([O-])([O-])=O",
+   "formula": "C₇H₁₃O₁₀P²⁻"
+  },
+  "eritrosa4p": {
+   "smiles": "O=C[C@H](O)[C@H](O)COP([O-])([O-])=O",
+   "formula": "C₄H₇O₇P²⁻"
+  },
+  "enoilcoa": {
+   "smiles": "CCCCCCCCCCCCC/C=C/C(=O)S*",
+   "formula": "",
+   "labels": [
+    "CoA"
+   ]
+  },
+  "hidroxiacilcoa": {
+   "smiles": "CCCCCCCCCCCCC[C@H](O)CC(=O)S*",
+   "formula": "",
+   "labels": [
+    "CoA"
+   ]
+  },
+  "cetoacilcoa": {
+   "smiles": "CCCCCCCCCCCCCC(=O)CC(=O)S*",
+   "formula": "",
+   "labels": [
+    "CoA"
+   ]
+  },
+  "miristoilcoa": {
+   "smiles": "CCCCCCCCCCCCCC(=O)S*",
+   "formula": "",
+   "labels": [
+    "CoA"
+   ]
+  },
+  "palmitoilcarnitina": {
+   "smiles": "CCCCCCCCCCCCCCCC(=O)O[C@H](CC(=O)[O-])C[N+](C)(C)C",
+   "formula": "C₂₃H₄₅NO₄"
+  },
+  "acetoacetilacp": {
+   "smiles": "CC(=O)CC(=O)S*",
+   "formula": "",
+   "labels": [
+    "ACP"
+   ]
+  },
+  "hidroxibutirilacp": {
+   "smiles": "C[C@@H](O)CC(=O)S*",
+   "formula": "",
+   "labels": [
+    "ACP"
+   ]
+  },
+  "butenoilacp": {
+   "smiles": "C/C=C/C(=O)S*",
+   "formula": "",
+   "labels": [
+    "ACP"
+   ]
+  },
+  "butirilacp": {
+   "smiles": "CCCC(=O)S*",
+   "formula": "",
+   "labels": [
+    "ACP"
+   ]
+  },
+  "lisofosfatidico": {
+   "smiles": "*C(=O)OC[C@@H](O)COP([O-])([O-])=O",
+   "formula": "",
+   "labels": [
+    "R₁"
+   ]
+  },
+  "fosfatidico": {
+   "smiles": "*C(=O)OC[C@@H](OC(*)=O)COP([O-])([O-])=O",
+   "formula": "",
+   "labels": [
+    "R₁",
+    "R₂"
+   ]
+  },
+  "diacilglicerol": {
+   "smiles": "*C(=O)OC[C@@H](OC(*)=O)CO",
+   "formula": "",
+   "labels": [
+    "R₁",
+    "R₂"
+   ]
+  },
+  "fosfomevalonato": {
+   "smiles": "C[C@@](O)(CCOP([O-])([O-])=O)CC(=O)[O-]",
+   "formula": "C₆H₁₀O₇P³⁻"
+  },
+  "pirofosfomevalonato": {
+   "smiles": "C[C@@](O)(CCOP([O-])(=O)OP([O-])([O-])=O)CC(=O)[O-]",
+   "formula": "C₆H₁₀O₁₀P₂⁴⁻"
+  },
+  "dmapp": {
+   "smiles": "CC(C)=CCOP([O-])(=O)OP([O-])([O-])=O",
+   "formula": "C₅H₉O₇P₂³⁻"
+  },
+  "gpp": {
+   "smiles": "CC(C)=CCC/C(C)=C/COP([O-])(=O)OP([O-])([O-])=O",
+   "formula": "C₁₀H₁₇O₇P₂³⁻"
+  },
+  "fpp": {
+   "smiles": "CC(C)=CCC/C(C)=C/CC/C(C)=C/COP([O-])(=O)OP([O-])([O-])=O",
+   "formula": "C₁₅H₂₅O₇P₂³⁻"
+  },
+  "escualeno": {
+   "smiles": "CC(C)=CCC/C(C)=C/CC/C(C)=C/CC/C=C(C)/CC/C=C(C)/CCC=C(C)C",
+   "formula": "C₃₀H₅₀"
+  },
+  "lanosterol": {
+   "smiles": "CC(C)=CCC[C@@H](C)[C@H]1CC[C@@]2(C)C3=C(CC[C@]12C)[C@@]1(C)CC[C@H](O)C(C)(C)[C@@H]1CC3",
+   "formula": "C₃₀H₅₀O"
+  },
+  "agua": {
+   "smiles": "O",
+   "formula": "H₂O"
   }
+ },
+ "species": {
+  "glc_b": "glucosa",
+  "glc_c": "glucosa",
+  "g6p": "glucosa6p",
+  "g1p": "glucosa1p",
+  "fru_b": "fructosa",
+  "fru_c": "fructosa",
+  "f6p": "fructosa6p",
+  "f1p": "fructosa1p",
+  "f16bp": "fructosa16bp",
+  "f26bp": "fructosa26bp",
+  "dhap": "dhap",
+  "gap": "gap",
+  "bpg": "bpg",
+  "pg3": "pg3",
+  "pg2": "pg2",
+  "pep": "pep",
+  "pyr_c": "piruvato",
+  "pyr_m": "piruvato",
+  "lac_b": "lactato",
+  "lac_c": "lactato",
+  "udpg": "udpglucosa",
+  "glycogen": "glucogeno",
+  "utp_c": "utp",
+  "udp_c": "udp",
+  "pg6": "fosfogluconato",
+  "ru5p": "ribulosa5p",
+  "r5p": "ribosa5p",
+  "x5p": "xilulosa5p",
+  "glyald": "gliceraldehido",
+  "glyc_b": "glicerol",
+  "glyc_c": "glicerol",
+  "g3p_c": "glicerol3p",
+  "etoh_b": "etanol",
+  "etoh_c": "etanol",
+  "acald": "acetaldehido",
+  "acetate_b": "acetato",
+  "acetate_c": "acetato",
+  "ala_b": "alanina",
+  "ala_c": "alanina",
+  "glu_c": "glutamato",
+  "glu_m": "glutamato",
+  "gln_b": "glutamina",
+  "gln_m": "glutamina",
+  "akg_c": "akg",
+  "akg_m": "akg",
+  "asp_c": "aspartato",
+  "asp_m": "aspartato",
+  "oaa_c": "oxalacetato",
+  "oaa_m": "oxalacetato",
+  "mal_c": "malato",
+  "mal_m": "malato",
+  "fum_c": "fumarato",
+  "fum_m": "fumarato",
+  "cit_c": "citrato",
+  "cit_m": "citrato",
+  "icit": "isocitrato",
+  "succ": "succinato",
+  "succoa": "succinilcoa",
+  "accoa_c": "acetilcoa",
+  "accoa_m": "acetilcoa",
+  "malcoa": "malonilcoa",
+  "coa_c": "coa",
+  "coa_m": "coa",
+  "ffa_b": "palmitato",
+  "palm_c": "palmitato",
+  "palmcoa_c": "palmitoilcoa",
+  "palmcoa_m": "palmitoilcoa",
+  "tag": "triacilglicerol",
+  "acacoa_c": "acetoacetilcoa",
+  "acacoa_m": "acetoacetilcoa",
+  "hmgcoa_c": "hmgcoa",
+  "hmgcoa_m": "hmgcoa",
+  "mev": "mevalonato",
+  "ipp": "ipp",
+  "chol": "colesterol",
+  "citr_c": "citrulina",
+  "citr_m": "citrulina",
+  "argsuc": "argininosuccinato",
+  "arg_c": "arginina",
+  "orn_c": "ornitina",
+  "orn_m": "ornitina",
+  "urea_b": "urea",
+  "urea_c": "urea",
+  "atp_c": "atp",
+  "atp_m": "atp",
+  "adp_c": "adp",
+  "adp_m": "adp",
+  "amp_c": "amp",
+  "camp": "ampc",
+  "pi_b": "fosfato",
+  "pi_c": "fosfato",
+  "pi_m": "fosfato",
+  "nad_c": "nad",
+  "nad_m": "nad",
+  "nadh_c": "nadh",
+  "nadh_m": "nadh",
+  "nadp_c": "nadp",
+  "nadph_c": "nadph",
+  "q": "ubiquinona",
+  "qh2": "ubiquinol",
+  "acac_b": "acetoacetato",
+  "acac_m": "acetoacetato",
+  "bhb_b": "hidroxibutirato",
+  "bhb_m": "hidroxibutirato",
+  "nh4_b": "amonio",
+  "nh4_m": "amonio",
+  "carbp": "carbamoilfosfato",
+  "o2": "oxigeno",
+  "ser_c": "serina",
+  "ser_b": "serina",
+  "phe_c": "fenilalanina",
+  "phe_b": "fenilalanina",
+  "tyr_c": "tirosina",
+  "hpp": "hpp",
+  "bh4": "bh4",
+  "bh2": "bh2",
+  "leu_c": "leucina",
+  "leu_b": "leucina",
+  "leu_m": "leucina",
+  "kic": "kic",
+  "ivcoa": "isovalerilcoa",
+  "acac_c": "acetoacetato"
+ }
 }

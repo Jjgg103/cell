@@ -14,7 +14,9 @@
     padding: 10px 12px;
 }
 .panel-left { width: 360px; border-right-width: 1px; }
-.panel-right { width: 640px; border-left-width: 1px; }
+.panel-right { width: 640px; border-left-width: 1px; background-color: rgb(9, 11, 19); color: rgb(236, 239, 248); }
+.panel-right .details, .panel-right .section { background-color: rgb(20, 24, 38); border-width: 1px; border-color: rgb(44, 52, 78); }
+.panel-right .hint { color: rgb(178, 186, 210); }
 
 .header { margin-bottom: 8px; }
 .title { font-size: 26px; -unity-font-style: bold; color: rgb(255, 196, 150); }
@@ -83,6 +85,7 @@
 /* --- diagrama de rutas --- */
 .pathway-view {
     min-height: 470px;
+    background-color: rgb(6, 8, 14);
     margin: 6px 0;
     border-radius: 6px;
     background-color: rgba(0, 0, 0, 0.35);
@@ -202,3 +205,112 @@
 .focus-close:hover { background-color: rgba(255, 90, 90, 0.7); }
 .focus-scroll { flex-grow: 1; margin-top: 4px; }
 .chip-active { background-color: rgba(120, 190, 255, 0.35); color: rgb(255, 255, 255); }
+
+
+/* ---------- paneles que se ocultan ---------- */
+.rail { width: 26px; background-color: rgb(12, 14, 24); border-color: rgb(50, 58, 86); border-left-width: 1px; border-right-width: 1px; align-items: center; padding-top: 8px; }
+.rail-btn, .hide-btn {
+    width: 26px; height: 26px; padding: 0; margin: 0 2px;
+    font-size: 16px; -unity-font-style: bold;
+    background-color: rgb(34, 42, 68); border-width: 1px; border-color: rgb(80, 100, 160); border-radius: 4px;
+    color: rgb(220, 230, 255);
+}
+.rail-btn:hover, .hide-btn:hover { background-color: rgb(70, 100, 170); color: rgb(255, 255, 255); }
+.btn-accent { background-color: rgb(52, 84, 150); border-color: rgb(110, 150, 230); -unity-font-style: bold; }
+.btn-accent:hover { background-color: rgb(80, 120, 200); }
+
+/* ---------- barras de desplazamiento oscuras y visibles ---------- */
+.unity-scroller--vertical { width: 12px; }
+.unity-scroller--horizontal { height: 12px; }
+.unity-scroller { background-color: rgb(14, 16, 26); border-width: 0; }
+.unity-scroller .unity-slider__tracker, .unity-scroller .unity-base-slider__tracker { background-color: rgb(22, 26, 40); border-width: 0; }
+.unity-scroller .unity-slider__dragger, .unity-scroller .unity-base-slider__dragger { background-color: rgb(90, 110, 165); border-radius: 5px; border-width: 0; }
+.unity-scroller .unity-slider__dragger:hover, .unity-scroller .unity-base-slider__dragger:hover { background-color: rgb(140, 170, 235); }
+.unity-scroller .unity-repeat-button { display: none; }
+.unity-scroller__low-button, .unity-scroller__high-button { display: none; }
+
+/* ---------- diagrama: compartimentos, membranas y etiquetas ---------- */
+.pw-canvas { position: absolute; }
+.pw-band-label { position: absolute; font-size: 11px; -unity-font-style: bold; color: rgba(220, 225, 245, 0.75); letter-spacing: 1px; }
+.pathway-view-large .pw-band-label { font-size: 14px; }
+.pw-enzyme { flex-direction: column; align-items: center; padding: 2px 5px; border-width: 1px; border-color: rgb(60, 90, 140); background-color: rgb(12, 16, 28); }
+.pw-enzyme-name { font-size: 9px; -unity-font-style: bold; color: rgb(170, 220, 255); white-space: normal; -unity-text-align: middle-center; max-width: 150px; }
+.pathway-view-large .pw-enzyme-name { font-size: 12px; max-width: 210px; }
+.pw-enzyme:hover .pw-enzyme-name { color: rgb(255, 255, 255); }
+.pw-enzyme-selected { background-color: rgb(255, 150, 80); border-color: rgb(255, 210, 160); }
+.pw-enzyme-selected .pw-enzyme-name { color: rgb(20, 10, 0); }
+.pw-enzyme-deficient { border-color: rgb(255, 70, 70); }
+.pw-enzyme-deficient .pw-enzyme-name { color: rgb(255, 110, 110); }
+.pw-enzyme-membrane { background-color: rgb(40, 28, 70); border-color: rgb(160, 130, 255); }
+.pw-vit-row { flex-direction: row; justify-content: center; margin-top: 1px; }
+.pw-vit { font-size: 8px; padding: 0 3px; margin: 0 1px; border-radius: 3px; background-color: rgb(40, 120, 70); color: rgb(225, 255, 230); -unity-font-style: bold; }
+.pathway-view-large .pw-vit { font-size: 10px; }
+.pw-side { position: absolute; font-size: 9px; color: rgb(255, 200, 120); background-color: rgba(30, 20, 8, 0.9); border-radius: 3px; padding: 0 4px; border-width: 1px; border-color: rgba(255, 170, 80, 0.45); white-space: nowrap; }
+.pathway-view-large .pw-side { font-size: 11px; }
+.pw-protons { position: absolute; font-size: 10px; -unity-font-style: bold; color: rgb(255, 120, 130); background-color: rgba(50, 10, 16, 0.9); border-radius: 3px; padding: 0 4px; }
+.pathway-view-large .pw-protons { font-size: 12px; }
+.pw-loop-label { position: absolute; width: 160px; font-size: 10px; color: rgb(200, 205, 255); -unity-text-align: middle-center; white-space: normal; -unity-font-style: italic; }
+.pathway-view-large .pw-loop-label { font-size: 12px; }
+.pw-node-virtual { border-color: rgb(120, 125, 150); background-color: rgb(24, 26, 36); }
+.pw-node-virtual .pw-node-value { color: rgb(150, 155, 180); }
+.pw-link-badge { position: absolute; right: 3px; top: 3px; font-size: 9px; padding: 0 3px; border-radius: 6px; background-color: rgb(40, 90, 150); color: rgb(230, 240, 255); }
+.pw-summary { white-space: normal; font-size: 12px; color: rgb(255, 230, 170); background-color: rgb(32, 26, 12); border-left-width: 3px; border-color: rgb(255, 180, 80); padding: 4px 8px; margin: 4px 0; border-radius: 3px; }
+
+/* ---------- ficha de reacción ---------- */
+.chem-box { margin: 4px 0; padding: 4px 6px; border-radius: 4px; background-color: rgb(14, 18, 30); }
+.chem-row { flex-direction: row; margin: 1px 0; }
+.chem-key { min-width: 84px; font-size: 11px; color: rgb(150, 160, 190); }
+.chem-in, .chem-out, .chem-cof, .chem-vit, .chem-h { flex-shrink: 1; flex-grow: 1; white-space: normal; font-size: 12px; }
+.chem-in { color: rgb(255, 170, 120); }
+.chem-out { color: rgb(140, 230, 160); }
+.chem-cof { color: rgb(170, 200, 255); }
+.chem-vit { color: rgb(130, 240, 170); -unity-font-style: bold; }
+.chem-h { color: rgb(255, 120, 130); }
+.rx-note { white-space: normal; font-size: 12px; color: rgb(225, 228, 240); background-color: rgb(18, 26, 40); border-left-width: 3px; border-color: rgb(110, 170, 255); padding: 4px 8px; margin: 6px 0; }
+.step-btn { white-space: normal; -unity-text-align: middle-left; font-size: 11px; margin: 2px 0; padding: 3px 6px; background-color: rgb(20, 26, 42); border-color: rgb(50, 62, 96); border-radius: 4px; color: rgb(225, 230, 245); }
+.step-btn:hover { background-color: rgb(40, 56, 96); }
+.step-btn-active { background-color: rgb(110, 70, 30); border-color: rgb(255, 170, 100); }
+
+/* ---------- vista de presentación ---------- */
+.focus-tools { flex-wrap: nowrap; }
+.tool-btn { height: 26px; padding: 0 9px; margin: 0 2px; font-size: 12px; background-color: rgb(26, 32, 52); border-width: 1px; border-color: rgb(70, 90, 140); border-radius: 4px; color: rgb(225, 232, 250); }
+.tool-btn:hover { background-color: rgb(60, 90, 160); }
+.focus-max { top: 0; left: 0; right: 0; bottom: 0; width: auto; border-radius: 0; border-width: 0; }
+.focus-desc { white-space: normal; font-size: 11px; color: rgb(175, 182, 205); }
+.focus-body { flex-grow: 1; margin-top: 4px; }
+.focus-max .focus-title { font-size: 22px; }
+
+/* ---------- escena 3D ---------- */
+.stage-view { flex-grow: 1; border-radius: 6px; overflow: hidden; }
+.stage-help { position: absolute; left: 8px; bottom: 6px; font-size: 10px; color: rgba(200, 205, 225, 0.7); }
+.st-node { align-items: center; padding: 1px 6px; border-radius: 4px; background-color: rgba(8, 10, 18, 0.78); }
+.st-node:hover { background-color: rgba(60, 90, 160, 0.9); }
+.st-node-name { font-size: 11px; -unity-font-style: bold; color: rgb(240, 242, 252); }
+.st-node-value { font-size: 9px; color: rgb(255, 210, 140); margin-top: -2px; }
+.st-node-virtual .st-node-value { color: rgb(150, 155, 180); -unity-font-style: italic; }
+.st-enzyme { align-items: center; padding: 2px 6px; border-radius: 4px; border-width: 1px; border-color: rgb(80, 120, 190); background-color: rgba(10, 16, 32, 0.88); }
+.st-enzyme:hover { background-color: rgb(60, 90, 160); }
+.st-enzyme-name { font-size: 10px; -unity-font-style: bold; color: rgb(170, 220, 255); max-width: 160px; white-space: normal; -unity-text-align: middle-center; }
+.st-enzyme-selected { background-color: rgb(255, 150, 80); }
+.st-enzyme-selected .st-enzyme-name { color: rgb(20, 10, 0); }
+.st-side-in { font-size: 10px; color: rgb(255, 180, 120); background-color: rgba(30, 18, 6, 0.85); padding: 0 4px; border-radius: 3px; }
+.st-side-out { font-size: 10px; color: rgb(150, 240, 170); background-color: rgba(8, 30, 14, 0.85); padding: 0 4px; border-radius: 3px; }
+.st-protons { font-size: 11px; -unity-font-style: bold; color: rgb(255, 120, 130); background-color: rgba(50, 10, 16, 0.85); padding: 0 4px; border-radius: 3px; }
+.st-band { font-size: 14px; -unity-font-style: bold; color: rgba(230, 232, 250, 0.7); letter-spacing: 1px; translate: 0 0; }
+.st-loop { font-size: 11px; color: rgb(200, 205, 255); -unity-font-style: italic; }
+
+.st-badge { width: 22px; height: 22px; border-radius: 11px; font-size: 11px; -unity-font-style: bold; -unity-text-align: middle-center; background-color: rgb(30, 70, 140); color: rgb(255, 255, 255); border-width: 1px; border-color: rgb(150, 200, 255); padding: 0; }
+.st-badge:hover { background-color: rgb(80, 130, 220); }
+.st-badge-membrane { background-color: rgb(90, 60, 170); border-color: rgb(200, 180, 255); }
+.st-badge-selected { background-color: rgb(255, 150, 80); color: rgb(20, 10, 0); border-color: rgb(255, 230, 200); }
+.st-badge-deficient { background-color: rgb(170, 30, 30); }
+.st-legend { position: absolute; left: 8px; top: 8px; bottom: 26px; width: 290px; background-color: rgba(8, 10, 18, 0.86); border-radius: 6px; border-width: 1px; border-color: rgb(50, 60, 90); padding: 4px; }
+.st-legend-title { font-size: 12px; -unity-font-style: bold; color: rgb(140, 190, 255); margin: 2px 4px 4px 4px; }
+.st-legend-item { flex-direction: row; align-items: flex-start; padding: 3px 4px; border-radius: 4px; margin-bottom: 1px; }
+.st-legend-item:hover { background-color: rgb(30, 40, 66); }
+.st-legend-item .st-badge { margin-right: 6px; flex-shrink: 0; }
+.st-legend-selected { background-color: rgb(70, 46, 20); }
+.st-legend-deficient .st-legend-name { color: rgb(255, 110, 110); }
+.st-legend-name { margin: 0; padding: 0; font-size: 11px; -unity-font-style: bold; color: rgb(225, 232, 250); white-space: normal; }
+.st-legend-side { margin: 0; padding: 0; font-size: 10px; color: rgb(255, 200, 130); white-space: normal; }
+.st-legend-vit { margin: 0; padding: 0; font-size: 10px; color: rgb(130, 235, 165); white-space: normal; }

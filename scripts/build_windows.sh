@@ -19,7 +19,7 @@ if command -v wine >/dev/null; then
 fi
 
 cp engine/build-win/cellengine.dll unity/Assets/Plugins/x86_64/
-mkdir -p unity/Assets/StreamingAssets && cp data/hepatocyte.json unity/Assets/StreamingAssets/
+mkdir -p unity/Assets/StreamingAssets && cp data/hepatocyte.json data/biochem.json unity/Assets/StreamingAssets/
 echo "== copiado cellengine.dll al proyecto de Unity"
 
 if [[ "${1:-}" == "--player" ]]; then

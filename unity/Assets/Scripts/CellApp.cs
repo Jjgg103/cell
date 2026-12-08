@@ -115,6 +115,13 @@ namespace Cell
         void StartupFocus()
         {
             var args = System.Environment.GetCommandLineArgs();
+            // -cellPresent <ruta> [2d|3d]: abre la vista de presentación a pantalla completa
+            int pi = System.Array.IndexOf(args, "-cellPresent");
+            if (pi >= 0 && pi + 1 < args.Length)
+            {
+                ui.Present(args[pi + 1], pi + 2 < args.Length && args[pi + 2] == "3d");
+                return;
+            }
             int i = System.Array.IndexOf(args, "-cellFocus");
             if (i < 0 || i + 1 >= args.Length) return;
             foreach (var t in FindObjectsByType<OrganelleTag>(FindObjectsSortMode.None))
