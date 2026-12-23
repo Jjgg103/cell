@@ -109,6 +109,11 @@ scripts/build_windows.sh --player
 - **Estructuras químicas (opcional, ya generadas):** RDKit y Pillow para
   `scripts/structures.py`.
 
+## Licencia
+
+[MIT](LICENSE) © 2026 Juan José García Gil. Unity no está incluido y se usa bajo los
+términos de Unity. La bibliografía citada (entre ella, *Lehninger*) es de sus autores y editoriales.
+
 ---
 
 Juan José García Gil. Desarrollado con la ayuda de Claude (Anthropic).
