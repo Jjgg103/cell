@@ -1,0 +1,21 @@
+# Compila el motor C++17 del hepatocito y corre sus pruebas en cada push y en
+# cada pull request. La aplicación de Unity no se compila aquí.
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: |
+          cmake -S engine -B engine/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build engine/build -j
+      - name: Pruebas (ctest)
+        working-directory: engine/build
+        run: ctest --output-on-failure
